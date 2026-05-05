@@ -1,5 +1,4 @@
 import { readFileSync } from 'fs';
-
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
 const CYAN = '\x1b[36m';
@@ -17,8 +16,8 @@ ${CYAN}${BOLD}
                                                               /____/                 
 ${RESET}
   ${GREEN}${BOLD}Score Management System${RESET}  ${GREEN}v${pkg.version}${RESET}
+  ${CYAN}➜  Local:   http://rupp.edu.kh/signin${RESET}
+  ${CYAN}➜  Network: http://192.168.1.44/signin${RESET}
 `;
 
 console.log(banner);
-
-export default true;

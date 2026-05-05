@@ -1,37 +1,161 @@
-import { Component, signal, computed, effect } from '@angular/core';
+import { Component, signal, computed, effect, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { ReactiveFormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
+import { GetAllStudentResponse } from 'src/app/models/Students.models';
+import { StudentsServiceService } from 'src/app/api/students-service/students-service.service';
+import { DepartmentClassServiceService } from 'src/app/api/department-class-service/department-class-service.service';
+import { ClassResponse } from 'src/app/models/Department.models';
+import { SaveAttendanceStudentResponse } from 'src/app/models/Attendance-students.model';
+import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
 interface Student
 {
-  id: string;
-  name: string;
-  avatar: string;
-  status: 'Present' | 'Absent' | 'Late' | 'Excused';
-  history: string[]; // hex colors for the dots
-}
-interface AttendanceRecord
-{
-  studentId: string;
-  date: string; // ISO date string YYYY-MM-DD
   status: 'Present' | 'Absent' | 'Late' | 'Excused';
 }
 @Component( {
   selector: 'app-students-list',
   standalone: true,
-  imports: [ CommonModule ],
+  imports: [ CommonModule, ReactiveFormsModule ],
   templateUrl: './students-list.component.html',
   styleUrl: './students-list.component.scss'
 } )
-export class StudentsListComponent
+export class StudentsListComponent implements OnInit
 {
-  // Static roster data based on the image
-  students: Student[] = [
-    { id: '220914', name: 'Aditi Sharma', avatar: 'https://i.pravatar.cc/150?u=1', status: 'Present', history: [ '#60A5FA', '#60A5FA', '#FDBA74', '#60A5FA' ] },
-    { id: '220956', name: 'Benjamin Lewis', avatar: 'https://i.pravatar.cc/150?u=2', status: 'Absent', history: [ '#60A5FA', '#F87171', '#60A5FA', '#60A5FA' ] },
-    { id: '220912', name: 'Chloe Thompson', avatar: 'https://i.pravatar.cc/150?u=3', status: 'Late', history: [ '#60A5FA', '#FDBA74', '#FDBA74', '#60A5FA' ] },
-    { id: '221004', name: 'David Chen', avatar: 'https://i.pravatar.cc/150?u=4', status: 'Present', history: [ '#60A5FA', '#60A5FA', '#60A5FA', '#60A5FA' ] },
-  ];
-  updateStatus ( student: Student, newStatus: any )
+  listStudent = signal<GetAllStudentResponse[]>( [] );
+  classResponseId = signal<ClassResponse[]>( [] );
+  dataSaveAttendance: SaveAttendanceStudentResponse[] = [];
+  countTotalStudent: number = 0;
+  countByClassname: number = 0;
+  currentUserId: String;
+  currentClassId: string = '';
+  studentId: string = '';
+  constructor( private router: Router, private studentsService: StudentsServiceService, private departmentClassService: DepartmentClassServiceService, private fb: FormBuilder )
   {
+  }
+  ngOnInit (): void
+  {
+    this.handleGetAllClass();
+    const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
+    this.currentUserId = user.userId;
+  }
+  attendanceList: any[] = [];
+  countPresent = 0;
+  countStatus = 0;
+
+  updateStatus ( student: any, newStatus: any )
+  {
+
+    const id = student.studentId || student.id;
+
+    const subjectId = student.subjectId || student.subjectId;
+
+    console.log( subjectId )
+
     student.status = newStatus;
+
+    this.attendanceList = this.attendanceList.filter(
+      item => item.studentId !== id
+    );
+
+    this.attendanceList.push( {
+      studentId: id,
+      subjectId: subjectId,
+      status: newStatus
+    } );
+
+    this.countPresent = this.attendanceList.filter(
+      item => item.status === 'Present'
+    ).length;
+
+    this.countStatus = this.countTotalStudent - this.countPresent;
+
+    console.log( this.attendanceList );
+  }
+
+  private handleGetAllClass ()
+  {
+    this.departmentClassService.getAllClass().subscribe( {
+      next: ( res ) =>
+      {
+        this.classResponseId.set( res.data );
+      },
+      error: ( err ) =>
+      {
+        console.error( err );
+      }
+    } )
+  }
+
+  handleFilterStudentsByClassId ( classId: string )
+  {
+    if ( !classId ) return;
+
+    this.currentClassId = classId;
+
+    this.studentsService.filterStudentByClassId( classId ).subscribe( {
+      next: ( res: any ) =>
+      {
+
+        const students = res.data.map( ( student: any ) => ( {
+          ...student,
+          status: student.status ?? 'Present'
+        } ) );
+
+        this.listStudent.set( students );
+        this.countTotalStudent = students.length;
+
+        this.attendanceList = students.map( ( s: any ) => ( {
+          studentId: s.studentId || s.id,
+          subjectId: s.subjectId,
+          status: s.status
+        } ) );
+
+        this.countPresent = this.attendanceList.filter(
+          s => s.status === 'Present'
+        ).length;
+
+        this.countStatus = this.countTotalStudent - this.countPresent;
+
+        console.log( 'Init attendance:', this.attendanceList );
+      },
+      error: ( err ) => console.error( err )
+    } );
+  }
+  handleSaveStudentAttendance ()
+  {
+
+    const payload = this.attendanceList.map( item => ( {
+      classId: this.currentClassId,
+      subjectId: item.subjectId,
+      student: item.studentId,
+      instructorId: this.currentUserId as string,
+      status: item.status.toUpperCase()
+    } ) );
+
+    console.log( "Payload: ", payload );
+
+    this.studentsService.saveStudentAttendance( payload ).subscribe( {
+      next: ( res ) =>
+      {
+        console.log( res );
+
+        Swal.fire( {
+          icon: 'success',
+          title: 'Attendance saved successfully',
+          showConfirmButton: false,
+          timer: 1500
+        } );
+      },
+      error: ( err ) =>
+      {
+        console.error( err );
+
+        Swal.fire( {
+          icon: 'error',
+          title: 'Failed to save attendance'
+        } );
+      }
+    } );
   }
 }

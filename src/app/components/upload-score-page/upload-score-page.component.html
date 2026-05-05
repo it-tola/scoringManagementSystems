@@ -14,14 +14,6 @@
             </select>
         </div>
         <div class="form-control w-full">
-            <label class="label"><span class="label-text font-bold uppercase text-xs rounded-full">Class</span></label>
-            <select class="select select-bordered bg-white rounded-full" formControlName="classId">
-                @for (class of classes; track $index) {
-                <option [value]="class.id">{{ class.name }}</option>
-                }
-            </select>
-        </div>
-        <div class="form-control w-full">
             <label class="label"><span class="label-text font-bold uppercase text-xs">Subject</span></label>
             <select class="select select-bordered bg-white rounded-full" formControlName="subjectId">
                 @for (subject of getAllsubject; track $index) {
@@ -38,11 +30,17 @@
                 }
             </select>
         </div>
-        <div class="form-controll w-full mt-7">
-            <button aria-label="Filter" type="submit" (click)="handlefilterStudentbyClassId()" title="Filter"
-                class="btn btn-outline-primary text-slate-800 hover:bg-primary hover:text-white cursor-pointer border-primary px-10  rounded-lg"><i
-                    class="fa-solid fa-filter"></i>
-                Filter</button>
+        <div class="form-control w-full">
+            <label class="label">
+                <span class="label-text font-bold uppercase text-xs rounded-full">Class</span>
+            </label>
+            <select class="select rounded-full w-full text-slate-500"
+                (change)="handlefilterStudentbyClassId($any($event.target).value)">
+                <option value="">Select Class</option>
+                @for (class of classes; track class.id) {
+                <option [value]="class.id">{{ class.name }}</option>
+                }
+            </select>
         </div>
     </div>
 </form>

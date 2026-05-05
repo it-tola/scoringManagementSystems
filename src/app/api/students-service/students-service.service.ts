@@ -4,9 +4,11 @@ import { environments } from 'src/environments/environments.dev';
 import { AuthServiceService } from '../auth/auth.service.service';
 import { Observable, of } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { SaveAttendanceStudentResponse } from 'src/app/models/Attendance-students.model';
 import { GetAllStudentResponse } from 'src/app/models/Students.models';
 const url_extension = '/students';
 const url_extension1 = '/classes';
+const url_extension2 = '/attendance-student'
 
 @Injectable( {
   providedIn: 'root',
@@ -15,7 +17,7 @@ export class StudentsServiceService
 {
   private API = environments.api_url + url_extension;
   private API1 = environments.api_url + url_extension1;
-
+  private API2 = environments.api_url + url_extension2;
   constructor( private httpClient: HttpClient, private authService: AuthServiceService ) { }
 
   private getHttpOption ( withToken: boolean = false )
@@ -102,7 +104,16 @@ export class StudentsServiceService
 
   public filterStudentByClassId ( id: String ): Observable<GetAllStudentResponse[]>
   {
-    return this.httpClient.post<GetAllStudentResponse[]>( this.API + '/filter', id, this.getHttpOption( true ) )
+    // return this.httpClient.post<GetAllStudentResponse[]>( this.API + '/filter', id, this.getHttpOption( true ) )
+    return this.httpClient.post<GetAllStudentResponse[]>( this.API + '/filter', { classId: id }, this.getHttpOption( true ) )
   }
 
+  public saveStudentAttendance ( data: SaveAttendanceStudentResponse[] )
+  {
+    return this.httpClient.post<any>(
+      this.API2,
+      data,
+      this.getHttpOption( true )
+    );
+  }
 }

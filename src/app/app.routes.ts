@@ -15,6 +15,12 @@ export const routes: Routes = [
                 .then( m => m.ForgotPasswordPageComponent )
     },
     {
+        path: 'login/attendance',
+        loadComponent: () =>
+            import( './components/login-attendance-page/login-attendance-page.component' )
+                .then( m => m.LoginAttendancePageComponent )
+    },
+    {
         path: '',
         loadComponent: () =>
             import( './components/scoring-management-system-admin-page/scoring-management-system-admin-page.component' )
@@ -36,7 +42,6 @@ export const routes: Routes = [
                     import( './components/sign-up-page/sign-up-page.component' )
                         .then( m => m.SignUpPageComponent )
             },
-
             {
                 path: 'students',
                 loadComponent: () =>
@@ -78,9 +83,18 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import( './components/system-log-page/system-log-page.component' )
                         .then( m => m.SystemLogPageComponent )
-            }
+            },
         ]
+    }, {
+
+        path: 'attendance',
+        canActivate: [ LoginGuard ],
+        canActivateChild: [ LoginGuard ],
+        loadComponent: () =>
+            import( './components/attendance-page/attendance-page.component' )
+                .then( m => m.AttendancePageComponent )
     },
+    ,
     {
         path: 'not-found',
         loadComponent: () =>
