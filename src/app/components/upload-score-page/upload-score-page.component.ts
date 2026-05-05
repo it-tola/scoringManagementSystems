@@ -36,7 +36,6 @@ export class UploadScorePageComponent implements OnInit
 
   ngOnInit (): void
   {
-
     this.handleGetClass();
     this.handleGetAllSemester();
     this.handleGetAllSubject();
@@ -46,14 +45,14 @@ export class UploadScorePageComponent implements OnInit
     this.currentUser = user.userId;
   }
 
-  public handlefilterStudentbyClassId ()
+  public handlefilterStudentbyClassId ( classId: String )
   {
-    if ( this.formInputClassId.invalid ) return;
-    this.studentService.filterStudentByClassId( this.formInputClassId.value ).subscribe( {
-      next: ( reponse: any ) =>
+    if ( !classId ) return;
+
+    this.studentService.filterStudentByClassId( classId ).subscribe( {
+      next: ( res: any ) =>
       {
-        this.getAllStudent = reponse.data;
-        // console.log( this.getAllStudent )
+        this.getAllStudent = res.data;
       }, error: ( erorr: any ) =>
       {
         this.errorResponse = erorr.message;
@@ -67,7 +66,6 @@ export class UploadScorePageComponent implements OnInit
       next: ( reponse: ApiResponse<ClassResponse[]> ) =>
       {
         this.classes = reponse.data;
-        // console.log( this.classes, 'classes' )
       },
       error: ( error ) =>
       {

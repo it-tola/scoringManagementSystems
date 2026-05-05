@@ -365,6 +365,7 @@ export class ClassSemesterPageComponent implements OnInit
       }
     } )
   }
+
   changePage ( page: number ): void
   {
     if ( page < 0 || page >= ( this.pageResponse?.totalPage ?? 0 ) )

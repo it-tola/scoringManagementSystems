@@ -79,8 +79,11 @@
           "options": {
             "host": "0.0.0.0",
             "port": 4200,
-            "open": true,
-            "liveReload": true
+            "open": false,
+            "liveReload": true,
+            "allowedHosts": [
+              "rupp.edu.kh"
+            ]
           },
           "configurations": {
             "production": {
