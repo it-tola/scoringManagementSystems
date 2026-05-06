@@ -85,16 +85,29 @@ export const routes: Routes = [
                         .then( m => m.SystemLogPageComponent )
             },
         ]
-    }, {
-
+    },
+    {
         path: 'attendance',
         canActivate: [ LoginGuard ],
         canActivateChild: [ LoginGuard ],
         loadComponent: () =>
             import( './components/attendance-page/attendance-page.component' )
-                .then( m => m.AttendancePageComponent )
+                .then( m => m.AttendancePageComponent ),
+        children: [
+            {
+                path: '',
+                loadComponent: () =>
+                    import( './components/attendance-home/attendance-home.component' )
+                        .then( m => m.AttendanceHomeComponent )
+            },
+            {
+                path: 'list-attendance-staff',
+                loadComponent: () =>
+                    import( './components/list-attendance-staff/list-attendance-staff.component' )
+                        .then( m => m.ListAttendanceStaffComponent )
+            }
+        ]
     },
-    ,
     {
         path: 'not-found',
         loadComponent: () =>
