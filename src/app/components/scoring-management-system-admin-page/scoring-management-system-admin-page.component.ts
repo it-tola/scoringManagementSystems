@@ -15,6 +15,7 @@ interface NavItem
   label: string;
   route?: string;
   active?: boolean;
+  roles?: string[];
 }
 
 interface NavSection
@@ -37,11 +38,14 @@ export class ScoringManagementSystemAdminPageComponent implements OnInit
   sidebarOpen = signal( true );
   selectedClass = signal( 'Class 9' );
   activeTab = signal( 'Results' );
+  currentRole: string = '';
   @ViewChild( 'myModal' ) myModal!: ElementRef<HTMLDialogElement>;
   constructor( private router: Router, private authService: AuthServiceService, private tokenStorage: TokenStoragesService )
   { }
   ngOnInit (): void
   {
+    const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
+    this.currentRole = user.role;
     this.authService.currentUser$.subscribe( user =>
     {
       this.User = user;
@@ -54,22 +58,34 @@ export class ScoringManagementSystemAdminPageComponent implements OnInit
   navSections: NavSection[] = [
     {
       title: 'MAIN DASHBOARD',
-      items: [ { icon: 'fa-solid fa-chart-bar', label: 'Dashboard', route: '/admin', active: true } ],
+      items: [ { icon: 'fa-solid fa-chart-bar', label: 'Dashboard', route: '/admin', active: true, roles: [ 'ROLE_ADMIN', 'ROLE_STAFF', 'ROLE_TEACHER' ] } ],
     },
     {
       title: 'ADMINISTRATION',
       items: [
-        { icon: 'fa-solid fa-user-shield', label: 'Permissions Roles', route: '/permissions' },
-        { icon: 'fa-solid fa-user-plus', label: 'Create Accounts', route: '/signup' },
-        { icon: 'fa-solid fa-people-roof', label: 'Academic Programs', route: '/class-semester' },
-        { icon: 'fa-solid fa-list-check', label: 'Student Reports', route: '/student-management' },
-        { icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Scores', route: '/upload-score' },
-        { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score' },
-        { icon: 'fa-solid fa-list-check', label: 'Attendance', route: '/students' },
-        { icon: 'fa-solid fa-clock-rotate-left', label: 'System Logs', route: '/system-log' },
+        { icon: 'fa-solid fa-user-shield', label: 'Permissions Roles', route: '/permissions', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-user-plus', label: 'Create Accounts', route: '/signup', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-people-roof', label: 'Academic Programs', route: '/class-semester', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-list-check', label: 'Student Reports', route: '/student-management', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Scores', route: '/upload-score', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER', 'ROLE_STAFF' ] },
+        { icon: 'fa-solid fa-list-check', label: 'Attendance', route: '/students', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER' ] },
+        { icon: 'fa-solid fa-clock-rotate-left', label: 'System Logs', route: '/system-log', roles: [ 'ROLE_ADMIN' ] },
       ],
-    }
+    },
   ];
+
+  get filteredSections (): NavSection[]
+  {
+    return this.navSections
+      .map( section => ( {
+        ...section,
+        items: section.items.filter( item =>
+          !item.roles || item.roles.includes( this.currentRole )
+        )
+      } ) )
+      .filter( section => section.items.length > 0 );
+  }
   toggleSidebar (): void
   {
     this.sidebarOpen.update( ( v ) => !v );
