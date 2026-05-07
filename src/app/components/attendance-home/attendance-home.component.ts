@@ -34,7 +34,7 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
   sessions: AttendanceSession[] = [];
   duration = { hours: 0, minutes: 0, seconds: 0 };
   blinkColon = false;
-
+  requestAttendance: boolean = false
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private elapsedSeconds = 0;
   start (): void
@@ -43,13 +43,11 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
 
     this.isRunning = true;
 
-    // Only set startTime first time
     if ( !this.startTime )
     {
       this.startTime = new Date();
     } else
     {
-      // adjust startTime to continue
       this.startTime = new Date( new Date().getTime() - this.elapsedSeconds * 1000 );
     }
 
@@ -60,45 +58,6 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
     }, 1000 );
   }
 
-  // start (): void
-  // {
-  //   if ( this.isRunning ) return;
-  //   this.startTime = new Date();
-  //   this.endTime = null;
-  //   this.isRunning = true;
-  //   this.duration = { hours: 0, minutes: 0, seconds: 0 };
-
-  //   this.intervalId = setInterval( () =>
-  //   {
-  //     this.updateDuration();
-  //     this.blinkColon = !this.blinkColon;
-  //   }, 1000 );
-  // }
-
-  // stop (): void
-  // {
-  //   if ( !this.isRunning ) return;
-  //   this.endTime = new Date();
-  //   this.isRunning = false;
-  //   this.blinkColon = false;
-
-  //   if ( this.intervalId )
-  //   {
-  //     clearInterval( this.intervalId );
-  //     this.intervalId = null;
-  //   }
-
-  //   this.updateDuration();
-
-  //   const diff = Math.floor(
-  //     ( this.endTime.getTime() - this.startTime!.getTime() ) / 1000
-  //   );
-  //   this.sessions.unshift( {
-  //     startTime: this.startTime!,
-  //     endTime: this.endTime,
-  //     durationSeconds: diff
-  //   } );
-  // }
   stop (): void
   {
     if ( !this.isRunning ) return;
@@ -115,23 +74,10 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
 
     this.updateDuration();
 
-    // ✅ store elapsed seconds
     this.elapsedSeconds =
       Math.floor( ( this.endTime.getTime() - this.startTime!.getTime() ) / 1000 );
 
-    // ❗ OPTIONAL: only push session when fully done (not resume case)
   }
-  // private updateDuration (): void
-  // {
-  //   if ( !this.startTime ) return;
-  //   const now = this.isRunning ? new Date() : this.endTime!;
-  //   const diff = Math.floor( ( now.getTime() - this.startTime.getTime() ) / 1000 );
-  //   this.duration = {
-  //     hours: Math.floor( diff / 3600 ),
-  //     minutes: Math.floor( ( diff % 3600 ) / 60 ),
-  //     seconds: diff % 60
-  //   };
-  // }
   private updateDuration (): void
   {
     if ( !this.startTime ) return;
@@ -206,7 +152,10 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
       }
     } );
   }
-
+  handleModalRequestAttendance ()
+  {
+    this.requestAttendance = !this.requestAttendance;
+  }
   ngOnDestroy (): void
   {
     if ( this.intervalId ) clearInterval( this.intervalId );

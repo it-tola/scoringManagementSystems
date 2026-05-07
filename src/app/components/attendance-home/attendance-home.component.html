@@ -73,3 +73,36 @@
 		</div>
 	</div>
 </div>
+<div class="bg-white p-5 rounded-3xl shadow-md">
+	<div class="flex justify-between items-center mb-6">
+		<button class="btn btn-success rounded-full px-5" (click)="handleModalRequestAttendance()">
+			{{ requestAttendance ? 'Close Modal' : 'Request Attendance' }}
+			<i class="fa-solid" [ngClass]="requestAttendance ? 'fa-xmark' : 'fa-plus'"></i>
+		</button>
+	</div>
+	@if (requestAttendance) {
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		<div>
+			<label class="font-semibold mb-1 block">Request Type</label>
+			<input type="text" class="input input-bordered w-full rounded-full" placeholder="Select Type"
+				list="types" />
+			<datalist id="types">
+				<option value="Late Attendance"></option>
+				<option value="Absent Request"></option>
+				<option value="Medical Leave"></option>
+				<option value="Permission Leave"></option>
+			</datalist>
+		</div>
+		<div class="">
+			<label class="font-semibold mb-1 block">Reason</label>
+			<input class="input input-default rounded-full border border-base-300 w-full"
+				placeholder="Write your reason here...">
+		</div>
+	</div>
+	<div class="flex justify-end mt-5">
+		<button class="btn btn-primary px-8 rounded-full">
+			Submit Request
+		</button>
+	</div>
+	}
+</div>
