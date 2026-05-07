@@ -32,6 +32,8 @@ export const routes: Routes = [
 
             {
                 path: 'admin',
+                canActivateChild: [ LoginGuard ],
+                data: { roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
                 loadComponent: () =>
                     import( './components/admin-page/admin-page.component' )
                         .then( m => m.AdminPageComponent )

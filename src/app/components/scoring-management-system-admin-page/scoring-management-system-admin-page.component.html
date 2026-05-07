@@ -1,9 +1,6 @@
 <div class="flex h-screen bg-gray-50 font-sans overflow-hidden">
-  <!-- Skeleton Loader -->
   <div *ngIf="isLoading; else dashboardContent" class="flex h-screen w-full bg-gray-100">
-    <!-- ===================== SIDEBAR SKELETON ===================== -->
     <aside class="flex flex-col bg-[#1a2a5e] p-4 w-64 space-y-6">
-      <!-- Logo -->
       <div class="flex items-center gap-3 mb-4">
         <div class="h-10 w-10 rounded-full bg-blue-400 animate-pulse"></div>
         <div class="flex flex-col gap-1">
@@ -11,7 +8,6 @@
           <div class="h-3 w-20 bg-gray-300 rounded animate-pulse"></div>
         </div>
       </div>
-      <!-- Navigation Sections -->
       <div class="flex-1 space-y-4 overflow-y-auto">
         <ng-container *ngFor="let section of [1,2,3]">
           <div class="h-3 w-3/4 bg-gray-400 rounded animate-pulse mx-2 mb-2"></div>
@@ -62,7 +58,7 @@
         </div>
       </div>
       <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-4">
-        <div *ngFor="let section of navSections; trackBy: trackByTitle">
+        <div *ngFor="let section of filteredSections; trackBy: trackByTitle">
           @if(sidebarOpen()){
           <p class="text-[10px] font-semibold text-gray-300/70 tracking-widest px-2 mb-1">
             {{ section.title }}
