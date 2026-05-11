@@ -8,85 +8,11 @@
     }
 </div>
 @switch (activeTab()) {
-@case ('ROLE') {
-<div class="flex bg-white text-gray-800 font-mono">
-    <!-- SIDEBAR -->
-    <div class="w-[220px] border-r border-gray-200 bg-gray-50 overflow-y-auto py-5">
-        <div class="text-[9px] px-5 text-gray-400 uppercase">
-            System Roles
-        </div>
-        <div *ngFor="let role of roles" (click)="selectRole(role)" class="px-5 py-3 cursor-pointer hover:bg-gray-100"
-            [class.bg-gray-100]="selectedRole.name === role.name">
-            <div class="flex justify-between mb-1">
-                <span class="text-[13px] text-gray-800">
-                    {{role.name}}
-                </span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-gray-200 text-gray-600" [ngClass]="role.badgeClass">
-                    {{role.badge}}
-                </span>
-            </div>
-            <div class="text-[10px] text-gray-500">
-                {{role.desc}}
-            </div>
-        </div>
-        <!-- <div *ngFor="let role of getAllRoles" (click)="selectRole(role)"
-            class="px-5 py-3 cursor-pointer hover:bg-gray-100" [class.bg-gray-100]="selectedRole.name === role.name">
-            <div class="flex justify-between mb-1">
-                <span class="text-[13px] text-gray-800">
-                    {{role.name}}
-                </span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-gray-200 text-gray-600" [ngClass]="role.badgeClass">
-                    {{role.badge}}
-                </span>
-            </div>
-            <div class="text-[10px] text-gray-500">
-                {{role.desc}}
-            </div>
-        </div> -->
-    </div>
-    <!-- MAIN -->
-    <div class="flex-1 p-6 overflow-y-auto bg-white">
-        <!-- HEADER -->
-        <div class="flex justify-between mb-6">
-            <h2 class="text-[15px] text-gray-900">
-                {{selectedRole.name}} Permissions
-            </h2>
-            <div class="flex border border-gray-200 rounded overflow-hidden">
-                <button class="px-3 py-1 text-xs hover:bg-gray-100" (click)="viewMode='grid'">
-                    Grid
-                </button>
-                <button class="px-3 py-1 text-xs hover:bg-gray-100" (click)="viewMode='json'">
-                    JSON
-                </button>
-            </div>
-        </div>
-        <!-- GRID VIEW -->
-        <div *ngIf="viewMode==='grid'" class="grid grid-cols-2 gap-4">
-            <div *ngFor="let mod of selectedRole.modules"
-                class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <div class="mb-3 border-b border-gray-200 pb-2 text-gray-900 font-medium">
-                    {{mod.icon}} {{mod.title}}
-                </div>
-                <div *ngFor="let perm of mod.perms" class="flex justify-between py-1">
-                    <span class="text-[12px] text-gray-700">
-                        {{perm.label}}
-                    </span>
-                    <input type="checkbox" [(ngModel)]="perm.enabled" class="accent-blue-500" />
-                </div>
-            </div>
-        </div>
-        <!-- JSON VIEW -->
-        <div *ngIf="viewMode==='json'" class="bg-white border border-gray-200 p-4 rounded">
-            <pre class="text-gray-800 text-xs">{{getJson()}}</pre>
-        </div>
-    </div>
-</div>
-}
-@default {
+@case ('PERMISSION') {
 <button class="btn btn-primary" (click)="showModalPermission()">
-    <i class="fa-solid fa-circle-plus"></i> Permission
+    <i class="fa-solid fa-circle-plus"></i> {{ ModalPermission ? 'Close Modal' : 'Create Permission' }}
 </button>
-@if(ModalPermission()){
+@if(ModalPermission){
 <form [formGroup]="permissionForm" class="space-y-4">
     <div>
         <label class="label">
@@ -112,13 +38,100 @@
             <option value="USER_MANAGEMENT">User Management</option>
         </select>
     </div>
-    <div class="pt-2">
+    <div class="pt-2 rounded-full">
         <button type="submit" (click)="createPermission()" aria-label="Submit" aria-disabled="permissionForm.invalid"
-            class="btn btn-primary w-full">
+            class="btn btn-primary w-full rounded-full">
             <i class="fa-solid fa-cloud-arrow-up"></i> Submit
         </button>
     </div>
 </form>
+}@else {
+<div class="flex bg-white text-gray-800 font-mono">
+    <div class="w-[220px] border-r border-gray-200 bg-gray-50 overflow-y-auto py-5">
+        <div class="text-[9px] px-5 text-gray-400 uppercase">
+            System Roles
+        </div>
+        <div *ngFor="let role of roles" (click)="selectRole(role)" class="px-5 py-3 cursor-pointer hover:bg-gray-100"
+            [class.bg-gray-100]="selectedRole.name === role.name">
+            <div class="flex justify-between mb-1">
+                <span class="text-[13px] text-gray-800">
+                    {{role.name}}
+                </span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-gray-200 text-gray-600" [ngClass]="role.badgeClass">
+                    {{role.badge}}
+                </span>
+            </div>
+            <div class="text-[10px] text-gray-500">
+                {{role.desc}}
+            </div>
+        </div>
+    </div>
+    <div class="flex-1 p-6 overflow-y-auto bg-white">
+        <div class="flex justify-between mb-6">
+            <h2 class="text-[15px] text-gray-900">
+                {{selectedRole.name}} Permissions
+            </h2>
+            <div class="flex border border-gray-200 rounded overflow-hidden">
+                <button class="px-3 py-1 text-xs hover:bg-gray-100" (click)="viewMode='grid'">
+                    Grid
+                </button>
+                <button class="px-3 py-1 text-xs hover:bg-gray-100" (click)="viewMode='json'">
+                    JSON
+                </button>
+            </div>
+        </div>
+        <div *ngIf="viewMode==='grid'" class="grid grid-cols-2 gap-4">
+            <div *ngFor="let mod of selectedRole.modules"
+                class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                <div class="mb-3 border-b border-gray-200 pb-2 text-gray-900 font-medium">
+                    {{mod.icon}} {{mod.title}}
+                </div>
+                <div *ngFor="let perm of mod.perms" class="flex justify-between py-1">
+                    <span class="text-[12px] text-gray-700">
+                        {{perm.label}}
+                    </span>
+                    <input type="checkbox" [(ngModel)]="perm.enabled" class="accent-blue-500" />
+                </div>
+            </div>
+        </div>
+        <div *ngIf="viewMode==='json'" class="bg-white border border-gray-200 p-4 rounded">
+            <pre class="text-gray-800 text-xs">{{getJson()}}</pre>
+        </div>
+    </div>
+</div>
+}
+}
+@default {
+<button class="btn btn-primary" (click)="handleModalRequestAttendance()">
+    <i class="fa-solid fa-circle-plus"></i> {{ roleModal ? 'Close Modal' : 'Create Role' }}
+</button>
+@if(roleModal){
+<div>
+    <label class="label">
+        <span class="label-text">Role Name</span>
+    </label>
+    <input type="text" class="input input-bordered w-full rounded-full" placeholder="Select"
+        [(ngModel)]="roleRequest.name" list="roleList" />
+    <datalist id="roleList">
+        @for (role of createRoles; track role) {
+        <option [value]="role">{{role}}</option>
+        }
+    </datalist>
+</div>
+<div>
+    <label class="label">
+        <span class="label-text">Description</span>
+    </label>
+    <input type="text" [(ngModel)]="roleRequest.description" class="input input-bordered w-full rounded-full"
+        placeholder="Enter description" />
+</div>
+<div class="pt-2 rounded-full">
+    <button type="submit" (click)="handelCreateRole()" aria-label="Submit" aria-disabled="permissionForm.invalid"
+        class="btn btn-primary w-full">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Submit
+    </button>
+</div>
+
 }@else {
 <div class="hidden sm:block mt-5">
     <table class="table w-full">
@@ -145,12 +158,10 @@
                 </td>
                 <td class="px-4 py-3">
                     <div class="flex justify-start gap-2">
-                        <!-- View button: show for everyone except ROLE_ADMIN -->
                         <button type="button" aria-label="View"
                             class="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs">
                             <i class="fa-solid fa-eye"></i>
                         </button>
-                        <!-- Edit button: show only for ROLE_ADMIN -->
                         @if(currentUserRole === 'ROLE_ADMIN'){
                         <button type="button" aria-label="Edit"
                             class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">

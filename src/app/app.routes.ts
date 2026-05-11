@@ -85,7 +85,17 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import( './components/system-log-page/system-log-page.component' )
                         .then( m => m.SystemLogPageComponent )
-            },
+            }, {
+                path: 'check-attendance',
+                loadComponent: () =>
+                    import( './components/view-attendance-page/view-attendance-page.component' )
+                        .then( m => m.ViewAttendancePageComponent )
+            }, {
+                path: 'check-attendance/attendance-request',
+                loadComponent: () =>
+                    import( './components/attendance-request-page/attendance-request-page.component' )
+                        .then( m => m.AttendanceRequestPageComponent )
+            }
         ]
     },
     {
