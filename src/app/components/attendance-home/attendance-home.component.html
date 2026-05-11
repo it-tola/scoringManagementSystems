@@ -39,7 +39,11 @@
 				<div class="flex flex-col gap-1 px-4 py-3">
 					<span class="text-xs uppercase text-base-content/40">Start</span>
 					<span class="font-mono text-xs text-success">
+<<<<<<< HEAD
 						{{ startTime }} </span>
+=======
+						{{ startTime || '-----' }} </span>
+>>>>>>> origin
 				</div>
 
 				<div class="flex flex-col gap-1 px-4 py-3">
@@ -72,4 +76,40 @@
 			</button>
 		</div>
 	</div>
+<<<<<<< HEAD
+=======
+</div>
+<div class="bg-white p-5 rounded-3xl shadow-md">
+	<div class="flex justify-between items-center mb-6">
+		<button class="btn btn-success rounded-full px-5" (click)="handleModalRequestAttendance()">
+			{{ requestAttendance ? 'Close Modal' : 'Request Attendance' }}
+			<i class="fa-solid" [ngClass]="requestAttendance ? 'fa-xmark' : 'fa-plus'"></i>
+		</button>
+	</div>
+	@if (requestAttendance) {
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		<div>
+			<label class="font-semibold mb-1 block">Request Type</label>
+			<input type="text" class="input input-bordered w-full rounded-full" placeholder="Select Type"
+				[(ngModel)]="attendanceRequest.requestType" list="requestType" />
+			<datalist id="requestType">
+				<option value="Late Attendance"></option>
+				<option value="Absent Request"></option>
+				<option value="Medical Leave"></option>
+				<option value="Permission Leave"></option>
+			</datalist>
+		</div>
+		<div class="">
+			<label class="font-semibold mb-1 block">Reason</label>
+			<input class="input input-default rounded-full border border-base-300 w-full"
+				[(ngModel)]="attendanceRequest.reason" placeholder="Write your reason here...">
+		</div>
+	</div>
+	<div class="flex justify-end mt-5">
+		<button class="btn btn-primary px-8 rounded-full" type="submit" (click)="handleAttendanceStaffRequest()">
+			Submit Request
+		</button>
+	</div>
+	}
+>>>>>>> origin
 </div>

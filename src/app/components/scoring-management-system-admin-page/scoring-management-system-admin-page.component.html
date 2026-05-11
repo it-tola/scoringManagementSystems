@@ -64,6 +64,7 @@
             {{ section.title }}
           </p>
           }
+
           <button type="button" *ngFor="let item of section.items; trackBy: trackByLabel"
             (click)="onClickRouter(item.route)" aria-label="{{ item.label }}"
             class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 hover:cursor-pointer"

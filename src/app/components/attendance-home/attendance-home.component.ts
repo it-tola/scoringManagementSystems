@@ -1,8 +1,16 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+<<<<<<< HEAD
 import { IAttendanceStaff } from 'src/app/models/attendance-staff.model';
 import { AttendanceStaffServiceService } from 'src/app/api/attendance-staff-service/attendance-staff-service.service';
 import Swal from 'sweetalert2';
+=======
+import { FormsModule } from '@angular/forms';
+import { IAttendanceStaffTimeWrok, IAttendanceStaffRequest } from 'src/app/models/attendance-staff.model';
+import { AttendanceStaffServiceService } from 'src/app/api/attendance-staff-service/attendance-staff-service.service';
+import Swal from 'sweetalert2';
+import { ApiResponse, ErrorRespone } from 'src/app/models/Department.models';
+>>>>>>> origin
 
 export interface AttendanceSession
 {
@@ -14,7 +22,11 @@ export interface AttendanceSession
 @Component( {
   selector: 'app-attendance-home',
   standalone: true,
+<<<<<<< HEAD
   imports: [ CommonModule ],
+=======
+  imports: [ CommonModule, FormsModule ],
+>>>>>>> origin
   templateUrl: './attendance-home.component.html',
   styleUrl: './attendance-home.component.css'
 } )
@@ -26,6 +38,10 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
   {
     const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
     this.currentUserId = user.userId;
+<<<<<<< HEAD
+=======
+    this.attendanceRequest.userId = this.currentUserId;
+>>>>>>> origin
   }
 
   startTime: Date | null = null;
@@ -34,6 +50,10 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
   sessions: AttendanceSession[] = [];
   duration = { hours: 0, minutes: 0, seconds: 0 };
   blinkColon = false;
+<<<<<<< HEAD
+=======
+  requestAttendance: boolean = false
+>>>>>>> origin
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private elapsedSeconds = 0;
@@ -43,13 +63,19 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
 
     this.isRunning = true;
 
+<<<<<<< HEAD
     // Only set startTime first time
+=======
+>>>>>>> origin
     if ( !this.startTime )
     {
       this.startTime = new Date();
     } else
     {
+<<<<<<< HEAD
       // adjust startTime to continue
+=======
+>>>>>>> origin
       this.startTime = new Date( new Date().getTime() - this.elapsedSeconds * 1000 );
     }
 
@@ -60,6 +86,7 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
     }, 1000 );
   }
 
+<<<<<<< HEAD
   // start (): void
   // {
   //   if ( this.isRunning ) return;
@@ -99,6 +126,8 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
   //     durationSeconds: diff
   //   } );
   // }
+=======
+>>>>>>> origin
   stop (): void
   {
     if ( !this.isRunning ) return;
@@ -115,6 +144,7 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
 
     this.updateDuration();
 
+<<<<<<< HEAD
     // ✅ store elapsed seconds
     this.elapsedSeconds =
       Math.floor( ( this.endTime.getTime() - this.startTime!.getTime() ) / 1000 );
@@ -132,6 +162,12 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
   //     seconds: diff % 60
   //   };
   // }
+=======
+    this.elapsedSeconds =
+      Math.floor( ( this.endTime.getTime() - this.startTime!.getTime() ) / 1000 );
+
+  }
+>>>>>>> origin
   private updateDuration (): void
   {
     if ( !this.startTime ) return;
@@ -139,7 +175,11 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
     const now = this.isRunning ? new Date() : this.endTime!;
     const diff = Math.floor( ( now.getTime() - this.startTime.getTime() ) / 1000 );
 
+<<<<<<< HEAD
     this.elapsedSeconds = diff; // keep synced
+=======
+    this.elapsedSeconds = diff;
+>>>>>>> origin
 
     this.duration = {
       hours: Math.floor( diff / 3600 ),
@@ -181,7 +221,11 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
       return ( new Date( date.getTime() - tzOffset ) ).toISOString().slice( 0, -1 );
     };
 
+<<<<<<< HEAD
     const data: IAttendanceStaff = {
+=======
+    const data: IAttendanceStaffTimeWrok = {
+>>>>>>> origin
       userId: this.currentUserId,
       startDate: toLocalISOString( startTime ),
       endDate: toLocalISOString( endTime ),
@@ -206,7 +250,47 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
       }
     } );
   }
+<<<<<<< HEAD
 
+=======
+  attendanceRequest: IAttendanceStaffRequest = {
+    userId: '',
+    reason: "",
+    requestType: ""
+  };
+  handleAttendanceStaffRequest ()
+  {
+    if ( !this.attendanceRequest ) return;
+
+    this.attendanceStaffService.requestAttendance( this.attendanceRequest ).subscribe( {
+      next: ( Response: ApiResponse<IAttendanceStaffRequest[]> ) =>
+      {
+        {
+          Swal.fire( {
+            title: 'Success',
+            text: Response.message,
+            icon: 'success'
+          } );
+        }
+      },
+      error: ( error: ApiResponse<ErrorRespone[]> ) =>
+      {
+        Swal.fire( {
+          title: 'Failed',
+          text: error.message,
+          icon: 'error'
+        } );
+      }
+    } )
+  }
+
+
+
+  handleModalRequestAttendance ()
+  {
+    this.requestAttendance = !this.requestAttendance;
+  }
+>>>>>>> origin
   ngOnDestroy (): void
   {
     if ( this.intervalId ) clearInterval( this.intervalId );

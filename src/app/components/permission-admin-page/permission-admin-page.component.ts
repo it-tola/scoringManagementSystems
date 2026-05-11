@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import Swal from 'sweetalert2';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RolePermissionServiceService } from 'src/app/api/role-permission-service/role-permission-service.service';
+import { IRoleReqest } from 'src/app/models/role-request.model';
+import { ApiResponse, ErrorRespone } from 'src/app/models/Department.models';
 interface Permission
 {
   label: string;
@@ -36,14 +38,17 @@ interface Role
 } )
 export class PermissionAdminPageComponent implements OnInit
 {
-  activeTab = signal( 'Results' );
-  tabs = [ 'PERMISSION', 'ROLE' ];
+  activeTab = signal( 'ROLE' );
+  tabs = [ 'ROLE', 'PERMISSION' ];
+  createRoles: String[] = [ 'ROLE_TEACHER', 'ROLE_SPERVOISOR', 'ROLE_ACCONT', 'ROLE_HR', 'ROLE_PBLICADMINISTRATOR', 'ROLE_PRICIPAL', 'ROLE_ASSISTEN', 'ROLE_CLEANER' ];
   permissionForm!: FormGroup;
   rolesList: any[] = [];
   permissionList: any[] = [];
-  ModalPermission = signal( false );
+  ModalPermission: Boolean = false;
   currentUserRole: string = '';
+  roleModal: Boolean = false
   permission: any[] = [ "READ", "WRITE", "UPDATE", "DETELE" ]
+  currentUserId: String;
   constructor( private fb: FormBuilder, private router: Router, private rolePermissionService: RolePermissionServiceService )
   {
     this.permissionForm = this.fb.group( {
@@ -55,24 +60,42 @@ export class PermissionAdminPageComponent implements OnInit
   ngOnInit (): void
   {
     const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
-
+    this.currentUserId = user.userId;
     this.currentUserRole = user.role;
     this.getAllPermission();
     this.handleGetAllRoles();
 
   }
-  // Actions
-  setActiveTab ( tab: string ): void
-  {
-    this.activeTab.set( tab );
+  roleRequest: IRoleReqest = {
+    name: '',
+    description: '',
+    status: 'Active',
   }
-  showModalPermission ()
+  handelCreateRole ()
   {
-    this.ModalPermission.set( true );
-  }
-  hideModalPermission ()
-  {
-    this.ModalPermission.set( false );
+    console.log( "Role createdAt", this.roleRequest )
+    if ( !this.roleRequest )
+      return;
+    this.rolePermissionService.createRole( this.roleRequest ).subscribe( {
+      next: ( Response: ApiResponse<IRoleReqest[]> ) =>
+      {
+        Swal.fire( {
+          title: 'Success',
+          text: Response.message,
+          icon: 'success'
+        } );
+        this.roleModal = false;
+        this.handleGetAllRoles();
+      },
+      error: ( error: ApiResponse<ErrorRespone[]> ) =>
+      {
+        Swal.fire( {
+          title: 'Success',
+          text: error.message,
+          icon: 'success'
+        } );
+      }
+    } )
   }
   public createPermission ()
   {
@@ -80,7 +103,7 @@ export class PermissionAdminPageComponent implements OnInit
       next: ( res ) =>
       {
         this.permissionList = res.data;
-        this.hideModalPermission();
+        // this.hideModalPermission();
         this.getAllPermission();
         Swal.fire( {
           title: 'Success',
@@ -191,7 +214,22 @@ export class PermissionAdminPageComponent implements OnInit
       }
     ];
   }
-
+  handleModalRequestAttendance ()
+  {
+    this.roleModal = !this.roleModal;
+  }
+  setActiveTab ( tab: string ): void
+  {
+    this.activeTab.set( tab );
+  }
+  showModalPermission ()
+  {
+    this.ModalPermission = !this.ModalPermission;
+  }
+  // hideModalPermission ()
+  // {
+  //   this.ModalPermission.set( false );
+  // }
   getJson (): string
   {
     const out: any = {
