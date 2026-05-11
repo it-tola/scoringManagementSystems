@@ -85,9 +85,6 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import( './components/system-log-page/system-log-page.component' )
                         .then( m => m.SystemLogPageComponent )
-<<<<<<< HEAD
-            },
-=======
             }, {
                 path: 'check-attendance',
                 loadComponent: () =>
@@ -99,7 +96,6 @@ export const routes: Routes = [
                     import( './components/attendance-request-page/attendance-request-page.component' )
                         .then( m => m.AttendanceRequestPageComponent )
             }
->>>>>>> origin
         ]
     },
     {

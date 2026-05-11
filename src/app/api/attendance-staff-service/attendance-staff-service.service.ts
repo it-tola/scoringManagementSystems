@@ -4,11 +4,7 @@ import { AuthServiceService } from '../auth/auth.service.service';
 import { Observable } from 'rxjs';
 import { environments } from 'src/environments/environments.dev';
 import { ApiResponse } from 'src/app/models/Department.models';
-<<<<<<< HEAD
-import { IAttendanceStaff } from 'src/app/models/attendance-staff.model';
-=======
 import { IAttendanceStaffTimeWrok, IAttendanceResponse, IAttendanceStaffRequest, AdminApprovedAttendanceRequest, iAttendanceStaffResponse } from 'src/app/models/attendance-staff.model';
->>>>>>> origin
 const api_exstension = '/attendance'
 @Injectable( {
   providedIn: 'root',
@@ -28,22 +24,14 @@ export class AttendanceStaffServiceService
     return this.headers;
   }
 
-<<<<<<< HEAD
-  public insertAttendanceStaff ( data: IAttendanceStaff ): Observable<ApiResponse<IAttendanceStaff>>
-  {
-    return this.http.post<ApiResponse<IAttendanceStaff>>(
-=======
   public insertAttendanceStaff ( data: IAttendanceStaffTimeWrok ): Observable<ApiResponse<IAttendanceStaffTimeWrok>>
   {
     return this.http.post<ApiResponse<IAttendanceStaffTimeWrok>>(
->>>>>>> origin
       this.API,
       data,
       { headers: this.getHeadersWithToken() }
     );
   }
-<<<<<<< HEAD
-=======
 
   public retrieveAttendance (): Observable<ApiResponse<IAttendanceResponse[]>>
   {
@@ -78,5 +66,4 @@ export class AttendanceStaffServiceService
       { headers: this.getHeadersWithToken() }
     )
   }
->>>>>>> origin
 }

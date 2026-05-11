@@ -1,16 +1,9 @@
-<<<<<<< HEAD
-export interface IAttendanceStaff
-=======
 export interface IAttendanceStaffTimeWrok
->>>>>>> origin
 {
 	userId: string;
 	startDate: Date | string;
 	endDate: Date | string;
 
-<<<<<<< HEAD
-}	
-=======
 }
 
 export interface IAttendanceResponse
@@ -50,4 +43,3 @@ export interface iAttendanceStaffResponse
 	fullName: string;
 	reqestDate: Date
 }
->>>>>>> origin
