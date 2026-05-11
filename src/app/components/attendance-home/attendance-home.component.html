@@ -106,3 +106,111 @@
 	</div>
 	}
 </div>
+<div class="flex flex-col items-center gap-6 p-6">
+	<div class="card bg-base-100 border border-base-300 w-full max-w-sm shadow-sm">
+		<div class="card-body gap-5 p-6">
+			<div class="flex items-center justify-between">
+				<h2 class="card-title text-sm font-medium tracking-widest uppercase text-base-content/60">
+					Attendance
+				</h2>
+				<div class="badge" [class.badge-success]="isRunning" [class.badge-error]="!isRunning && endTime"
+					[class.text-black]="!isRunning && endTime" [class.badge-ghost]="!isRunning && !endTime">
+					{{ isRunning ? 'Running' : endTime ? 'Stopped' : 'Default' }}
+				</div>
+			</div>
+			<div class="flex items-end justify-center gap-1">
+				<div class="flex flex-col items-center gap-1">
+					<span class="font-mono text-5xl font-bold tracking-tighter" [class.text-success]="isRunning">
+						{{ pad(duration.hours) }}
+					</span>
+					<span class="text-xs uppercase tracking-widest text-base-content/40">hr</span>
+				</div>
+				<span class="font-mono text-4xl font-bold pb-5 text-base-content/30"
+					[class.opacity-20]="blinkColon">:</span>
+				<div class="flex flex-col items-center gap-1">
+					<span class="font-mono text-5xl font-bold tracking-tighter" [class.text-success]="isRunning">
+						{{ pad(duration.minutes) }}
+					</span>
+					<span class="text-xs uppercase tracking-widest text-base-content/40">min</span>
+				</div>
+				<span class="font-mono text-4xl font-bold pb-5 text-base-content/30"
+					[class.opacity-20]="blinkColon">:</span>
+				<div class="flex flex-col items-center gap-1">
+					<span class="font-mono text-5xl font-bold tracking-tighter" [class.text-success]="isRunning">
+						{{ pad(duration.seconds) }}
+					</span>
+					<span class="text-xs uppercase tracking-widest text-base-content/40">sec</span>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-2 divide-x divide-base-300 border border-base-300 rounded-xl">
+				<div class="flex flex-col gap-1 px-4 py-3">
+					<span class="text-xs uppercase text-base-content/40">Start</span>
+					<span class="font-mono text-xs text-success">
+						{{ startTime || '-----' }} </span>
+				</div>
+
+				<div class="flex flex-col gap-1 px-4 py-3">
+					<span class="text-xs uppercase text-base-content/40">End</span>
+					<span class="font-mono text-xs text-error">
+						{{ endTime || '-----' }}
+					</span>
+				</div>
+				<button class="btn btn-success btn-sm gap-2 text-white me-2" (click)="start()" [disabled]="isRunning">
+					<i class="fa-solid fa-play"></i>
+					Start
+				</button>
+				<button class="btn btn-error btn-sm gap-2 text-white ms-2" (click)="stop()" [disabled]="!isRunning">
+					<i class="fa-solid fa-stop"></i>
+					Stop
+				</button>
+			</div>
+
+		</div>
+	</div>
+	<div class="w-full max-w-sm flex flex-col gap-2" *ngIf="startTime && endTime">
+		<p class="text-xs uppercase tracking-widest text-base-content/40 px-1">Session log</p>
+		<div class="flex items-center justify-between bg-base-100 border border-base-300 rounded-xl px-4 py-3">
+			<span class="font-mono text-xs text-base-content/70">
+				{{ formatShort(startTime) }} → {{ formatShort(endTime) }}
+			</span>
+			<span class="font-mono text-xs text-base-content/50">{{ formatDuration(elapsedSeconds) }}</span>
+			<button class="btn btn-success btn-sm" (click)="handleCreateAttendanceStaff({startTime, endTime})">
+				Confirm Attendance
+			</button>
+		</div>
+	</div>
+</div>
+<div class="bg-white p-5 rounded-3xl shadow-md">
+	<div class="flex justify-between items-center mb-6">
+		<button class="btn btn-success rounded-full px-5" (click)="handleModalRequestAttendance()">
+			{{ requestAttendance ? 'Close Modal' : 'Request Attendance' }}
+			<i class="fa-solid" [ngClass]="requestAttendance ? 'fa-xmark' : 'fa-plus'"></i>
+		</button>
+	</div>
+	@if (requestAttendance) {
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		<div>
+			<label class="font-semibold mb-1 block">Request Type</label>
+			<input type="text" class="input input-bordered w-full rounded-full" placeholder="Select Type"
+				[(ngModel)]="attendanceRequest.requestType" list="requestType" />
+			<datalist id="requestType">
+				<option value="Late Attendance"></option>
+				<option value="Absent Request"></option>
+				<option value="Medical Leave"></option>
+				<option value="Permission Leave"></option>
+			</datalist>
+		</div>
+		<div class="">
+			<label class="font-semibold mb-1 block">Reason</label>
+			<input class="input input-default rounded-full border border-base-300 w-full"
+				[(ngModel)]="attendanceRequest.reason" placeholder="Write your reason here...">
+		</div>
+	</div>
+	<div class="flex justify-end mt-5">
+		<button class="btn btn-primary px-8 rounded-full" type="submit" (click)="handleAttendanceStaffRequest()">
+			Submit Request
+		</button>
+	</div>
+	}
+</div>

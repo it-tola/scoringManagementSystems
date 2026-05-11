@@ -149,13 +149,11 @@
                             <div class="text-xs text-gray-400">ID: #{{student.studentCode}}</div>
                         </div>
                     </div>
-                    <!-- Actions -->
                     <div class="flex flex-wrap gap-1 mt-2">
                         <button (click)="updateStatus(student, 'Present')" class="btn btn-xs">P</button>
                         <button (click)="updateStatus(student, 'Absent')" class="btn btn-xs">A</button>
                         <button (click)="updateStatus(student, 'Late')" class="btn btn-xs">L</button>
                     </div>
-                    <!-- History -->
                     <div class="flex gap-1 mt-2">
                         <span *ngFor="let color of student.history" class="w-2 h-2 rounded-full"
                             [style.backgroundColor]="color"></span>

@@ -3,6 +3,8 @@ import { environments } from 'src/environments/environments.dev';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthServiceService } from '../auth/auth.service.service';
+import { ApiResponse } from 'src/app/models/Department.models';
+import { IRoleReqest } from 'src/app/models/role-request.model';
 const api_extension = '/permissions';
 const api_extension1 = '/roles';
 @Injectable( {
@@ -37,9 +39,17 @@ export class RolePermissionServiceService
   {
     return this.httpClient.get<any>( this.API, this.getHttpOption() );
   }
-  // path set roles and controll
   public getAllRoles (): Observable<any>
   {
     return this.httpClient.get<any>( this.API1, this.getHttpOption() );
   }
+
+  public createRole ( data: IRoleReqest ): Observable<ApiResponse<IRoleReqest[]>>
+  {
+    return this.httpClient.post<ApiResponse<IRoleReqest[]>>(
+      this.API1,
+      data, this.getHttpOption()
+    )
+  }
+
 }

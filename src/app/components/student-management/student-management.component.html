@@ -1,6 +1,5 @@
-<!-- Desktop Table -->
 <div class="flex justify-end items-end gap-2 mb-4">
-    <!-- Search -->
+
     <div class="relative w-full max-w-sm">
         <label class="input input-bordered flex items-center gap-1 rounded-full">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" viewBox="0 0 24 24" fill="none"
@@ -50,7 +49,6 @@
 <ul class="steps w-full mb-6 mt-5">
     <li class="step" [class.step-primary]="currentStep >= 1">Student Information</li>
     <li class="step" [class.step-primary]="currentStep >= 2">Address Information</li>
-    <!-- <li class="step" [class.step-primary]="currentStep >= 3">Review</li> -->
 </ul>
 <form [formGroup]="studentForm">
     @if(currentStep === 1){
@@ -218,7 +216,6 @@
         </div>
     </div>
 </div>
-<!-- Mobile Cards -->
 <div class="sm:hidden p-1 mt-5">
     <div class="grid grid-cols-2 gap-2">
         <div *ngFor="let students of students; let i = index"

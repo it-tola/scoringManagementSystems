@@ -66,10 +66,18 @@ export class ScoringManagementSystemAdminPageComponent implements OnInit
         { icon: 'fa-solid fa-user-shield', label: 'Permissions Roles', route: '/permissions', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fa-solid fa-user-plus', label: 'Create Accounts', route: '/signup', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fa-solid fa-people-roof', label: 'Academic Programs', route: '/class-semester', roles: [ 'ROLE_ADMIN' ] },
+<<<<<<< HEAD
         { icon: 'fa-solid fa-list-check', label: 'Student Reports', route: '/student-management', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Scores', route: '/upload-score', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER', 'ROLE_STAFF' ] },
         { icon: 'fa-solid fa-list-check', label: 'Attendance', route: '/students', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER' ] },
+=======
+        { icon: 'fa-solid fa-list-check', label: 'Student Reports', route: '/student-management', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
+        { icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Scores', route: '/upload-score', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
+        { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
+        { icon: 'fa-solid fa-list-check', label: 'Attendance Students', route: '/students', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER' ] },
+        { icon: 'fa-solid fa-clipboard-user', label: 'View Attendances', route: '/check-attendance', roles: [ 'ROLE_ADMIN' ] },
+>>>>>>> origin
         { icon: 'fa-solid fa-clock-rotate-left', label: 'System Logs', route: '/system-log', roles: [ 'ROLE_ADMIN' ] },
       ],
     },
