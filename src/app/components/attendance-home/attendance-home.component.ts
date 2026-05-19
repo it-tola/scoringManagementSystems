@@ -24,11 +24,49 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
 {
   currentUserId: string = '';
   constructor( private readonly attendanceStaffService: AttendanceStaffServiceService ) { }
+  private readonly STORAGE_KEY = 'attendanceTimerState';
+
   ngOnInit (): void
   {
     const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
     this.currentUserId = user.userId;
     this.attendanceRequest.userId = this.currentUserId;
+    this.loadState();
+  }
+
+  saveState(): void {
+    const state = {
+      isRunning: this.isRunning,
+      startTime: this.startTime ? this.startTime.toISOString() : null,
+      endTime: this.endTime ? this.endTime.toISOString() : null,
+      elapsedSeconds: this.elapsedSeconds
+    };
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(state));
+  }
+
+  loadState(): void {
+    const savedState = localStorage.getItem(this.STORAGE_KEY);
+    if (savedState) {
+      const state = JSON.parse(savedState);
+      this.isRunning = state.isRunning;
+      this.startTime = state.startTime ? new Date(state.startTime) : null;
+      this.endTime = state.endTime ? new Date(state.endTime) : null;
+      this.elapsedSeconds = state.elapsedSeconds || 0;
+
+      if (this.isRunning) {
+        this.intervalId = setInterval( () =>
+        {
+          this.updateDuration();
+          this.blinkColon = !this.blinkColon;
+        }, 1000 );
+      } else if (this.startTime) {
+        this.updateDuration();
+      }
+    }
+  }
+
+  clearState(): void {
+    localStorage.removeItem(this.STORAGE_KEY);
   }
 
   startTime: Date | null = null;
@@ -57,6 +95,8 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
       this.startTime = new Date( new Date().getTime() - this.elapsedSeconds * 1000 );
     }
 
+    this.saveState();
+
     this.intervalId = setInterval( () =>
     {
       this.updateDuration();
@@ -84,6 +124,7 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
     this.elapsedSeconds =
       Math.floor( ( this.endTime.getTime() - this.startTime!.getTime() ) / 1000 );
 
+    this.saveState();
   }
   private updateDuration (): void
   {
@@ -148,6 +189,12 @@ export class AttendanceHomeComponent implements OnDestroy, OnInit
           text: res.message,
           icon: 'success'
         } );
+        this.clearState();
+        this.startTime = null;
+        this.endTime = null;
+        this.isRunning = false;
+        this.elapsedSeconds = 0;
+        this.duration = { hours: 0, minutes: 0, seconds: 0 };
       },
       error: ( err ) =>
       {

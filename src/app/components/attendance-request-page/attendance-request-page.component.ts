@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StudentsServiceService } from 'src/app/api/students-service/students-service.service';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms'
+import Swal from 'sweetalert2'
 import { ListScoreServiceService } from 'src/app/api/list-score-service/list-score-service.service';
 import { AttendanceStaffServiceService } from 'src/app/api/attendance-staff-service/attendance-staff-service.service';
 import { StudentScoreResponse } from 'src/app/models/StudentScoreReport.model';
@@ -10,7 +12,7 @@ import { IAttendanceResponse, AdminApprovedAttendanceRequest, iAttendanceStaffRe
 
 @Component( {
   selector: 'app-attendance-request-page',
-  imports: [ CommonModule ],
+  imports: [ CommonModule, FormsModule ],
   templateUrl: './attendance-request-page.component.html',
   styleUrl: './attendance-request-page.component.css',
 } )
@@ -21,14 +23,24 @@ export class AttendanceRequestPageComponent implements OnInit
   attendanceStaff: IAttendanceResponse[] = [];
   attendancestaffResponse: iAttendanceStaffResponse[] = [];
   requestAttendance: Boolean = false;
+  selectedAttendanceId: String | null = null;
   adminApproveAttendanceRequest: AdminApprovedAttendanceRequest = {
     approveId: '',
     rejectReason: '',
-    approveType: ''
+    approvedType: ''
   }
+  currentUserId: String = '';
   constructor( private studentService: StudentsServiceService, private router: Router, private listScoreService: ListScoreServiceService, private attendanceStaffService: AttendanceStaffServiceService ) { }
   ngOnInit (): void
   {
+
+    const user = JSON.parse(
+      localStorage.getItem( 'currentUser' ) || '{}'
+    );
+
+    this.currentUserId = user.userId;
+
+    this.adminApproveAttendanceRequest.approveId = this.currentUserId;
     this.handleStudentScoreReport();
     this.handleRetrieveAttendanceStaffReqest();
     this.handleRetrieveAttendanceStaff();
@@ -84,8 +96,8 @@ export class AttendanceRequestPageComponent implements OnInit
       {
         this.attendanceStaff = Response.data;
         const failList = this.attendanceStaff.filter( s => s.userId );
-        console.log( failList )
-        console.log( "Response List Attendance", this.attendanceStaff )
+        // console.log( failList )
+        // console.log( "Response List Attendance", this.attendanceStaff )
       },
       error: ( error: ApiResponse<ErrorRespone[]> ) =>
       {
@@ -100,22 +112,56 @@ export class AttendanceRequestPageComponent implements OnInit
       next: ( Response: ApiResponse<iAttendanceStaffResponse[]> ) =>
       {
         this.attendancestaffResponse = Response.data;
-        console.log( "response data", this.attendancestaffResponse )
+      },
+      error: ( error: ErrorRespone ) =>
+      {
+        this.errorResponse = error;
+        console.log( "Error Response", this.errorResponse );
       }
     } )
   }
 
-  private handleAdminApproveAttendanceStaff ( id: String )
+  handleModalRequestAttendance ( id: string )
   {
-
+    this.selectedAttendanceId = id;
+    this.requestAttendance = true;
   }
 
-  handleModalRequestAttendance ( id: String )
-  {
-    console.log( "id response", id )
-    this.requestAttendance = !this.requestAttendance
-  }
 
+  handleAdminApproveAttendanceStaff ()
+  {
+    this.adminApproveAttendanceRequest.approveId = this.currentUserId;
+    if ( !this.adminApproveAttendanceRequest.approveId || !this.adminApproveAttendanceRequest.rejectReason.trim() || !this.adminApproveAttendanceRequest.approvedType.trim() ) return null;
+    this.attendanceStaffService.AdminApproveAttendanceRequest( this.selectedAttendanceId,
+      this.adminApproveAttendanceRequest
+    ).subscribe( {
+      next: ( Response: ApiResponse<AdminApprovedAttendanceRequest[]> ) =>
+      {
+        Swal.fire( {
+          title: 'Success',
+          text: `${ Response.message }`,
+          icon: 'success',
+          confirmButtonText: 'OK'
+        } ).then( ( result ) =>
+        {
+          if ( result.isConfirmed )
+          {
+            this.requestAttendance = false;
+            this.handleRetrieveAttendanceStaffReqest();
+          }
+        } )
+      },
+      error: ( error: ErrorRespone ) =>
+      {
+        Swal.fire( {
+          title: 'Error',
+          text: `${ error.message }`,
+          icon: 'error',
+          confirmButtonText: 'OK'
+        } )
+      }
+    } )
+  }
   navigateRouter ( url: String )
   {
     this.router.navigate( [ url ] );

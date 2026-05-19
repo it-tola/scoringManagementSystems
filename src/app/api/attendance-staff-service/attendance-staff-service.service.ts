@@ -50,10 +50,10 @@ export class AttendanceStaffServiceService
     );
   }
 
-  public AdminApproveAttendanceRequest ( id: string, data: AdminApprovedAttendanceRequest ): Observable<ApiResponse<AdminApprovedAttendanceRequest[]>>
+  public AdminApproveAttendanceRequest ( id: String | null, data: AdminApprovedAttendanceRequest ): Observable<ApiResponse<AdminApprovedAttendanceRequest[]>>
   {
-    return this.http.post<ApiResponse<AdminApprovedAttendanceRequest[]>>(
-      `${ this.API }/admin/approve/attendance/s${ id }`,
+    return this.http.put<ApiResponse<AdminApprovedAttendanceRequest[]>>(
+      `${ this.API }/admin/approve/attendance/${ id }`,
       data,
       { headers: this.getHeadersWithToken() }
     );

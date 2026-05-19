@@ -40,7 +40,8 @@ export class PermissionAdminPageComponent implements OnInit
 {
   activeTab = signal( 'ROLE' );
   tabs = [ 'ROLE', 'PERMISSION' ];
-  createRoles: String[] = [ 'ROLE_TEACHER', 'ROLE_SPERVOISOR', 'ROLE_ACCONT', 'ROLE_HR', 'ROLE_PBLICADMINISTRATOR', 'ROLE_PRICIPAL', 'ROLE_ASSISTEN', 'ROLE_CLEANER' ];
+  createRoles: String[] = [ 'ROLE_TEACHER', 'ROLE_SUPERVOISOR', 'ROLE_ACCONT', 'ROLE_HR', 'ROLE_PBLICADMINISTRATOR', 'ROLE_PRICIPAL', 'ROLE_ASSISTEN',
+    'ROLE_CLEANER', 'ROLE_ADMIN', 'ROLE_MANAGER', 'ROLE_DEPARTMENT_ADMIN', 'ROLE_LIBRARY_ADMIN' ];
   permissionForm!: FormGroup;
   rolesList: any[] = [];
   permissionList: any[] = [];

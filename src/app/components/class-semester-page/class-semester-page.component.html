@@ -558,16 +558,9 @@
         <div class="absolute right-4 bottom-4 opacity-10 text-6xl">📅</div>
     </div>
 </div>
-<!-- Filters & Table Section -->
 <div class="bg-white rounded-lg border border-slate-100 shadow-sm overflow-hidden">
-    <!-- Toolbar -->
     <div class="p-6 flex flex-wrap justify-between items-center border-b border-slate-50 gap-4">
         <div class=""></div>
-        <!-- <div class="tabs tabs-boxed bg-slate-100 p-1 rounded-xl">
-            <a class="tab tab-active bg-[#001529] text-white rounded-lg">All Courses</a>
-            <a class="tab text-slate-500">Undergraduate</a>
-            <a class="tab text-slate-500">Postgraduate</a>
-        </div> -->
         <div class="flex items-center gap-6">
             <div class="form-control">
                 <label class="label cursor-pointer gap-3">
@@ -679,27 +672,14 @@
                 (click)="changePage((pageResponse?.pageNumber?? 0) + 1)">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
-
         </div>
-        <!-- <div class="join">
-            <button class="join-item btn btn-xs btn-ghost" aria-label="Previous" [disabled]="pageResponse?.first"
-                (click)="changePage(pageResponse?.number - 1)"><i class="fa-solid fa-chevron-left"></i></button>
-            @for(pageNumber of pageResponse.totalPages; track pageNumber){
-            <button class="join-item btn btn-xs bg-[#001529] text-white" aria-label="{{'Page' + pageNumber + 1}}"
-                (click)="changePage(pageNumber)">{{ pageNumber}}</button>
-            }
-            <button class="join-item btn btn-xs btn-ghost" aria-label="Next" [disabled]="pageResponse?.last"
-                (click)="changePage(pageResponse?.number + 1)"><i class="fa-solid fa-chevron-right"></i></button>
-        </div> -->
     </div>
 </div>
 <dialog id="my_modal_3" class="modal">
     <div class="modal-box">
-        <!-- <form method="dialog" [formGroup]="formCreateClasses"> -->
         <form method="dialog" [formGroup]="formCreateClass">
             <button type="button" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
                 onclick="my_modal_3.hiddenModal()" aria-label="Close">✕</button>
-            <!-- Name -->
             <div class="form-control">
                 <label class="label">
                     <span class="label-text">ឈ្មោះ​ ថ្នាក់</span>
@@ -707,7 +687,6 @@
                 <input type="text" name="name" formControlName="name" required placeholder="Enter course name"
                     class="input input-bordered w-full rounded-full" />
             </div>
-            <!-- Department -->
             <div class="form-control w-full">
                 <label class="label">
                     <span class="label-text font-bold uppercase text-xs rounded-full">នាយកដ្ឋាន</span></label>
@@ -717,7 +696,6 @@
                     }
                 </select>
             </div>
-            <!-- AcademicYear -->
             <div class="form-control">
                 <label class="label">
                     <span class="label-text">ឆ្នាំសិក្សា</span>
@@ -725,7 +703,6 @@
                 <input type="text" name="academic_year" formControlName="academicYear" required
                     placeholder="e.g. 2025-2026" class="input input-bordered w-full rounded-full" />
             </div>
-            <!-- Generation -->
             <div class="form-control">
                 <label class="label">
                     <span class="label-text">ជំនាន់</span>
@@ -747,7 +724,6 @@
 @default {
 @if(modalCreateDepartment){
 <div class="card">
-    <!-- File Preview Strip -->
     <div class="preview-strip" *ngIf="imagePreview">
         <div class="preview-img">
             <img [src]="imagePreview" alt="preview"
@@ -868,9 +844,6 @@
     <div *ngFor="let dept of getAllDepartment"
         class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
         <div class="flex justify-between items-start mb-8">
-            <!-- <div [class]="'p-4 rounded-2xl ' + dept.color">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div> -->
             <div class=""></div>
             <div class="flex gap-1">
                 <button class="btn btn-warning btn-sm btn-circle text-slate-300" aria-label="Edit">

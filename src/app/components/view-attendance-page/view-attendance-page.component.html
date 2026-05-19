@@ -84,8 +84,11 @@
 					<td class="text-sm font-medium text-slate-600">{{ $index +1}}</td>
 					<td class="text-sm font-medium text-slate-600">{{ student.fullName }}</td>
 					<td>
-						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-white text-[10px] gap-1"
-							[ngClass]="{'bg-green-500': student.status ==='ACTIVE','bg-orange-500': student.status ==='LATE' , 'bg-red-500': student.status ==='Absent',}">
+						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-[10px] gap-1" [ngClass]="{
+    'text-green-500': student.status == 'ACTIVE',
+    'text-orange-500': student.status == 'LATE',
+    'text-red-500': student.status == 'ABSENT',
+    'text-blue-500': student.status == 'LEAVE'}">
 							{{ student.status }}
 						</div>
 					</td>

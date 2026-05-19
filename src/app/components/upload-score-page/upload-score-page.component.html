@@ -7,7 +7,7 @@
         <div class="form-control w-full">
             <label class="label"><span
                     class="label-text font-bold uppercase text-xs rounded-full">Department</span></label>
-            <select class="select select-bordered bg-white rounded-full" formControlName="departmentId">
+            <select class="select rounded-full w-full text-slate-500" formControlName="departmentId">
                 @for (department of department; track $index) {
                 <option [value]="department.departmentId">{{ department.name }}</option>
                 }
@@ -15,7 +15,7 @@
         </div>
         <div class="form-control w-full">
             <label class="label"><span class="label-text font-bold uppercase text-xs">Subject</span></label>
-            <select class="select select-bordered bg-white rounded-full" formControlName="subjectId">
+            <select class="select rounded-full w-full text-slate-500" formControlName="subjectId">
                 @for (subject of getAllsubject; track $index) {
                 <option [value]="subject.id">{{ subject.name }}</option>
                 }
@@ -24,7 +24,7 @@
         <div class="form-control w-full">
             <label class="label"><span
                     class="label-text font-bold uppercase text-xs rounded-full">Semester</span></label>
-            <select class="select select-bordered bg-white rounded-full" formControlName="semesterId">
+            <select class="select rounded-full w-full text-slate-500" formControlName="semesterId">
                 @for (semester of semesters; track $index) {
                 <option [value]="semester.id">{{ semester.name }}</option>
                 }

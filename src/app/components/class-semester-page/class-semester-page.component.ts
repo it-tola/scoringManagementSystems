@@ -93,7 +93,6 @@ export class ClassSemesterPageComponent implements OnInit
       {
         this.getAllCourse = Response.content;
         this.countCourse = Response.content.length;
-        // console.log( this.getAllCourse )
       },
       error: ( err ) =>
       {

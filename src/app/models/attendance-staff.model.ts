@@ -31,7 +31,7 @@ export interface AdminApprovedAttendanceRequest
 {
 	approveId: String;
 	rejectReason: string;
-	approveType: String;
+	approvedType: String;
 }
 
 export interface iAttendanceStaffResponse

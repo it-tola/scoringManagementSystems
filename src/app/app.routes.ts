@@ -95,6 +95,12 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import( './components/attendance-request-page/attendance-request-page.component' )
                         .then( m => m.AttendanceRequestPageComponent )
+            },
+            {
+                path: 'check-attendance/attendance-request/view-attendance',
+                loadComponent: () =>
+                    import( './components/list-view-attendane-staff/list-view-attendane-staff.component' )
+                        .then( m => m.ListViewAttendaneStaffComponent )
             }
         ]
     },

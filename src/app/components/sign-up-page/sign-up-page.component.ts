@@ -6,7 +6,6 @@ import { SignupAdminPageService } from 'src/app/api/signup-admin-page/signup-adm
 import { AuthServiceService } from 'src/app/api/auth/auth.service.service';
 import { Router } from '@angular/router';
 import { User } from 'src/app/models/Users';
-import { user } from '@angular/fire/auth';
 interface Role
 {
   id: number;
@@ -49,8 +48,8 @@ export class SignUpPageComponent implements OnInit
       fullName: [ '', [ Validators.required, Validators.minLength( 3 ), Validators.maxLength( 20 ) ] ],
       email: [ '', [ Validators.required, Validators.email ] ],
       password: [ '', [ Validators.required, Validators.minLength( 6 ) ] ],
-      role: [ '', [ Validators.required ] ],
-      rememberMe: [ true ]
+      gender: [ '', [ Validators.required ] ],
+      role: [ '', [ Validators.required ] ]
     } );
 
     this.signupForm.get( 'password' )?.valueChanges.subscribe( value =>
@@ -148,6 +147,7 @@ export class SignUpPageComponent implements OnInit
           showConfirmButton: false,
         } );
         this.closeForm();
+        this.signupForm.reset();
         this.getAllUsers();
       },
       error: ( err ) =>
