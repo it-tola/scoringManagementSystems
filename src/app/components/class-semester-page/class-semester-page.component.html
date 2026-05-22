@@ -218,6 +218,7 @@
                 <label class="label"><span
                         class="label-text font-bold uppercase text-xs rounded-full">department</span></label>
                 <select class="select select-bordered bg-white rounded-full" formControlName="departmentId">
+                    <option value="">Select Department</option>
                     @for (department of getAllDepartment; track $index) {
                     <option value="{{department.id}}">{{ department.name }}</option>
                     }
@@ -341,7 +342,7 @@
             <div class="flex items-center gap-3">
                 <div class="avatar shadow-md">
                     <div class="w-10 rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="dept.thumbnail" alt="image" />
+                        <img [src]="environment.image_url + '/subject/' + dept.thumbnail" alt="image" />
                     </div>
                 </div>
                 <div>
@@ -691,6 +692,7 @@
                 <label class="label">
                     <span class="label-text font-bold uppercase text-xs rounded-full">នាយកដ្ឋាន</span></label>
                 <select class="select select-bordered bg-white rounded-full" formControlName="departmentId">
+                    <option value="">Select Department</option>
                     @for (dept of getAllDepartment; track $index) {
                     <option [value]="dept.id">{{ dept.name }}</option>
                     }
@@ -860,7 +862,7 @@
             <div class="flex items-center gap-3">
                 <div class="avatar shadow-md">
                     <div class="w-10 rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="dept.thumbnail" alt="image" />
+                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
                     </div>
                 </div>
                 <div>

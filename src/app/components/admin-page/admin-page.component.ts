@@ -54,6 +54,7 @@ export class AdminPageComponent implements OnInit
   performance: PerformanceBar[] = [];
   studentsList: StudentScoreResponse[] = [];
   class: ClassResponse[] = [];
+  getAllCourse: any[] = [];
   tabs = [ 'Admissions', 'Fees', 'Syllabus', 'Results View Bar Chart', 'Transport', 'Finance' ];
   constructor( private studentService: StudentsServiceService, private router: Router, private listScoreService: ListScoreServiceService, private departmentClassService: DepartmentClassServiceService ) { }
   ngOnInit (): void
@@ -61,6 +62,7 @@ export class AdminPageComponent implements OnInit
     this.handleGetAllStudent();
     this.handleStudentScoreReport();
     this.handleGetAllClass();
+    this.handleGetAllCourse();
   }
   private handleGetAllStudent ()
   {
@@ -181,6 +183,20 @@ export class AdminPageComponent implements OnInit
       error: ( error ) =>
       {
         this.errorResponse = error.message;
+      }
+    } )
+  }
+
+  private handleGetAllCourse ()
+  {
+    this.departmentClassService.getAllCourse().subscribe( {
+      next: ( Response: any ) =>
+      {
+        this.getAllCourse = Response.content;
+      },
+      error ( error )
+      {
+        console.log( error )
       }
     } )
   }

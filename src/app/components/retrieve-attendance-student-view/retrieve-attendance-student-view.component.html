@@ -1,0 +1,57 @@
+<div class="card bg-white shadow-sm mb-10 overflow-hidden">
+	<div class="flex justify-between items-center p-6 border-b border-slate-50">
+		<h3 class="font-bold text-slate-800">Attendance Record</h3>
+		<div class="flex gap-4 text-[10px] font-bold text-slate-400 uppercase">
+			<span class="hover:cursor-pointer bg-green-400 rounded-lg p-1 hover:bg-green-600 text-white"><i
+					class="fa-solid fa-cloud-arrow-up me-1"></i>Go
+				to Approve Attendance</span>
+			<span>List View Attendane Staff</span>
+		</div>
+	</div>
+	<div class="overflow-x-auto">
+		<table class="table w-full">
+			<thead class="bg-slate-50/50 text-[10px] text-slate-400 uppercase">
+				<tr>
+					<th>Number</th>
+					<th>Instructor Name</th>
+					<th>Student Name Khmer</th>
+					<th>Student Name English</th>
+					<th>Class Name</th>
+					<th>Subject Name</th>
+					<th>Status</th>
+					<th>Created Date</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (attendance of attendanceStudent; track $index) {
+				<tr class="hover:bg-slate-50 transition-colors">
+					<td class="text-sm font-medium text-slate-600">{{ $index +1}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.fullName }}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.khFirstName +' '+ attendance.khLastName
+						}}
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.enFirstName + ' ' +
+						attendance.enLastName }}
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.className}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.subjectName}}</td>
+					<td>
+						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-[10px] gap-1">
+							{{ attendance.status }}
+						</div>
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.createAt}}</td>
+					<td>
+						<button
+							class="btn btn-ghost btn-xs text-white bg-yellow-500 cursor-pointer hover:text-white me-2"><i
+								class="fa-solid fa-pen"></i></button>
+						<button class="btn btn-ghost btn-xs text-white bg-red-500 cursor-pointer hover:text-white"><i
+								class="fa-solid fa-trash"></i></button>
+					</td>
+				</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>

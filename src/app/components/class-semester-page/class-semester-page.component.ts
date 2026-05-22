@@ -9,7 +9,6 @@ import { CourseFormComponent } from '../course-form/course-form.component';
 import { SignupAdminPageService } from 'src/app/api/signup-admin-page/signup-admin-page.service';
 import { name } from '@cloudinary/url-gen/actions/namedTransformation';
 import { environments } from 'src/environments/environments.dev';
-import { SystemLogPageComponent } from '../system-log-page/system-log-page.component';
 import { ApiResponse, Department, ClassResponse } from 'src/app/models/Department.models';
 import { PageResponse } from 'src/app/models/PageResponse.model';
 @Component( {
@@ -46,6 +45,7 @@ export class ClassSemesterPageComponent implements OnInit
   countDepartment: Number = 0;
   currentUserRole: string = '';
   errorResponse: any[] = [];
+  environment = environments;
   // constructor 
   constructor( private fb: FormBuilder, private router: Router, private departmentClassService: DepartmentClassServiceService, private signupAdminPageService: SignupAdminPageService )
   {
@@ -109,7 +109,7 @@ export class ClassSemesterPageComponent implements OnInit
       {
         this.getAllDepartment = res.data;
         this.countDepartment = res.data.length;
-        // console.log( "department", this.getAllDepartment );
+        console.log( "department", this.getAllDepartment );
       },
       error: ( err ) =>
       {

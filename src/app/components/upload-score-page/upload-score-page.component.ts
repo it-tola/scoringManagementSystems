@@ -94,6 +94,7 @@ export class UploadScorePageComponent implements OnInit
       next: ( Response ) =>
       {
         this.getAllsubject = Response.data;
+        // console.log( this.getAllsubject )
       },
       error: ( errorResponse ) =>
       {

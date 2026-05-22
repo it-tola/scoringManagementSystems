@@ -43,3 +43,20 @@ export interface iAttendanceStaffResponse
 	fullName: string;
 	reqestDate: Date
 }
+
+export interface IAttendanceApprovedResponse
+{
+	id: String;
+	reason: String;
+	rejectReason: String;
+	requestDate: Date;
+	approvedDate: Date;
+	requestType: String;
+	approvedType: String;
+	user: String;
+	approvedName: String;
+	requestName: String;
+	approvedBy: String;
+	createdAr: Date;
+	updatedAt: Date;
+}
