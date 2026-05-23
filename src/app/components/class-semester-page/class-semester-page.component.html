@@ -1,4 +1,3 @@
-<!-- Tab Buttons -->
 <div class="flex flex-wrap justify-end gap-1 border-b border-gray-100 pb-3">
     @for (tab of tabs; track tab) {
     <button class="btn btn-sm px-4 transition-all" [class.btn-primary]="activeTab() === tab" aria-label="Tab"
@@ -9,7 +8,6 @@
 </div>
 @switch (activeTab()) {
 @case ('SEMESTERS') {
-<!-- Header Section -->
 <header class="flex justify-between items-start mb-8">
     <div>
         <p class="text-xs font-bold uppercase tracking-widest text-green-700 mb-1">Academic Timeline</p>
@@ -18,125 +16,152 @@
             windows for the upcoming decade.</p>
     </div>
 </header>
-<div class="grid grid-cols-12 gap-5">
-    <!-- Left Column: Configuration & Visualization -->
-    <div class="col-span-8 space-y-4">
-        <!-- Configuration Details Card -->
+<div class="grid grid-cols-12 gap-5 md:flex-row">
+    <div class="col-span-12 lg:col-span-8">
         <div class="card bg-white shadow-xl border border-slate-100 overflow-visible">
-            <div class="card-body p-0">
-                <div class="flex">
-                    <!-- Form Side -->
-                    <div class="p-8 flex-1">
-                        <h2 class="card-title text-slate-800 mb-6 flex items-center gap-2">
-                            <span class="text-green-600">📅</span> Configuration Details
-                        </h2>
-                        <form [formGroup]="formCreateSemester">
-                            <div class="grid grid-cols-2 gap-4 mb-6">
-                                <div class="form-control w-full">
-                                    <label class="label"><span
-                                            class="label-text font-bold text-slate-400 uppercase text-xs">Semester
-                                            Name</span></label>
-                                    <input type="text" formControlName="name" placeholder="name"
-                                        class=" input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none" />
-                                </div>
-                                <div class="form-control w-full">
-                                    <label class="label"><span
-                                            class="label-text font-bold text-slate-400 uppercase text-xs">Current
-                                            description</span></label>
-                                    <input type="text" formControlName="description" placeholder="description" class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2
+            <div class="p-0 flex-1">
+                <h2 class="card-title text-slate-800 mb-6 flex items-center gap-2">
+                    <span class="text-green-600">📅</span> Configuration Details
+                </h2>
+                <form [formGroup]="formCreateSemester">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="form-control ">
+                            <label class="label"><span
+                                    class="label-text font-bold text-slate-400 uppercase text-xs">Semester
+                                    Name</span></label>
+                            <input type="text" formControlName="name" placeholder="name"
+                                class=" input input-bordered  bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none" />
+                        </div>
+                        <div class="form-control ">
+                            <label class="label"><span
+                                    class="label-text font-bold text-slate-400 uppercase text-xs">Current
+                                    description</span></label>
+                            <input type="text" formControlName="description" placeholder="description" class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2
                                         focus:ring-green-400 focus:outline-none" />
-                                </div>
-                                <div class="form-control w-full">
-                                    <label class="label"><span
-                                            class="label-text font-bold text-slate-400 uppercase text-xs">Start
-                                            Date</span></label>
-                                    <input type="date" formControlName="startDate"
-                                        class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none rounded-full" />
-                                </div>
-                                <div class="form-control w-full">
-                                    <label class="label"><span
-                                            class="label-text font-bold text-slate-400 uppercase text-xs">End
-                                            Date</span></label>
-                                    <input type="date" formControlName="endDate"
-                                        class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none rounded-full" />
-                                </div>
-                            </div>
-                            <div class="flex gap-4">
-                                <button aria-label="Update Schedule" (click)="handleCreateSemester()"
-                                    aria-disabled="semesterForm.invalid"
-                                    class="btn bg-slate-900 text-white flex-1 border-none">Update Schedule</button>
-                                <button aria-label="Discard Changes" (click)="handleResetForm()"
-                                    aria-disabled="semesterForm.invalid"
-                                    class="btn btn-ghost text-slate-500 flex-1">Discard
-                                    Changes</button>
-                            </div>
-                        </form>
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span
+                                    class="label-text font-bold text-slate-400 uppercase text-xs">Start
+                                    Date</span></label>
+                            <input type="date" formControlName="startDate"
+                                class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none rounded-full" />
+                        </div>
+                        <div class="form-control w-full">
+                            <label class="label"><span class="label-text font-bold text-slate-400 uppercase text-xs">End
+                                    Date</span></label>
+                            <input type="date" formControlName="endDate"
+                                class="input input-bordered bg-slate-50 focus:border-green-500 focus:ring-2 focus:ring-green-400 focus:outline-none rounded-full" />
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-2 ">
+                        <button aria-label="Update Schedule" (click)="handleCreateSemester()"
+                            aria-disabled="semesterForm.invalid"
+                            class="btn bg-slate-900 text-white flex-1 border-none">Update Schedule</button>
+                        <button aria-label="Discard Changes" (click)="handleResetForm()"
+                            aria-disabled="semesterForm.invalid" class="btn btn-ghost text-slate-500 flex-1">Discard
+                            Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="hidden sm:block bg-white shadow-sm border mt-2 border-slate-100 card-body  flex-col h-[200px]">
+            <div class="relative px-4 pb-4">
+                <div class="h-px bg-slate-200 w-full absolute top-1/2 -translate-y-1/2"></div>
+                <div class="flex justify-between relative z-10 text-center">
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs font-bold">Name</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs font-bold">Description</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs font-bold">Start Date</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs font-bold">End Date</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs font-bold">Action</p>
                     </div>
                 </div>
             </div>
+            <div class=" flex-1 overflow-y-auto border-t">
+                <table class="table w-full">
+                    <tbody>
+                        @for (semester of getAllSemester; track semester.id) {
+                        <tr class="border-b">
+                            <td>{{ semester.name }}</td>
+                            <td>{{ semester.description }}</td>
+                            <td>{{ semester.startDate }}</td>
+                            <td>{{ semester.endDate }}</td>
+                            <td>
+                                <div class="flex justify-end gap-2">
+                                    <!-- Edit button: show only for ROLE_ADMIN -->
+                                    @if(currentUserRole !== "ROLE_STAFF"){
+                                    <button type="button" aria-label="Edit"
+                                        class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button type="button" aria-label="Delete"
+                                        class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <!-- Visualization Card -->
-        <div class="card bg-white shadow-sm border border-slate-100">
-            <div class="card-body flex flex-col h-[200px]">
-                <!-- Timeline (fixed on top) -->
-                <div class="relative px-4 pb-4">
-                    <div class="h-px bg-slate-200 w-full absolute top-1/2 -translate-y-1/2"></div>
-                    <div class="flex justify-between relative z-10 text-center">
-                        <div class="flex flex-col items-center">
-                            <p class="text-xs font-bold">Name</p>
+        <!-- moile responsive -->
+        <div class="sm:hidden mt-2 p-0">
+            <div class=" grid grid-cols-2 gap-2">
+                <div *ngFor="let semester of getAllSemester"
+                    class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+                    <div class="flex flex-col h-full">
+                        <div class="space-y-0.5 grow">
+
+                            <div class="text-gray-500 first-letter:uppercase">Semester Name : <span
+                                    class="text-gray-900">
+                                    {{
+                                    semester?.name}}</span></div>
+                            <div class="truncate font-medium first-letter:uppercase">Department Name :
+                                {{semester?.description}}
+                            </div>
+                            <div class="truncate text-gray-500" title="{{ students?.status }}">
+                                <span class="px-2 py-1 rounded text-white"
+                                    [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                                    {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                                </span>
+                            </div>
+                            <div class="text-gray-500 first-letter:uppercase">StartDate : <span class="text-gray-900">
+                                    {{
+                                    semester?.startDate}}</span></div>
+                            <div class="text-gray-500 first-letter:uppercase">EndDate : <span class="text-gray-900">
+                                    {{
+                                    semester?.endDate}}</span></div>
                         </div>
-                        <div class="flex flex-col items-center">
-                            <p class="text-xs font-bold">Description</p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <p class="text-xs font-bold">Start Date</p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <p class="text-xs font-bold">End Date</p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <p class="text-xs font-bold">Action</p>
+                        <div class="flex justify-between mt-1 space-x-1">
+                            <button type="button"
+                                class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                                aria-label="Edit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                                aria-label="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
                     </div>
-                </div>
-                <!-- Table scroll container -->
-                <div class="flex-1 overflow-y-auto border-t">
-                    <table class="table w-full">
-                        <tbody>
-                            @for (semester of getAllSemester; track semester.id) {
-                            <tr class="border-b">
-                                <td>{{ semester.name }}</td>
-                                <td>{{ semester.description }}</td>
-                                <td>{{ semester.startDate }}</td>
-                                <td>{{ semester.endDate }}</td>
-                                <td>
-                                    <div class="flex justify-end gap-2">
-                                        <!-- Edit button: show only for ROLE_ADMIN -->
-                                        @if(currentUserRole !== "ROLE_STAFF"){
-                                        <button type="button" aria-label="Edit"
-                                            class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">
-                                            <i class="fa-solid fa-pen-to-square"></i>
-                                        </button>
-                                        <button type="button" aria-label="Delete"
-                                            class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </button>
-                                        }
-                                    </div>
-                                </td>
-                            </tr>
-                            }
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Right Column: Cycle History -->
-    <div class="col-span-4 mb-0">
+    <div class="col-span-12 lg:col-span-4">
         <h2 class="text-xl font-bold text-slate-800 mb-6">Cycle History</h2>
         <div class="space-y-4">
-            <!-- Sidebar Card 1 (Planning) -->
             <div class="card bg-white border border-slate-200 shadow-sm mb-5">
                 <div class="p-5">
                     <div class="flex justify-between items-start mb-1">
@@ -152,7 +177,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Sidebar Card 2 (Active Highlight) -->
             <div class="card bg-slate-900 text-white shadow-xl ring-4 ring-slate-100 mb-5">
                 <div class="p-5">
                     <div class="flex justify-between items-start mb-1">
@@ -168,7 +192,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Sidebar Card 3 (Past) -->
             <div class="card bg-white shadow-sm border border-slate-100 mb-5">
                 <div class="p-5">
                     <div class="flex justify-between items-start mb-1">
@@ -191,8 +214,11 @@
 }
 @case ('SUBJECTS') {
 @if(modalCreateSubject){
-<div class="card">
-    <!-- File Preview Strip -->
+<button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
+    (click)="handleSubjectModal()" aria-label="Create New Subject">
+    <i class="fa-solid fa-plus"></i>
+    Close Modal Subject </button>
+<div class="card p-1 mt-5   ">
     <div class="preview-strip" *ngIf="imagePreview">
         <div class="preview-img">
             <img [src]="imagePreview" alt="preview"
@@ -206,14 +232,12 @@
             (click)="imagePreview = null; selectedFile = null">✕</button>
     </div>
     <form [formGroup]="formCreateSubject">
-        <!-- Name + Code row -->
-        <div class="field-row">
-            <div class="field">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="form-control">
                 <label for="name">Subject Name</label>
                 <input id="name" type="text" formControlName="name" class="rounded-full" autocapitalize=""
                     placeholder="e.g. Computer Science" />
             </div>
-            <!-- departmentId -->
             <div class="form-control w-full">
                 <label class="label"><span
                         class="label-text font-bold uppercase text-xs rounded-full">department</span></label>
@@ -224,7 +248,7 @@
                     }
                 </select>
             </div>
-            <div class="field">
+            <div class="form-control">
                 <label for="description">Description</label>
                 <input id="description" type="text" formControlName="description" class="rounded-full"
                     placeholder="e.g. CS-101" />
@@ -250,7 +274,6 @@
                     (change)="handleOnFileChangeSubject($event)" />
             </label>
         </div>
-        <!-- Buttons -->
         <div class="submit-row">
             <button type="button" (click)="handleCloseSubjectModal()" class="btn-cancel" aria-label="Cancel"
                 routerLink="/classes">Cancel</button>
@@ -265,7 +288,6 @@
     </form>
 </div>
 }@else {
-<!-- TOP NAV / TITLE -->
 <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
     <div class="space-y-1">
         <h1 class="text-4xl font-extrabold tracking-tight">
@@ -280,10 +302,9 @@
         <i class="fa-solid fa-plus"></i>
         Create New Subject </button>
 </div>
-<!-- STATS SECTION -->
 <div class="grid grid-cols-12 gap-6 mb-12">
     <div
-        class="col-span-12 lg:col-span-8 bg-white rounded-[2rem] border border-slate-100 shadow-sm p-8 flex flex-wrap md:flex-nowrap justify-between items-center">
+        class="col-span-12 lg:col-span-8 bg-white rounded-4xl border border-slate-100 shadow-sm p-8 flex flex-wrap md:flex-nowrap justify-between items-center">
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Total Faculty Load</p>
             <div class="flex items-center gap-3">
@@ -291,13 +312,13 @@
                 <span class="badge badge-success badge-soft text-[10px] font-bold py-3">+12% increase</span>
             </div>
         </div>
-        <div class="hidden md:block w-[1px] h-12 bg-slate-100"></div>
+        <div class="hidden md:block w-px h-12 bg-slate-100"></div>
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Subject Count</p>
             <span class="text-4xl font-black">{{countSubect}}</span>
             <span class="text-xs text-slate-400 ml-2">Active Units</span>
         </div>
-        <div class="hidden md:block w-[1px] h-12 bg-slate-100"></div>
+        <div class="hidden md:block w-px h-12 bg-slate-100"></div>
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Student Sat.</p>
             <span class="text-4xl font-black">4.9</span>
@@ -305,7 +326,7 @@
         </div>
     </div>
     <div
-        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-[2rem] p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
         <p class="text-slate-400 italic text-sm leading-relaxed relative z-10">
             "Excellence is not an act, but a habit of the institution."
         </p>
@@ -318,66 +339,98 @@
         <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-500/20 blur-3xl"></div>
     </div>
 </div>
-<!-- DEPARTMENT GRID -->
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-    <div *ngFor="let dept of getAllSubject"
-        class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-        <div class="flex justify-between items-start mb-8">
-            <!-- <div [class]="'p-4 rounded-2xl'">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div> -->
-            <div class=""></div>
-            <div class="flex gap-1">
-                <button class="btn btn-warning btn-sm btn-circle text-slate-300" aria-label="Update Subject">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </button>
-                <button class="btn btn-primary btn-sm btn-circle text-slate-300" aria-label="More Options">
-                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                </button>
-            </div>
-        </div>
-        <!-- <h3 class="text-2xl font-bold text-slate-800">{{dept.title}}</h3>
-        <p class="text-xs font-semibold text-slate-400 mb-8">{{dept.school}}</p> -->
-        <div class="flex justify-between items-center mb-8 border-b border-slate-50 pb-6">
-            <div class="flex items-center gap-3">
-                <div class="avatar shadow-md">
-                    <div class="w-10 rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="environment.image_url + '/subject/' + dept.thumbnail" alt="image" />
+<div class="hidden sm:block ">
+    <div class=" grid grid-cols-4 gap-2">
+        <div *ngFor="let dept of getAllSubject" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 grow">
+                    <div
+                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
+                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                    </div>
+                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.departmentName}}
+                    </div>
+                    <div class="text-gray-500 first-letter:uppercase">Subject Name : <span class="text-gray-900"> {{
+                            dept?.name}}</span></div>
+                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
+                            dept?.description}}</span></div>
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        </span>
                     </div>
                 </div>
-                <div>
-                    <p class="text-[14px] font-black">{{dept.departmentName}}</p>
-                    <p class="text-[10px] text-slate-400 uppercase tracking-tighter">{{dept.code}}</p>
+                <div class="flex justify-between mt-1 space-x-1">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
                 </div>
             </div>
-            <div class="text-right">
-                <p class="text-xl font-black">{{dept.name}}</p>
-                <p class="text-[14px] text-slate-800 tracking-tighter">{{dept.description}}</p>
+        </div>
+        <div (click)="handleSubjectModal()"
+            class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+            </div>
+            <h4 class="font-bold text-slate-600">Add More</h4>
+            <p class="text-xs text-slate-400">Expand the department</p>
+        </div>
+    </div>
+</div>
+<div class="sm:hidden p-0 mt-5">
+    <div class=" grid grid-cols-2 gap-2">
+        <div *ngFor="let dept of getAllSubject" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 grow">
+                    <div
+                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
+                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                    </div>
+                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.departmentName}}
+                    </div>
+                    <div class="text-gray-500 first-letter:uppercase">Subject Name : <span class="text-gray-900"> {{
+                            dept?.name}}</span></div>
+                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
+                            dept?.description}}</span></div>
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-1 space-x-1">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
             </div>
         </div>
-        <button aria-label="View Details"
-            class="btn btn-block bg-slate-50 hover:bg-slate-100 border-none text-slate-500 font-bold rounded-2xl group">
-            View Details
-            <lucide-icon name="arrow-right"
-                class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></lucide-icon>
-        </button>
-    </div>
-    <!-- ADD NEW BRANCH -->
-    <div​ (click)="handleSubjectModal()"
-        class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
-        <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
-            <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+        <div (click)="handleSubjectModal()"
+            class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+            </div>
+            <h4 class="font-bold text-slate-600">Add More</h4>
+            <p class="text-xs text-slate-400">Expand the Subject</p>
         </div>
-        <h4 class="font-bold text-slate-600">Add More subject</h4>
-        <p class="text-xs text-slate-400">Expand the subject</p>
-    </div​>
+    </div>
 </div>
 }
 }
 @case ('COURSES') {
-<!-- Header -->
 <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4 md:gap-0">
-    <!-- Left side: title and description -->
     <div class="max-w-2xl">
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#001529]">
             Courses & Curriculum
@@ -387,14 +440,12 @@
             distribution.
         </p>
     </div>
-    <!-- Right side: Add button -->
     <button aria-label="Add New Course"
         class="btn btn-neutral bg-[#001529] border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto"
         (click)="handleCreateCourseModal()">
         <span class="mr-2 text-lg">+</span> Add New Course
     </button>
 </header>
-<!-- Top Stats Row -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-2">Total Courses</p>
@@ -416,12 +467,10 @@
         <div class="absolute right-4 bottom-4 opacity-10 text-6xl">📅</div>
     </div>
 </div>
-<!-- Filters & Table Section -->
 <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
     @if(modalCreateCourse){
     <app-course-form></app-course-form>
     }@else{
-    <!-- Toolbar -->
     <div class="p-6 flex flex-wrap justify-between items-center border-b border-slate-50 gap-4">
         <div class=""></div>
         <div class="flex items-center gap-6">
@@ -440,9 +489,8 @@
         </div>
     </div>
     <!-- Table -->
-    <div class="overflow-x-auto bg-white rounded-xl shadow-sm">
+    <div class="hidden sm:block overflow-x-auto bg-white rounded-xl shadow-sm">
         <table class="table w-full">
-            <!-- 🔷 TABLE HEADER -->
             <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
                 <tr>
                     <th class="pl-8 py-4">Instructor</th>
@@ -454,13 +502,10 @@
                     <th class="text-right pr-8">Action</th>
                 </tr>
             </thead>
-            <!-- 🔷 TABLE BODY -->
             <tbody>
                 <tr *ngFor="let course of getAllCourse"
                     class="hover:bg-slate-50/50 transition-colors border-b border-slate-50">
-                    <!-- Instructor -->
                     <td class="font-bold text-sm me-4">{{ course.instructorName }}</td>
-                    <!-- Course Info -->
                     <td class="py-5 pl-8">
                         <div class="flex items-center gap-4">
                             <div class="font-bold text-sm">
@@ -468,7 +513,6 @@
                             </div>
                         </div>
                     </td>
-                    <!-- Subject -->
                     <td>
                         <span class="badge badge-ghost text-[9px] font-bold uppercase rounded-md py-3 px-3">
                             {{ course.subjectName }}
@@ -479,15 +523,12 @@
                             {{ course.semesterName }}
                         </span>
                     </td>
-                    <!-- Schedule (Loop) -->
                     <td>
                         <div *ngFor="let s of course.schedules" class="text-xs">
                             {{ s.dayOfWeek }} {{ s.startTime }}-{{ s.endTime }} (Room {{ s.room }})
                         </div>
                     </td>
-                    <!-- Duration -->
                     <td class="text-sm text-blue-600"> {{ course.startAt }} → {{ course.endAt }} </td>
-                    <!-- Action -->
                     <td class="text-right pr-8">
                         <button aria-label="Update Course"
                             class="btn btn-warning btn-xs text-white font-bold hover:text-warning me-1">
@@ -501,6 +542,37 @@
                 </tr>
             </tbody>
         </table>
+    </div>
+    <!-- mobile Responsive -->
+    <div class="sm:hidden p-0 mt-5">
+        <div class=" grid grid-cols-2 gap-2">
+            <div *ngFor="let course of getAllCourse" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+                <div class="flex flex-col h-full">
+                    <div class="space-y-0.5 grow">
+                        <div class="truncate font-medium first-letter:uppercase">instructorName :
+                            {{course?.instructorName}}
+                        </div>
+                        <div class="text-gray-500 first-letter:uppercase">Course Name : <span class="text-gray-900"> {{
+                                course?.name}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">SubjectName : <span class="text-gray-900"> {{
+                                course?.subjectName}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">SemesterName : <span class="text-gray-900"> {{
+                                course?.semesterName}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">Durations : <span class="text-gray-900"> {{
+                                course.startAt }} → {{ course.endAt }}</span></div>
+                        <div class="truncate text-gray-500" title="{{ course?.status }}">
+                            <span class="px-2 py-1 rounded text-white"
+                                [ngClass]="course?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                                {{ course?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                            </span>
+                        </div>
+                        <div *ngFor="let s of course.schedules" class="text-xs"> Schedules :
+                            {{ s.dayOfWeek }} {{ s.startTime }}-{{ s.endTime }} (Room {{ s.room }})
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <!-- Pagination -->
     <div class="p-6 border-t border-slate-50 flex justify-between items-center text-xs text-slate-400 font-medium">
@@ -518,26 +590,18 @@
 </div>
 }
 @case ('CLASSES') {
-<!-- Header -->
 <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4 md:gap-0">
-    <!-- Left side: title and description -->
     <div class="max-w-2xl">
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#001529]">
             Class
         </h1>
-        <!-- <p class="text-slate-500 mt-2 text-sm sm:text-base">
-            Curate and manage the intellectual foundation of our institution. Oversee departmental alignment and credit
-            distribution.
-        </p> -->
     </div>
-    <!-- Right side: Add button -->
     <button aria-label="addNewClass" type="button"
         class="btn btn-neutral bg-[#001529] border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto"
         onclick="my_modal_3.showModal()">
         <span class="mr-2 text-lg"><i class="fa-solid fa-plus"></i></span> Add New Class
     </button>
 </header>
-<!-- Top Stats Row -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-2">Total Class</p>
@@ -595,7 +659,6 @@
                 @for (class of getAllClass; track $index) {
                 <tr class="hover:bg-slate-50/50 border-b border-slate-50">
                     <td>{{$index +1}}</td>
-                    <!-- Column 1 -->
                     <td class="py-2 pl-2">
                         <div class="flex items-center gap-4">
                             <div class="text-blue-600 font-bold text-[14px]">
@@ -633,6 +696,36 @@
             </tbody>
         </table>
     </div>
+    <!-- mobile Responsive -->
+    <div class="sm:hidden p-0 mt-5">
+        <div class=" grid grid-cols-2 gap-2">
+            <div *ngFor="let dept of getAllClass" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+                <div class="flex flex-col h-full">
+                    <div class="space-y-0.5 grow">
+                        <div class="truncate font-medium first-letter:uppercase">Department Name :
+                            {{dept?.departmentName}}
+                        </div>
+                        <div class="text-gray-500 first-letter:uppercase">Class Name : <span class="text-gray-900"> {{
+                                dept?.name}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">Generation : <span class="text-gray-900"> {{
+                                dept?.generation}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">AcademicYear : <span class="text-gray-900"> {{
+                                dept?.academicYear}}</span></div>
+                        <div class="truncate text-gray-500" title="{{ students?.status }}">
+                            <span class="px-2 py-1 rounded text-white"
+                                [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                                {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                            </span>
+                        </div>
+                        <div class="text-gray-500 first-letter:uppercase">CreationAt : <span class="text-gray-900"> {{
+                                dept?.creationAt}}</span></div>
+                        <div class="text-gray-500 first-letter:uppercase">UpdatedAt : <span class="text-gray-900"> {{
+                                dept?.updatedAt}}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="p-4 flex justify-between text-xs text-slate-400">
         <span>
             Showing
@@ -647,19 +740,14 @@
             of <b>{{ pageResponse.totalElement }}</b> classes
         </span>
         <div class="flex items-center gap-1">
-
-            <!-- Previous -->
             <button class="btn btn-xs btn-ghost" [disabled]="!pageResponse?.hastPrevious"
                 (click)="changePage((pageResponse?.number ?? 0) - 2)">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
-            <!-- Pages -->
             <ng-container *ngFor="let page of visiblePages">
-                <!-- Ellipsis -->
                 <span *ngIf="page === '...'" class="btn btn-xs btn-ghost pointer-events-none tracking-widest">
                     ...
                 </span>
-                <!-- Page number -->
                 <button *ngIf="page !== '...'" (click)="changePage(+page - 1)"
                     class="btn btn-xs transition-all duration-200" [ngClass]="{
                 'bg-[#001529] text-white shadow-md scale-105': +page - 1 === pageResponse?.number,
@@ -667,8 +755,6 @@
                     {{ page }}
                 </button>
             </ng-container>
-
-            <!-- Next -->
             <button class="btn btn-xs btn-ghost" [disabled]="!pageResponse?.hastNext"
                 (click)="changePage((pageResponse?.pageNumber?? 0) + 1)">
                 <i class="fa-solid fa-chevron-right"></i>
@@ -676,11 +762,11 @@
         </div>
     </div>
 </div>
-<dialog id="my_modal_3" class="modal">
+<dialog id="my_modal_3" #my_modal_3 class="modal">
     <div class="modal-box">
         <form method="dialog" [formGroup]="formCreateClass">
             <button type="button" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-                onclick="my_modal_3.hiddenModal()" aria-label="Close">✕</button>
+                (click)="closeModal()">✕</button>
             <div class="form-control">
                 <label class="label">
                     <span class="label-text">ឈ្មោះ​ ថ្នាក់</span>
@@ -712,7 +798,6 @@
                 <input type="number" name="generation" formControlName="generation" required
                     placeholder="Enter generation" class="input input-bordered w-full rounded-full" />
             </div>
-            <!-- Submit -->
             <div class="form-control mt-6">
                 <button type="submit" class="btn btn-primary w-full" (click)="handleCreateClasses()"
                     aria-label="create class">
@@ -725,7 +810,12 @@
 }
 @default {
 @if(modalCreateDepartment){
-<div class="card">
+<button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all mt-5"
+    aria-label="Create New Department" (click)="departmentModal()">
+    <i class="fa-solid fa-plus"></i>
+    Close Moda Department
+</button>
+<div class="card p-2 mt-5">
     <div class="preview-strip" *ngIf="imagePreview">
         <div class="preview-img">
             <img [src]="imagePreview" alt="preview"
@@ -739,14 +829,12 @@
             (click)="imagePreview = null; selectedFile = null">✕</button>
     </div>
     <form [formGroup]="formCreateDepartment">
-        <!-- Name + Code row -->
-        <div class="field-row">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="field">
                 <label for="name">Department name</label>
                 <input id="name" type="text" formControlName="name" class="rounded-full"
                     placeholder="e.g. Computer Science" />
             </div>
-            <!-- description -->
             <div class="field">
                 <label for="description">Description</label>
                 <input id="description" type="text" formControlName="description" class="rounded-full"
@@ -754,7 +842,6 @@
             </div>
         </div>
         <div class="divider"></div>
-        <!-- Upload -->
         <div class="field">
             <label>Class image</label>
             <label class="upload-zone" for="fileInput">
@@ -773,7 +860,6 @@
                     (change)="handleOnFileChange($event)" />
             </label>
         </div>
-        <!-- Buttons -->
         <div class="submit-row">
             <button type="button" (click)="closeDepartmentModal()" class="btn-cancel" aria-label="Cancel"
                 routerLink="/classes">Cancel</button>
@@ -788,7 +874,6 @@
     </form>
 </div>
 }@else {
-<!-- TOP NAV / TITLE -->
 <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
     <div class="space-y-1">
         <h1 class="text-4xl font-extrabold tracking-tight">
@@ -799,15 +884,14 @@
         </p>
     </div>
     <button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
-        aria-label="Create New Department" (click)="openDepartmentModal()">
+        aria-label="Create New Department" (click)="departmentModal()">
         <i class="fa-solid fa-plus"></i>
         Create New Department
     </button>
 </div>
-<!-- STATS SECTION -->
 <div class="grid grid-cols-12 gap-6 mb-12">
     <div
-        class="col-span-12 lg:col-span-8 bg-white rounded-[2rem] border border-slate-100 shadow-sm p-8 flex flex-wrap md:flex-nowrap justify-between items-center">
+        class="col-span-12 lg:col-span-8 bg-white rounded-4xl border border-slate-100 shadow-sm p-8 flex flex-wrap md:flex-nowrap justify-between items-center">
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-600 mb-2">Total Faculty Load</p>
             <div class="flex items-center gap-3">
@@ -815,13 +899,13 @@
                 <span class="badge badge-success badge-soft text-[10px] font-bold py-3">+12% increase</span>
             </div>
         </div>
-        <div class="hidden md:block w-[1px] h-12 bg-slate-100"></div>
+        <div class="hidden md:block w-px h-12 bg-slate-100"></div>
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-600 mb-2">Department Count</p>
             <span class="text-4xl font-black">{{countDepartment}}</span>
             <span class="text-xs text-slate-600 ml-2">Active Units</span>
         </div>
-        <div class="hidden md:block w-[1px] h-12 bg-slate-100"></div>
+        <div class="hidden md:block w-px h-12 bg-slate-100"></div>
         <div class="flex-1 px-4">
             <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-600 mb-2">Student Sat.</p>
             <span class="text-4xl font-black">4.9</span>
@@ -829,7 +913,7 @@
         </div>
     </div>
     <div
-        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-[2rem] p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
         <p class="text-slate-600 italic text-sm leading-relaxed relative z-10">
             "Excellence is not an act, but a habit of the institution."
         </p>
@@ -842,55 +926,88 @@
         <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-500/20 blur-3xl"></div>
     </div>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-    <div *ngFor="let dept of getAllDepartment"
-        class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-        <div class="flex justify-between items-start mb-8">
-            <div class=""></div>
-            <div class="flex gap-1">
-                <button class="btn btn-warning btn-sm btn-circle text-slate-300" aria-label="Edit">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </button>
-                <button class="btn btn-primary btn-sm btn-circle text-slate-300" aria-label="More">
-                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                </button>
-            </div>
-        </div>
-        <h3 class="text-2xl font-bold text-slate-800">{{dept.name}}</h3>
-        <p class="text-xs font-semibold text-slate-400 mb-8">{{dept.description}}</p>
-        <div class="flex justify-between items-center mb-8 border-b border-slate-50 pb-6">
-            <div class="flex items-center gap-3">
-                <div class="avatar shadow-md">
-                    <div class="w-10 rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
+<div class="hidden sm:block ">
+    <div class=" grid grid-cols-4 gap-2">
+        <div *ngFor="let dept of getAllDepartment" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 grow">
+                    <div
+                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
                         <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
                     </div>
+                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.name}}
+                    </div>
+                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
+                            dept?.description}}</span></div>
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        </span>
+                    </div>
                 </div>
-                <div>
-                    <p class="text-[11px] font-black">{{dept.code}}</p>
-                    <p class="text-[9px] text-slate-400 uppercase tracking-tighter">Dept. Head</p>
+                <div class="flex justify-between mt-1 space-x-1">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
                 </div>
-            </div>
-            <div class="text-right">
-                <p class="text-xl font-black">{{dept.courses}}</p>
-                <p class="text-[9px] text-slate-400 uppercase tracking-tighter">Courses</p>
             </div>
         </div>
-        <button
-            class="btn btn-block bg-slate-50 hover:bg-slate-100 border-none text-slate-500 font-bold rounded-2xl group"
-            aria-label="View Details">
-            View Details
-            <lucide-icon name="arrow-right"
-                class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></lucide-icon>
-        </button>
+        <div (click)="departmentModal()"
+            class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+            </div>
+            <h4 class="font-bold text-slate-600">Add More</h4>
+            <p class="text-xs text-slate-400">Expand the department</p>
+        </div>
     </div>
-    <!-- ADD NEW BRANCH -->
-    <div (click)="openDepartmentModal()"
-        class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
-        <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
-            <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+</div>
+<div class="sm:hidden p-0 mt-5">
+    <div class=" grid grid-cols-2 gap-2">
+        <div *ngFor="let dept of getAllDepartment" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 grow">
+                    <div
+                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
+                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                    </div>
+                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.name}}
+                    </div>
+                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
+                            dept?.description}}</span></div>
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-1 space-x-1">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
         </div>
-        <h4 class="font-bold text-slate-600">Add More</h4>
-        <p class="text-xs text-slate-400">Expand the department</p>
+        <div (click)="departmentModal()"
+            class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-circle-plus w-8 h-8 text-slate-400"></i>
+            </div>
+            <h4 class="font-bold text-slate-600">Add More</h4>
+            <p class="text-xs text-slate-400">Expand the department</p>
+        </div>
     </div>
 </div>
 }

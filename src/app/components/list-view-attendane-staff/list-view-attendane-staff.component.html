@@ -8,7 +8,7 @@
 			<span>All Subjects</span>
 		</div>
 	</div>
-	<div class="overflow-x-auto">
+	<div class=" hidden sm:block overflow-x-auto">
 		<table class="table w-full">
 			<thead class="bg-slate-50/50 text-[10px] text-slate-400 uppercase">
 				<tr>
@@ -49,5 +49,56 @@
 				}
 			</tbody>
 		</table>
+	</div>
+
+	<!-- mobile Responsive -->
+	<div class="sm:hidden p-0 mt-5">
+		<div class="grid grid-cols-2 gap-2">
+			@for (attendance of iAttendanceApprovedResponse; track $index) {
+			<div class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+				<div class="flex flex-col h-full">
+					<div class="space-y-0.5 grow">
+						<div class="truncate font-medium first-letter:uppercase">Request Name {{ attendance?.requestName
+							}}
+						</div>
+						<div class="text-gray-500 first-letter:uppercase">Approved Name {{ attendance?.approvedName }}
+						</div>
+						<div class="text-gray-500"> RequestType : <span
+								class="text-gray-900">{{attendance?.requestType}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">ApprovedType : <span class="text-gray-900"> {{
+								attendance?.approvedType}}</span></div>
+						<div class="text-gray-500"> Reason : <span class="text-gray-900">{{attendance?.reason}}</span>
+						</div>
+						<div class="text-gray-500"> RejectReason : <span
+								class="text-gray-900">{{attendance?.rejectReason}}</span></div>
+						<div class="text-gray-500"> RequestDate : <span
+								class="text-gray-900">{{attendance?.requestDate}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">ApprovedDate : <span class="text-gray-900"> {{
+								attendance?.approvedDate}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">CreatedAt : <span class="text-gray-900"> {{
+								attendance?.createdAt}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">UpdatedAt : <span class="text-gray-900"> {{
+								attendance?.updatedAt}}</span></div>
+						<div class="truncate text-gray-500" title="{{ attendance?.status }}">
+							<span class="px-2 py-1 rounded text-white"
+								[ngClass]="attendance?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+								{{ attendance?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+							</span>
+						</div>
+					</div>
+					<div class="flex justify-between mt-1 space-x-1">
+						<button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Edit">
+							<i class="fa-solid fa-pen-to-square"></i>
+						</button>
+						<button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Delete">
+							<i class="fa-solid fa-trash"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+			}
+		</div>
 	</div>
 </div>

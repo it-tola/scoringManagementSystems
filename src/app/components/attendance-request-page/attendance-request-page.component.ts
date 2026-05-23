@@ -127,7 +127,6 @@ export class AttendanceRequestPageComponent implements OnInit
     this.requestAttendance = true;
   }
 
-
   handleAdminApproveAttendanceStaff ()
   {
     this.adminApproveAttendanceRequest.approveId = this.currentUserId;

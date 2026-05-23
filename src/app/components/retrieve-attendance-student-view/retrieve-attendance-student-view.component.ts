@@ -29,7 +29,7 @@ export class RetrieveAttendanceStudentViewComponent implements OnInit
       next: ( res: ApiResponse<IAttendanceStudentResponse[]> ) =>
       {
         this.attendanceStudent = res.data;
-        console.log( this.attendanceStudent );
+        // console.log( this.attendanceStudent );
       },
       error: ( err: ApiResponse<ErrorRespone> ) =>
       {

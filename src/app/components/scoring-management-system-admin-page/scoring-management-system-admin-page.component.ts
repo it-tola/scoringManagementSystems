@@ -2,7 +2,6 @@ import { Component, OnInit, signal, ViewChild, ElementRef } from '@angular/core'
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet, RouterModule, Router } from '@angular/router';
-import { Subject } from 'rxjs';
 import { User } from 'src/app/models/Users';
 import { AuthServiceService } from 'src/app/api/auth/auth.service.service';
 import Swal from 'sweetalert2';
