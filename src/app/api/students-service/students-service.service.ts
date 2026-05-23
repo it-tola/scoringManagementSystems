@@ -4,8 +4,9 @@ import { environments } from 'src/environments/environments.dev';
 import { AuthServiceService } from '../auth/auth.service.service';
 import { Observable, of } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-import { SaveAttendanceStudentResponse } from 'src/app/models/Attendance-students.model';
+import { SaveAttendanceStudentRequest, IAttendanceStudentResponse } from 'src/app/models/Attendance-students.model';
 import { GetAllStudentResponse } from 'src/app/models/Students.models';
+import { ApiResponse } from 'src/app/models/Department.models';
 const url_extension = '/students';
 const url_extension1 = '/classes';
 const url_extension2 = '/attendance-student'
@@ -108,12 +109,20 @@ export class StudentsServiceService
     return this.httpClient.post<GetAllStudentResponse[]>( this.API + '/filter', { classId: id }, this.getHttpOption( true ) )
   }
 
-  public saveStudentAttendance ( data: SaveAttendanceStudentResponse[] )
+  public saveStudentAttendance ( data: SaveAttendanceStudentRequest[] )
   {
     return this.httpClient.post<any>(
       this.API2,
       data,
       this.getHttpOption( true )
     );
+  }
+
+  // retrieve data student attendance view
+  public retrieveAttendanceStudentView (): Observable<ApiResponse<IAttendanceStudentResponse[]>>
+  {
+    return this.httpClient.get<ApiResponse<IAttendanceStudentResponse[]>>(
+      this.API2,
+      this.getHttpOption( true ) );
   }
 }

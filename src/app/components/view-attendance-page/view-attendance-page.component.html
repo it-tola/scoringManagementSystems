@@ -65,7 +65,7 @@
 			<span>List View Attendane Staff</span>
 		</div>
 	</div>
-	<div class="overflow-x-auto">
+	<div class="hidden sm:block overflow-x-auto">
 		<table class="table w-full">
 			<thead class="bg-slate-50/50 text-[10px] text-slate-400 uppercase">
 				<tr>
@@ -84,8 +84,11 @@
 					<td class="text-sm font-medium text-slate-600">{{ $index +1}}</td>
 					<td class="text-sm font-medium text-slate-600">{{ student.fullName }}</td>
 					<td>
-						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-white text-[10px] gap-1"
-							[ngClass]="{'bg-green-500': student.status ==='ACTIVE','bg-orange-500': student.status ==='LATE' , 'bg-red-500': student.status ==='Absent',}">
+						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-[10px] gap-1" [ngClass]="{
+    'text-green-500': student.status == 'ACTIVE',
+    'text-orange-500': student.status == 'LATE',
+    'text-red-500': student.status == 'ABSENT',
+    'text-blue-500': student.status == 'LEAVE'}">
 							{{ student.status }}
 						</div>
 					</td>
@@ -103,5 +106,44 @@
 				}
 			</tbody>
 		</table>
+	</div>
+	<!-- mobile Responsive -->
+	<div class="sm:hidden p-0 mt-5">
+		<div class="grid grid-cols-2 gap-2">
+			@for (Staff of attendanceStaff; track $index) {
+			<div class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+				<div class="flex flex-col h-full">
+					<div class="space-y-0.5 grow">
+						<div class="truncate font-medium first-letter:uppercase">Staff {{ Staff?.fullName }}
+						</div>
+						<div class="text-gray-500"> Start Date : <span class="text-gray-900">{{Staff?.startDate ||
+								"Absent"}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">End Date : <span class="text-gray-900"> {{
+								Staff?.endDate || "Absent"}}</span></div>
+						<div class="text-gray-500"> Start Date : <span class="text-gray-900">{{Staff?.startDate ||
+								"Absent"}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">Work Date : <span class="text-gray-900"> {{
+								Staff?.workDate || "Absent"}}</span></div>
+						<div class="truncate text-gray-500" title="{{ Staff?.status }}">
+							<span class="px-2 py-1 rounded text-white"
+								[ngClass]="Staff?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+								{{ Staff?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+							</span>
+						</div>
+					</div>
+					<div class="flex justify-between mt-1 space-x-1">
+						<button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Edit">
+							<i class="fa-solid fa-pen-to-square"></i>
+						</button>
+						<button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Delete">
+							<i class="fa-solid fa-trash"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+			}
+		</div>
 	</div>
 </div>

@@ -2,7 +2,6 @@ import { Component, OnInit, signal, ViewChild, ElementRef } from '@angular/core'
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet, RouterModule, Router } from '@angular/router';
-import { Subject } from 'rxjs';
 import { User } from 'src/app/models/Users';
 import { AuthServiceService } from 'src/app/api/auth/auth.service.service';
 import Swal from 'sweetalert2';
@@ -68,9 +67,10 @@ export class ScoringManagementSystemAdminPageComponent implements OnInit
         { icon: 'fa-solid fa-people-roof', label: 'Academic Programs', route: '/class-semester', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fa-solid fa-list-check', label: 'Student Reports', route: '/student-management', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
         { icon: 'fa-solid fa-cloud-arrow-up', label: 'Upload Scores', route: '/upload-score', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
-        { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score', roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
+        { icon: 'fas fa-chart-bar', label: 'Score Overview', route: '/list-score', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER', 'ROLE_STAFF' ] },
         { icon: 'fa-solid fa-list-check', label: 'Attendance Students', route: '/students', roles: [ 'ROLE_ADMIN', 'ROLE_TEACHER' ] },
-        { icon: 'fa-solid fa-clipboard-user', label: 'View Attendances', route: '/check-attendance', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-clipboard-user', label: 'View Attendances Student', route: '/retrieve-attendance-student-view', roles: [ 'ROLE_ADMIN' ] },
+        { icon: 'fa-solid fa-clipboard-user', label: 'View Attendances Staff ', route: '/check-attendance', roles: [ 'ROLE_ADMIN' ] },
         { icon: 'fa-solid fa-clock-rotate-left', label: 'System Logs', route: '/system-log', roles: [ 'ROLE_ADMIN' ] },
       ],
     },

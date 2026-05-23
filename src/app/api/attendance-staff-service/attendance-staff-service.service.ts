@@ -4,7 +4,7 @@ import { AuthServiceService } from '../auth/auth.service.service';
 import { Observable } from 'rxjs';
 import { environments } from 'src/environments/environments.dev';
 import { ApiResponse } from 'src/app/models/Department.models';
-import { IAttendanceStaffTimeWrok, IAttendanceResponse, IAttendanceStaffRequest, AdminApprovedAttendanceRequest, iAttendanceStaffResponse } from 'src/app/models/attendance-staff.model';
+import { IAttendanceStaffTimeWrok, IAttendanceResponse, IAttendanceStaffRequest, AdminApprovedAttendanceRequest, iAttendanceStaffResponse, IAttendanceApprovedResponse } from 'src/app/models/attendance-staff.model';
 const api_exstension = '/attendance'
 @Injectable( {
   providedIn: 'root',
@@ -50,10 +50,10 @@ export class AttendanceStaffServiceService
     );
   }
 
-  public AdminApproveAttendanceRequest ( id: string, data: AdminApprovedAttendanceRequest ): Observable<ApiResponse<AdminApprovedAttendanceRequest[]>>
+  public AdminApproveAttendanceRequest ( id: String | null, data: AdminApprovedAttendanceRequest ): Observable<ApiResponse<AdminApprovedAttendanceRequest[]>>
   {
-    return this.http.post<ApiResponse<AdminApprovedAttendanceRequest[]>>(
-      `${ this.API }/admin/approve/attendance/s${ id }`,
+    return this.http.put<ApiResponse<AdminApprovedAttendanceRequest[]>>(
+      `${ this.API }/admin/approve/attendance/${ id }`,
       data,
       { headers: this.getHeadersWithToken() }
     );
@@ -63,6 +63,14 @@ export class AttendanceStaffServiceService
   {
     return this.http.get<ApiResponse<iAttendanceStaffResponse[]>>(
       `${ this.API }/admin/view/attendance/reqest`,
+      { headers: this.getHeadersWithToken() }
+    )
+  }
+
+  public retrieveAttendanceApproved (): Observable<ApiResponse<IAttendanceApprovedResponse[]>>
+  {
+    return this.http.get<ApiResponse<IAttendanceApprovedResponse[]>>(
+      `${ this.API }/getAll/attendance/request`,
       { headers: this.getHeadersWithToken() }
     )
   }

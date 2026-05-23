@@ -74,8 +74,6 @@ export class ViewAttendancePageComponent implements OnInit
       {
         this.attendanceStaff = Response.data;
         const failList = this.attendanceStaff.filter( s => s.userId );
-        console.log( failList )
-        console.log( "Response List Attendance", this.attendanceStaff )
       },
       error: ( error: ApiResponse<ErrorRespone[]> ) =>
       {

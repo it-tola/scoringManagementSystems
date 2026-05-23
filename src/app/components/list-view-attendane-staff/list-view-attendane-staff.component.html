@@ -1,0 +1,104 @@
+<div class="card bg-white shadow-sm mb-10 overflow-hidden">
+	<div class="flex justify-between items-center p-6 border-b border-slate-50">
+		<h3 class="font-bold text-slate-800">Semester Records</h3>
+		<div class="flex gap-4 text-[10px] font-bold text-slate-400 uppercase">
+			<span class="hover:cursor-pointer bg-green-400 rounded-lg p-1 hover:bg-green-600 text-white"><i
+					class="fa-solid fa-cloud-arrow-up me-1"></i>Go
+				to upload Score Page</span>
+			<span>All Subjects</span>
+		</div>
+	</div>
+	<div class=" hidden sm:block overflow-x-auto">
+		<table class="table w-full">
+			<thead class="bg-slate-50/50 text-[10px] text-slate-400 uppercase">
+				<tr>
+					<th>RequestName</th>
+					<th>approvedName</th>
+					<th>Request Type</th>
+					<th>Approved Type</th>
+					<th>Reason Request</th>
+					<th>Reason Approved</th>
+					<th>RequestDate</th>
+					<th>ApprovedDate</th>
+					<th>Created Date</th>
+					<th>updated Date</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (attendance of iAttendanceApprovedResponse; track $index) {
+				<tr class="hover:bg-slate-50 transition-colors">
+					<td class="text-sm font-medium text-slate-600">{{ attendance.requestName}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.approvedName}}</td>
+					<td class="text-sm text-slate-400">{{ attendance.requestType }}</td>
+					<td class="text-sm text-slate-400">{{ attendance.approvedType }}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.reason}}</td>
+					<td class="text-sm font-medium​ text-slate-600">{{ attendance.rejectReason}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.requestDate }}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.approvedDate }}</td>
+					<td class="text-sm font-black">{{attendance.createdAt }}</td>
+					<td class="text-sm font-black">{{attendance.updatedAt }}</td>
+					<td class="flex">
+						<button
+							class="btn btn-ghost btn-xs text-white bg-yellow-500 cursor-pointer hover:text-white me-2"><i
+								class="fa-solid fa-pen"></i></button>
+						<button class="btn btn-ghost btn-xs text-white bg-red-500 cursor-pointer hover:text-white"><i
+								class="fa-solid fa-trash"></i></button>
+					</td>
+				</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<!-- mobile Responsive -->
+	<div class="sm:hidden p-0 mt-5">
+		<div class="grid grid-cols-2 gap-2">
+			@for (attendance of iAttendanceApprovedResponse; track $index) {
+			<div class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+				<div class="flex flex-col h-full">
+					<div class="space-y-0.5 grow">
+						<div class="truncate font-medium first-letter:uppercase">Request Name {{ attendance?.requestName
+							}}
+						</div>
+						<div class="text-gray-500 first-letter:uppercase">Approved Name {{ attendance?.approvedName }}
+						</div>
+						<div class="text-gray-500"> RequestType : <span
+								class="text-gray-900">{{attendance?.requestType}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">ApprovedType : <span class="text-gray-900"> {{
+								attendance?.approvedType}}</span></div>
+						<div class="text-gray-500"> Reason : <span class="text-gray-900">{{attendance?.reason}}</span>
+						</div>
+						<div class="text-gray-500"> RejectReason : <span
+								class="text-gray-900">{{attendance?.rejectReason}}</span></div>
+						<div class="text-gray-500"> RequestDate : <span
+								class="text-gray-900">{{attendance?.requestDate}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">ApprovedDate : <span class="text-gray-900"> {{
+								attendance?.approvedDate}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">CreatedAt : <span class="text-gray-900"> {{
+								attendance?.createdAt}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">UpdatedAt : <span class="text-gray-900"> {{
+								attendance?.updatedAt}}</span></div>
+						<div class="truncate text-gray-500" title="{{ attendance?.status }}">
+							<span class="px-2 py-1 rounded text-white"
+								[ngClass]="attendance?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+								{{ attendance?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+							</span>
+						</div>
+					</div>
+					<div class="flex justify-between mt-1 space-x-1">
+						<button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Edit">
+							<i class="fa-solid fa-pen-to-square"></i>
+						</button>
+						<button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Delete">
+							<i class="fa-solid fa-trash"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+			}
+		</div>
+	</div>
+</div>

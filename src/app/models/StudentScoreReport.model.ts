@@ -11,6 +11,7 @@ export interface StudentScoreResponse
 	className: string;
 	subjectName: string;
 	semesterName: string;
+	semesterId: string;
 
 	Score: number;
 	status: boolean;

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -7,9 +7,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } 
 import { DepartmentClassServiceService } from 'src/app/api/department-class-service/department-class-service.service';
 import { CourseFormComponent } from '../course-form/course-form.component';
 import { SignupAdminPageService } from 'src/app/api/signup-admin-page/signup-admin-page.service';
-import { name } from '@cloudinary/url-gen/actions/namedTransformation';
 import { environments } from 'src/environments/environments.dev';
-import { SystemLogPageComponent } from '../system-log-page/system-log-page.component';
 import { ApiResponse, Department, ClassResponse } from 'src/app/models/Department.models';
 import { PageResponse } from 'src/app/models/PageResponse.model';
 @Component( {
@@ -21,6 +19,7 @@ import { PageResponse } from 'src/app/models/PageResponse.model';
 
 export class ClassSemesterPageComponent implements OnInit
 {
+  @ViewChild( 'my_modal_3' ) my_modal_3!: ElementRef<HTMLDialogElement>;
   activeTab = signal( 'DEPARTMENTS' );
   tabs = [ 'DEPARTMENTS', 'CLASSES', 'SEMESTERS', 'SUBJECTS', 'COURSES' ];
   modalCreateClass = signal( false );
@@ -46,6 +45,7 @@ export class ClassSemesterPageComponent implements OnInit
   countDepartment: Number = 0;
   currentUserRole: string = '';
   errorResponse: any[] = [];
+  environment = environments;
   // constructor 
   constructor( private fb: FormBuilder, private router: Router, private departmentClassService: DepartmentClassServiceService, private signupAdminPageService: SignupAdminPageService )
   {
@@ -93,7 +93,6 @@ export class ClassSemesterPageComponent implements OnInit
       {
         this.getAllCourse = Response.content;
         this.countCourse = Response.content.length;
-        // console.log( this.getAllCourse )
       },
       error: ( err ) =>
       {
@@ -110,7 +109,6 @@ export class ClassSemesterPageComponent implements OnInit
       {
         this.getAllDepartment = res.data;
         this.countDepartment = res.data.length;
-        // console.log( "department", this.getAllDepartment );
       },
       error: ( err ) =>
       {
@@ -203,7 +201,7 @@ export class ClassSemesterPageComponent implements OnInit
 
         this.handleGetAllDepartment();
         this.formCreateDepartment.reset();
-        this.closeDepartmentModal();
+        this.departmentModal();
       },
 
       error: ( err ) =>
@@ -249,7 +247,7 @@ export class ClassSemesterPageComponent implements OnInit
 
         this.handleGellAllSubject();
         this.formCreateSubject.reset();
-        this.handleCloseSubjectModal();
+        this.handleCreatesubjects();
       },
 
       error: ( err ) =>
@@ -345,7 +343,7 @@ export class ClassSemesterPageComponent implements OnInit
           icon: 'success',
           timer: 2500,
           iconColor: '#10b981',
-          html: `<p style="font-size:16px;">បាន<span style="font-weight: bold;color: #10b981;">បង្កើតថ្នាក់</span>បានទេ!</p>`,
+          html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
           showCancelButton: false,
           showConfirmButton: false,
         } );
@@ -388,26 +386,24 @@ export class ClassSemesterPageComponent implements OnInit
   get visiblePages (): ( number | '...' )[]
   {
     const total = this.pageResponse?.totalPage ?? 0;
-    const current = this.pageResponse?.number ?? 0; // 0-based
+    const current = this.pageResponse?.number ?? 0;
     const pages: ( number | '...' )[] = [];
 
     if ( total <= 5 )
     {
-      // Show all pages if 5 or fewer
       return Array.from( { length: total }, ( _, i ) => i + 1 );
     }
-    pages.push( 1 ); // Always show first page
+    pages.push( 1 );
 
     if ( current > 2 )
     {
       pages.push( '...' );
     }
-    // Show current and neighbors
     for ( let i = current - 1; i <= current + 1; i++ )
     {
       if ( i > 1 && i < total )
       {
-        pages.push( i + 1 ); // convert 0-based to display
+        pages.push( i + 1 );
       }
     }
 
@@ -415,34 +411,25 @@ export class ClassSemesterPageComponent implements OnInit
     {
       pages.push( '...' );
     }
-    pages.push( total ); // Always show last page
+    pages.push( total );
     return pages;
   }
 
-  //department creation handler
-  openDepartmentModal ()
+  departmentModal ()
   {
-    this.modalCreateDepartment = true;
-  }
-  closeDepartmentModal ()
-  {
-    this.modalCreateDepartment = false;
-  }
-  handleCloseSubjectModal ()
-  {
-    this.modalCreateSubject = false;
+    this.modalCreateDepartment = !this.modalCreateDepartment;
   }
   handleSubjectModal ()
   {
-    this.modalCreateSubject = true;
+    this.modalCreateSubject = !this.modalCreateSubject;
   }
   handleCreateCourseModal ()
   {
-    this.modalCreateCourse = true;
+    this.modalCreateCourse = !this.modalCreateCourse;
   }
-  hnadleCreateCourseModalClose ()
+  closeModal ()
   {
-    this.modalCreateCourse = false;
+    this.my_modal_3.nativeElement.close();
   }
   // Actions
   setActiveTab ( tab: string ): void

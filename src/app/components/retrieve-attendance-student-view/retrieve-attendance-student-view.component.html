@@ -1,0 +1,85 @@
+<div class="card bg-white shadow-sm mb-10 overflow-hidden">
+	<h3 class="font-bold text-slate-800 p-2">Attendance Record</h3>
+	<div class="hidden sm:block  overflow-x-auto">
+		<table class="table w-full">
+			<thead class="bg-slate-50/50 text-[10px] text-slate-400 uppercase">
+				<tr>
+					<th>Number</th>
+					<th>Instructor Name</th>
+					<th>Student Name Khmer</th>
+					<th>Student Name English</th>
+					<th>Class Name</th>
+					<th>Subject Name</th>
+					<th>Status</th>
+					<th>Created Date</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (attendance of attendanceStudent; track $index) {
+				<tr class="hover:bg-slate-50 transition-colors">
+					<td class="text-sm font-medium text-slate-600">{{ $index +1}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.fullName }}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.khFirstName +' '+ attendance.khLastName
+						}}
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.enFirstName + ' ' +
+						attendance.enLastName }}
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.className}}</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.subjectName}}</td>
+					<td>
+						<div class="badge border-none py-3 px-4 font-bold tracking-tight text-[10px] gap-1">
+							{{ attendance.status }}
+						</div>
+					</td>
+					<td class="text-sm font-medium text-slate-600">{{ attendance.createAt}}</td>
+					<td>
+						<button
+							class="btn btn-ghost btn-xs text-white bg-yellow-500 cursor-pointer hover:text-white me-2"><i
+								class="fa-solid fa-pen"></i></button>
+						<button class="btn btn-ghost btn-xs text-white bg-red-500 cursor-pointer hover:text-white"><i
+								class="fa-solid fa-trash"></i></button>
+					</td>
+				</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+	<!-- mobile Responsive -->
+	<div class="sm:hidden p-0 mt-5">
+		<div class="grid grid-cols-2 gap-2">
+			<div *ngFor="let students of attendanceStudent; let i = index"
+				class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+				<div class="flex flex-col h-full">
+					<div class="space-y-0.5 grow">
+						<div class="truncate font-medium first-letter:uppercase">Instructor {{ students?.fullName }}
+						</div>
+						<div class="text-gray-500 first-letter:uppercase">{{ students?.enFirstName }}
+							{{students?.enLastName}} {{students?.khFirstName}} {{students?.khLastName}}</div>
+						<div class="text-gray-500"> SubjectName : <span
+								class="text-gray-900">{{students?.subjectName}}</span></div>
+						<div class="text-gray-500 first-letter:uppercase">ClassName : <span class="text-gray-900"> {{
+								students?.className}}</span></div>
+						<div class="truncate text-gray-500" title="{{ students?.status }}">
+							<span class="px-2 py-1 rounded text-white"
+								[ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+								{{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+							</span>
+						</div>
+					</div>
+					<div class="flex justify-between mt-1 space-x-1">
+						<button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Edit">
+							<i class="fa-solid fa-pen-to-square"></i>
+						</button>
+						<button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+							aria-label="Delete">
+							<i class="fa-solid fa-trash"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

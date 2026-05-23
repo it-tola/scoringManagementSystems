@@ -59,6 +59,14 @@ export const routes: Routes = [
             },
 
             {
+                path: 'retrieve-attendance-student-view',
+                canActivateChild: [ LoginGuard ],
+                data: { roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
+                loadComponent: () =>
+                    import( './components/retrieve-attendance-student-view/retrieve-attendance-student-view.component' )
+                        .then( m => m.RetrieveAttendanceStudentViewComponent )
+            },
+            {
                 path: 'permissions',
                 loadComponent: () =>
                     import( './components/permission-admin-page/permission-admin-page.component' )
@@ -95,6 +103,12 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import( './components/attendance-request-page/attendance-request-page.component' )
                         .then( m => m.AttendanceRequestPageComponent )
+            },
+            {
+                path: 'check-attendance/attendance-request/view-attendance',
+                loadComponent: () =>
+                    import( './components/list-view-attendane-staff/list-view-attendane-staff.component' )
+                        .then( m => m.ListViewAttendaneStaffComponent )
             }
         ]
     },

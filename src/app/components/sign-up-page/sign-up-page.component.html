@@ -48,6 +48,16 @@
             </div>
             <div class="form-control col-span-1">
                 <label class="label">
+                    <span class="label-text">Gender</span>
+                </label>
+                <select id="gender" formControlName="gender" class="select select-bordered w-full rounded-full">
+                    <option value="All" selected>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="form-control col-span-1">
+                <label class="label">
                     <span class="label-text font-medium">Password</span>
                 </label>
                 <div class="relative">
@@ -66,20 +76,14 @@
                     Invalid Password
                 </div>
                 }
-            </div>
-            <div class="flex gap-1 mt-2 h-1">
-                @for (bar of strengthBars; track $index; let i = $index) {
-                <div class="flex-1 rounded" [class]="getBarColor(i+1)"></div>
-                }
-            </div>
-            <div class="text-xs mt-1">
-                {{ strengthLabel }}
-            </div>
-            <div class="col-span-2">
-                <label class="flex items-center gap-2">
-                    <input type="checkbox" formControlName="rememberMe" class="checkbox checkbox-primary" />
-                    Remember me
-                </label>
+                <div class="flex gap-1 mt-2 h-1">
+                    @for (bar of strengthBars; track $index; let i = $index) {
+                    <div class="flex-1 rounded" [class]="getBarColor(i+1)"></div>
+                    }
+                </div>
+                <div class="text-xs mt-1">
+                    {{ strengthLabel }}
+                </div>
             </div>
             <div class="col-span-2">
                 <button type="submit" aria-label="Sign up" aria-disabled="signupForm.invalid"
@@ -104,12 +108,12 @@
     </div>
     <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full lg:w-auto">
         <button
-            class="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-green-600 transition w-full sm:w-auto"
+            class="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-green-600 transition w-full sm:w-auto hover:cursor-pointer"
             (click)="showToast('Export started…')">
             <i class="fa-solid fa-arrow-up-from-bracket"></i> Export Directory
         </button>
         <button
-            class="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition w-full sm:w-auto"
+            class="flex items-center justify-center gap-2 px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition w-full sm:w-auto rounded-full hover:cursor-pointer"
             (click)="toggleView()">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -189,10 +193,10 @@
         </span>
     </div>
     <div class="flex flex-wrap items-center gap-2 overflow-x-auto">
-        <button class="filter-btn active" (click)="setFilter('all')">All Roles</button>
-        <button class="filter-btn" (click)="setFilter('professor')">Professor</button>
-        <button class="filter-btn" (click)="RouterToDashboard('student-management')">Student</button>
-        <button class="filter-btn" (click)="setFilter('admin')">Admin</button>
+        <button class="filter-btn " (click)="RouterToDashboard('permissions')">View Role Permission</button>
+        <button class="filter-btn" (click)="RouterToDashboard('list-score')">View Score</button>
+        <button class="filter-btn" (click)="RouterToDashboard('student-management')">Student Management</button>
+        <button class="filter-btn" (click)="RouterToDashboard('admin')">View Users</button>
         <button
             class="flex items-center gap-1 px-3 py-1.5 text-xs sm:text-sm border border-gray-300 rounded-md hover:bg-gray-100 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -208,6 +212,7 @@
             <tr>
                 <th>#</th>
                 <th>ឈ្មោះ</th>
+                <th>ភេទ</th>
                 <th>អ៊ីមែល</th>
                 <th>តួនាទី</th>
                 <th>ការផ្ទៀងផ្ទាត់</th>
@@ -220,6 +225,7 @@
             <tr class="hover:bg-gray-50 odd:bg-white even:bg-gray-50">
                 <td>{{ $index + 1 }}</td>
                 <td class="px-4 py-3 first-letter:uppercase">{{ userList?.fullName || 'NA'}}</td>
+                <td class="px-4 py-3 first-letter:uppercase">{{ userList?.gender || 'NA'}}</td>
                 <td class="px-4 py-3">{{ userList?.email || 'NA'}}</td>
                 <td class="px-4 py-3 first-letter:uppercase">{{ userList?.role || 'NA'}}</td>
                 <td class="px-4 py-3">
@@ -267,15 +273,18 @@
             class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
             <div class="flex flex-col h-full">
                 <div class="space-y-0.5 flex-grow">
-                    <div class="truncate font-medium first-letter:uppercase">{{ userList?.fullName }}
+                    <div class="truncate font-medium first-letter:uppercase">​​​ឈ្មោះ​: {{ userList?.fullName }}
                     </div>
                     <div class="text-gray-500 first-letter:uppercase">{{ userList?.email }}</div>
-                    <div class="text-gray-500">{{ userList?.role }}</div>
-                    <div class="truncate text-gray-500" title="{{ userList?.status }}">
-                        <span class="px-2 py-1 rounded text-white"
-                            [ngClass]="userList?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
-                            {{ userList?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
-                        </span>
+                    <div class="text-gray-500">តួនាទី: {{ userList?.role }}</div>
+                    <div class="flex justify-between mt-1 space-x-1">
+                        <div class="truncate text-gray-500" title="{{ userList?.status }}">
+                            <span class="px-2 py-1 rounded text-white"
+                                [ngClass]="userList?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                                {{ userList?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                            </span>
+                        </div>
+                        <div class="text-gray-500">ភេទ: {{ userList?.gender }}</div>
                     </div>
                 </div>
                 <div class="flex justify-between mt-1 space-x-1">

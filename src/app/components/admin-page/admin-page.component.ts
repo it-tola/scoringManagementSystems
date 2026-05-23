@@ -54,6 +54,8 @@ export class AdminPageComponent implements OnInit
   performance: PerformanceBar[] = [];
   studentsList: StudentScoreResponse[] = [];
   class: ClassResponse[] = [];
+  getAllCourse: any[] = [];
+  topStudents: any[] = [];
   tabs = [ 'Admissions', 'Fees', 'Syllabus', 'Results View Bar Chart', 'Transport', 'Finance' ];
   constructor( private studentService: StudentsServiceService, private router: Router, private listScoreService: ListScoreServiceService, private departmentClassService: DepartmentClassServiceService ) { }
   ngOnInit (): void
@@ -61,6 +63,7 @@ export class AdminPageComponent implements OnInit
     this.handleGetAllStudent();
     this.handleStudentScoreReport();
     this.handleGetAllClass();
+    this.handleGetAllCourse();
   }
   private handleGetAllStudent ()
   {
@@ -118,24 +121,38 @@ export class AdminPageComponent implements OnInit
       time: '01:00 Am – 02:30 Pm',
     },
   ];
-  topAchievers: Achiever[] = [
-    { name: 'Madhiha Sharma', avatar: 'MS', medal: '🥇' },
-    { name: 'Rahul Gupta', avatar: 'RG', medal: '🥈' },
-    { name: 'Aisha Khan', avatar: 'AK', medal: '🥉' },
-  ];
 
   topPlayers: Achiever[] = [
     { name: 'Madhiha Sharma', avatar: 'MS', medal: '🥇' },
     { name: 'Rahul Gupta', avatar: 'RG', medal: '🥈' },
     { name: 'Priya Singh', avatar: 'PS', medal: '🥉' },
   ];
-
   private handleStudentScoreReport ()
   {
     this.listScoreService.getAllScoreReport().subscribe( {
       next: ( Response: ApiResponse<StudentScoreResponse[]> ) =>
       {
         this.studentsList = Response.data;
+        const scoreMap: any = {};
+
+        this.studentsList.forEach( student =>
+        {
+          const key = `${ student.studentId }-${ student.semesterId }`;
+
+          if ( !scoreMap[ key ] )
+          {
+            scoreMap[ key ] = {
+              ...student,
+              Score: 0
+            };
+          }
+          scoreMap[ key ].Score += Number( student.Score || 0 );
+        } );
+        const summedStudents = Object.values( scoreMap ) as StudentScoreResponse[];
+        this.topStudents = summedStudents
+          .sort( ( a, b ) => b.Score - a.Score )
+          .slice( 0, 6 );
+        console.log( this.topStudents )
         const grouped: { [ className: string ]: StudentScoreResponse[] } = {};
         this.studentsList.forEach( student =>
         {
@@ -181,6 +198,20 @@ export class AdminPageComponent implements OnInit
       error: ( error ) =>
       {
         this.errorResponse = error.message;
+      }
+    } )
+  }
+
+  private handleGetAllCourse ()
+  {
+    this.departmentClassService.getAllCourse().subscribe( {
+      next: ( Response: any ) =>
+      {
+        this.getAllCourse = Response.content;
+      },
+      error ( error )
+      {
+        console.log( error )
       }
     } )
   }

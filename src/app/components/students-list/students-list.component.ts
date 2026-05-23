@@ -7,7 +7,7 @@ import { GetAllStudentResponse } from 'src/app/models/Students.models';
 import { StudentsServiceService } from 'src/app/api/students-service/students-service.service';
 import { DepartmentClassServiceService } from 'src/app/api/department-class-service/department-class-service.service';
 import { ClassResponse } from 'src/app/models/Department.models';
-import { SaveAttendanceStudentResponse } from 'src/app/models/Attendance-students.model';
+import { SaveAttendanceStudentRequest } from 'src/app/models/Attendance-students.model';
 import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
 interface Student
 {
@@ -24,12 +24,14 @@ export class StudentsListComponent implements OnInit
 {
   listStudent = signal<GetAllStudentResponse[]>( [] );
   classResponseId = signal<ClassResponse[]>( [] );
-  dataSaveAttendance: SaveAttendanceStudentResponse[] = [];
+  dataSaveAttendance: SaveAttendanceStudentRequest[] = [];
   countTotalStudent: number = 0;
   countByClassname: number = 0;
   currentUserId: String;
   currentClassId: string = '';
+  currentSubjectId: string = '';
   studentId: string = '';
+  getAllCourse: any[] = [];
   constructor( private router: Router, private studentsService: StudentsServiceService, private departmentClassService: DepartmentClassServiceService, private fb: FormBuilder )
   {
   }
@@ -38,6 +40,7 @@ export class StudentsListComponent implements OnInit
     this.handleGetAllClass();
     const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
     this.currentUserId = user.userId;
+    this.handleGetAllCourse();
   }
   attendanceList: any[] = [];
   countPresent = 0;
@@ -45,32 +48,21 @@ export class StudentsListComponent implements OnInit
 
   updateStatus ( student: any, newStatus: any )
   {
-
     const id = student.studentId || student.id;
-
-    const subjectId = student.subjectId || student.subjectId;
-
-    console.log( subjectId )
-
+    // We will use this.currentSubjectId instead of student.subjectId
     student.status = newStatus;
-
     this.attendanceList = this.attendanceList.filter(
       item => item.studentId !== id
     );
-
     this.attendanceList.push( {
       studentId: id,
-      subjectId: subjectId,
+      subjectId: this.currentSubjectId,
       status: newStatus
     } );
-
     this.countPresent = this.attendanceList.filter(
       item => item.status === 'Present'
     ).length;
-
     this.countStatus = this.countTotalStudent - this.countPresent;
-
-    console.log( this.attendanceList );
   }
 
   private handleGetAllClass ()
@@ -87,6 +79,23 @@ export class StudentsListComponent implements OnInit
     } )
   }
 
+  private handleGetAllCourse ()
+  {
+    const user = JSON.parse( localStorage.getItem( 'currentUser' ) || '{}' );
+    this.currentUserId = user.userId;
+    this.departmentClassService.getAllCourse().subscribe( {
+      next: ( res: any ) =>
+      {
+        this.getAllCourse = res.content.filter(
+          ( course: any ) => course.instructorId === this.currentUserId
+        );
+      },
+      error: ( err: any ) =>
+      {
+        console.error( err );
+      }
+    } );
+  }
   handleFilterStudentsByClassId ( classId: string )
   {
     if ( !classId ) return;
@@ -117,29 +126,43 @@ export class StudentsListComponent implements OnInit
 
         this.countStatus = this.countTotalStudent - this.countPresent;
 
-        console.log( 'Init attendance:', this.attendanceList );
       },
       error: ( err ) => console.error( err )
     } );
   }
+  handleCourseChange ( subjectId: string )
+  {
+    this.currentSubjectId = subjectId;
+    // Update existing attendance list subjects
+    this.attendanceList = this.attendanceList.map( item => ( {
+      ...item,
+      subjectId: subjectId
+    } ) );
+  }
+
   handleSaveStudentAttendance ()
   {
+    if ( !this.currentClassId || !this.currentSubjectId )
+    {
+      Swal.fire( {
+        icon: 'warning',
+        title: 'Missing Selection',
+        text: 'Please select both a class and a course before saving.'
+      } );
+      return;
+    }
 
     const payload = this.attendanceList.map( item => ( {
       classId: this.currentClassId,
-      subjectId: item.subjectId,
+      subjectId: this.currentSubjectId,
       student: item.studentId,
       instructorId: this.currentUserId as string,
       status: item.status.toUpperCase()
     } ) );
 
-    console.log( "Payload: ", payload );
-
     this.studentsService.saveStudentAttendance( payload ).subscribe( {
       next: ( res ) =>
       {
-        console.log( res );
-
         Swal.fire( {
           icon: 'success',
           title: 'Attendance saved successfully',
@@ -149,8 +172,6 @@ export class StudentsListComponent implements OnInit
       },
       error: ( err ) =>
       {
-        console.error( err );
-
         Swal.fire( {
           icon: 'error',
           title: 'Failed to save attendance'

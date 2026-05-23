@@ -5,17 +5,26 @@
         <div class="col-span-1 sm:col-span-6 card bg-white shadow-sm border-l-4 border-brand-navy p-6 sm:p-8">
             <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Selected Class</p>
             <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-navy mt-1">Advanced Macroeconomics</h1>
+            @if (getAllCourse.length > 0 && getAllCourse[0].schedules?.length > 0) {
             <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-2 sm:mt-3 text-slate-500 text-sm italic">
-                <span>🕒 Mon & Wed</span>
-                <span>• 10:00 AM - 11:30 AM</span>
-                <span>• Room 402-B</span>
+                <span>
+                    🕒 {{ getAllCourse[0].schedules[0].dayOfWeek }}
+                </span>
+                <span>
+                    • {{ getAllCourse[0].schedules[0].startTime.slice(0,5) }}
+                    -
+                    {{ getAllCourse[0].schedules[0].endTime.slice(0,5) }}
+                </span>
+                <span>
+                    • Room {{ getAllCourse[0].schedules[0].room }}
+                </span>
             </div>
+            }
             <div class="mt-4 sm:mt-8 flex items-baseline gap-2">
                 <span class="text-3xl sm:text-5xl font-black text-brand-navy">92%</span>
                 <span class="text-slate-400 font-medium text-xs sm:text-sm">Average Daily Attendance</span>
             </div>
         </div>
-        <!-- Stat Card: Present -->
         <div
             class="col-span-1 sm:col-span-3 card bg-white shadow-sm flex flex-col items-center justify-center p-4 sm:p-6 text-center">
             <div
@@ -40,17 +49,29 @@
         <div class="col-span-1 lg:col-span-3 space-y-6">
             <div class="card bg-white p-4 sm:p-6 shadow-sm">
                 <div class="w-full">
-                    <select class="select w-64 bg-slate-50 border border-slate-200 rounded-full"
-                        (change)="handleFilterStudentsByClassId($event.target.value)">
-                        @for (class of classResponseId(); track class.id) {
-                        <option [value]="class.id">{{ class.name }}
-                        </option>
-                        }
-                    </select>
+                    <label>
+                        <select class="select w-64 bg-slate-50 border border-slate-200 rounded-full"
+                            (change)="handleFilterStudentsByClassId($any($event.target).value)">
+                            <option value="" disabled selected>-- Select Class --</option>
+                            @for (class of classResponseId();track class.id) {
+                            <option [value]="class.id">{{ class.name }}
+                            </option>
+                            }
+                        </select>
+                    </label>
                 </div>
-                <button
-                    class="btn btn-outline border-slate-200 mt-4 sm:mt-6 w-full normal-case text-slate-600 rounded-full">Download
-                    Attendance PDF</button>
+                <div class="mt-2">
+                    <label>
+                        <select class="select w-64 bg-slate-50 border border-slate-200 rounded-full"
+                            (change)="handleCourseChange($any($event.target).value)">
+                            <option value="" disabled selected>-- Select Course --</option>
+                            @for (course of getAllCourse;track course) {
+                            <option [value]="course.subjectId">{{ course.subjectName }}
+                            </option>
+                            }
+                        </select>
+                    </label>
+                </div>
             </div>
             <div class="card bg-slate-100 p-4 sm:p-6 border border-slate-200">
                 <h3 class="text-xs sm:text-sm font-bold uppercase text-slate-500 mb-2 sm:mb-4 tracking-widest">Class
@@ -98,7 +119,7 @@
                                 <div class="flex items-center gap-2 sm:gap-3">
                                     <div class="avatar">
                                         <div class="w-8 sm:w-10 rounded-full border border-slate-100">
-                                            <img [src]="student.avatar" />
+                                            <img [src]="student.avatar" alt="" src="" />
                                         </div>
                                     </div>
                                     <div>
@@ -138,12 +159,12 @@
                     </tbody>
                 </table>
             </div>
-            <!-- moblie responsive -->
+            <!-- mobile responsive -->
             <div class="block sm:hidden">
                 <div *ngFor="let student of listStudent()" class="bg-white p-3 rounded-xl shadow mb-3">
                     <!-- Top -->
                     <div class="flex items-center gap-3">
-                        <img [src]="student.avatar" class="w-10 h-10 rounded-full border" />
+                        <img [src]="student.avatar" class="w-10 h-10 rounded-full border" alt="" src="" />
                         <div>
                             <div class="font-bold text-sm">{{student.name}}</div>
                             <div class="text-xs text-gray-400">ID: #{{student.studentCode}}</div>

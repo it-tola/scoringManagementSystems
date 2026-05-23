@@ -101,7 +101,7 @@ export class CourseFormComponent implements OnInit
           icon: 'success',
           timer: 2500,
           iconColor: '#10b981',
-          html: `<p style="font-size:16px;">បាន<span style="font-weight: bold;color: #10b981;">${ ( this.responseMessage ) } }</span></p>`,
+          html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ ( this.responseMessage ) } </span></p>`,
           showCancelButton: false,
           showConfirmButton: false,
         } );
