@@ -9,7 +9,9 @@
     "postbuild": "cp dist/scoring-management-systems/browser/index.html dist/scoring-management-systems/browser/404.html",
     "watch": "node scripts/ng.mjs build --watch --configuration development",
     "test": "node scripts/ng.mjs test",
-    "dev": "postcss ./src/scss/style.scss -o ./dist/style.css --watch"
+    "dev": "postcss ./src/scss/style.scss -o ./dist/style.css --watch",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "private": true,
   "dependencies": {
@@ -59,6 +61,7 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.1",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wrangler": "^4.94.0"
   }
 }
