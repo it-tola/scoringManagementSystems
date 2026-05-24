@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scoring-management-systems",
+  "compatibility_date": "2026-05-24",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "dist/scoring-management-systems/browser"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
