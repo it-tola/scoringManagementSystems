@@ -1,8 +1,8 @@
 import { TokenStoragesService } from '../app/api/tokens/token-storages.service';
 const tokenStorage = new TokenStoragesService();
 export const environments = {
-  api_url: 'http://localhost:8080/api/v1',
-  // api_url: 'http://10.237.225.181:8080/api/v1',
+  // api_url: 'http://localhost:8080/api/v1',
+  api_url: 'https://scoringmanagementsystemsapi-production.up.railway.app/api/v1',
   // api_url: 'http://192.168.100.79:8080/api/v1',
   webSocket_url: 'http://localhost:8080/ws-stomp',
   token: tokenStorage.getToken(),

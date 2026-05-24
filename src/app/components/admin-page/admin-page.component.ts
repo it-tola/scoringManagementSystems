@@ -16,23 +16,6 @@ interface StatCard
   value: number;
   bg: string;
 }
-interface Event
-{
-  day: string;
-  date: number;
-  month: string;
-  badge: string;
-  badgeClass: string;
-  title: string;
-  time: string;
-}
-
-interface Achiever
-{
-  name: string;
-  avatar: string;
-  medal: string;
-}
 
 @Component( {
   selector: 'app-admin-page',
@@ -92,67 +75,13 @@ export class AdminPageComponent implements OnInit
     { icon: 'fa-solid fa-person-dress', label: 'Students', value: 0, bg: 'bg-blue-50' },
     { icon: 'fa-solid fa-school', label: 'Classes', value: 0, bg: 'bg-purple-50' },
   ];
-  upcomingEvents: Event[] = [
-    {
-      day: 'Tuesday',
-      date: 6,
-      month: 'Feb',
-      badge: 'Today',
-      badgeClass: 'badge-error text-white',
-      title: 'School President Elections',
-      time: '11:00 Am – 12:30 Pm',
-    },
-    {
-      day: 'Tuesday',
-      date: 9,
-      month: 'Feb',
-      badge: 'In 3 days',
-      badgeClass: 'badge-warning text-white',
-      title: 'Special Guest Lecture',
-      time: '11:00 Am – 12:30 Pm',
-    },
-    {
-      day: 'Tuesday',
-      date: 9,
-      month: 'Feb',
-      badge: 'In 3 days',
-      badgeClass: 'badge-warning text-white',
-      title: 'Webinar on Career Trends for Class 11',
-      time: '01:00 Am – 02:30 Pm',
-    },
-  ];
 
-  topPlayers: Achiever[] = [
-    { name: 'Madhiha Sharma', avatar: 'MS', medal: '🥇' },
-    { name: 'Rahul Gupta', avatar: 'RG', medal: '🥈' },
-    { name: 'Priya Singh', avatar: 'PS', medal: '🥉' },
-  ];
   private handleStudentScoreReport ()
   {
     this.listScoreService.getAllScoreReport().subscribe( {
       next: ( Response: ApiResponse<StudentScoreResponse[]> ) =>
       {
         this.studentsList = Response.data;
-        const scoreMap: any = {};
-
-        this.studentsList.forEach( student =>
-        {
-          const key = `${ student.studentId }-${ student.semesterId }`;
-
-          if ( !scoreMap[ key ] )
-          {
-            scoreMap[ key ] = {
-              ...student,
-              Score: 0
-            };
-          }
-          scoreMap[ key ].Score += Number( student.Score || 0 );
-        } );
-        const summedStudents = Object.values( scoreMap ) as StudentScoreResponse[];
-        this.topStudents = summedStudents
-          .sort( ( a, b ) => b.Score - a.Score )
-          .slice( 0, 6 );
-        console.log( this.topStudents )
         const grouped: { [ className: string ]: StudentScoreResponse[] } = {};
         this.studentsList.forEach( student =>
         {
@@ -186,6 +115,34 @@ export class AdminPageComponent implements OnInit
       }
     } );
   }
+
+  // public handleCalculateScoreForChart () {}
+
+  //   filter 
+  public handleFilterBySemesterName ( name: String )
+  {
+    const scoreMap: any = {};
+    this.studentsList.forEach( student =>
+    {
+      const key = `${ student.studentId }-${ student.semesterName }`;
+
+      if ( !scoreMap[ key ] )
+      {
+        scoreMap[ key ] = {
+          ...student,
+          Score: 0
+        };
+      }
+      scoreMap[ key ].Score += Number( student.Score || 0 );
+    } );
+    const summedStudents = Object.values( scoreMap ) as StudentScoreResponse[];
+    this.topStudents = summedStudents
+      .filter( s => s.semesterName?.trim() == name.trim() )
+      .sort( ( a, b ) => Number( b.Score ) - Number( a.Score ) )
+      .slice( 0, 3 );
+
+    console.log( "top stundet ", this.topStudents );
+  }
   countClass: number = 0;
   private handleGetAllClass ()
   {
@@ -201,13 +158,18 @@ export class AdminPageComponent implements OnInit
       }
     } )
   }
-
+  public uniqueSemesters: string[] = [];
   private handleGetAllCourse ()
   {
     this.departmentClassService.getAllCourse().subscribe( {
       next: ( Response: any ) =>
       {
         this.getAllCourse = Response.content;
+        this.uniqueSemesters = [
+          ...new Set(
+            this.getAllCourse.map( item => item.semesterName?.trim() )
+          )
+        ];
       },
       error ( error )
       {
