@@ -346,7 +346,7 @@
                 <div class="space-y-0.5 grow">
                     <div
                         class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                        <img [src]="dept.thumbnail" alt="image" />
                     </div>
                     <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.departmentName}}
                     </div>
@@ -390,7 +390,7 @@
                 <div class="space-y-0.5 grow">
                     <div
                         class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                        <img [src]="dept.thumbnail" alt="image" />
                     </div>
                     <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.departmentName}}
                     </div>
@@ -930,10 +930,51 @@
     <div class=" grid grid-cols-4 gap-2">
         <div *ngFor="let dept of getAllDepartment" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
             <div class="flex flex-col h-full">
+
+                <!-- Image (top) - full width cover -->
+                <div class="w-full h-72 overflow-hidden rounded-lg flex-none">
+                    <img [src]="dept.thumbnail" alt="image" class="w-full h-full object-cover" />
+                </div>
+
+                <!-- Text Content (middle) -->
+                <div class="space-y-0.5 grow py-2">
+
+                    <div class="truncate font-medium first-letter:uppercase">
+                        Department Name : {{ dept?.name }}
+                    </div>
+
+                    <div class="text-gray-500 first-letter:uppercase">
+                        Description :
+                        <span class="text-gray-900">{{ dept?.description }}</span>
+                    </div>
+
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white text-xs"
+                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Buttons (bottom) -->
+                <div class="flex justify-between space-x-1 flex-none">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+
+            </div>
+            <!-- <div class="flex flex-col h-full">
                 <div class="space-y-0.5 grow">
                     <div
                         class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                        <img [src]="dept.thumbnail" alt="image" />
                     </div>
                     <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.name}}
                     </div>
@@ -956,7 +997,7 @@
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
-            </div>
+            </div> -->
         </div>
         <div (click)="departmentModal()"
             class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
@@ -975,7 +1016,7 @@
                 <div class="space-y-0.5 grow">
                     <div
                         class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="environment.image_url + '/department/' + dept.thumbnail" alt="image" />
+                        <img [src]="dept.thumbnail" alt="image" />
                     </div>
                     <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.name}}
                     </div>
