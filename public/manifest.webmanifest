@@ -1,9 +1,13 @@
 {
   "name": "scoring-management-systems",
-  "short_name": "scoring-management-systems",
+  "short_name": "SMS",
+  "description": "Scoring Management Systems",
   "display": "standalone",
-  "scope": "./",
-  "start_url": "./",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "icons/icon-72x72.png",
