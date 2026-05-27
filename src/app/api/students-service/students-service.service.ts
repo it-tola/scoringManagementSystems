@@ -125,4 +125,9 @@ export class StudentsServiceService
       this.API2,
       this.getHttpOption( true ) );
   }
+
+  public deleteStudent ( id: String )
+  {
+    return this.httpClient.delete<any>( `${ this.API }/${ id }`, this.getHttpOption( true ) );
+  }
 }

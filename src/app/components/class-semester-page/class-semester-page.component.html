@@ -1,7 +1,8 @@
-<div class="flex flex-wrap justify-end gap-1 border-b border-gray-100 pb-3">
+<div class="flex flex-wrap justify-end gap-1 border-b border-gray-100 pb-3 ">
     @for (tab of tabs; track tab) {
-    <button class="btn btn-sm px-4 transition-all" [class.btn-primary]="activeTab() === tab" aria-label="Tab"
-        [class.btn-ghost]="activeTab() !== tab" [class.text-gray-600]="activeTab() !== tab" (click)="setActiveTab(tab)">
+    <button class="btn btn-sm px-4 transition-all animate-[fadeIn_0.5s_ease-out]"
+        [class.btn-primary]="activeTab() === tab" aria-label="Tab" [class.btn-ghost]="activeTab() !== tab"
+        [class.text-gray-600]="activeTab() !== tab" (click)="setActiveTab(tab)">
         {{ tab }}
     </button>
     }
@@ -16,9 +17,9 @@
             windows for the upcoming decade.</p>
     </div>
 </header>
-<div class="grid grid-cols-12 gap-5 md:flex-row">
+<div class="grid grid-cols-12 gap-5 md:flex-row ">
     <div class="col-span-12 lg:col-span-8">
-        <div class="card bg-white shadow-xl border border-slate-100 overflow-visible">
+        <div class="card bg-white shadow-xl border border-slate-100 overflow-visible animate-[fadeIn_0.5s_ease-out]">
             <div class="p-0 flex-1">
                 <h2 class="card-title text-slate-800 mb-6 flex items-center gap-2">
                     <span class="text-green-600">📅</span> Configuration Details
@@ -56,7 +57,8 @@
                     <div class="flex gap-4 mt-2 ">
                         <button aria-label="Update Schedule" (click)="handleCreateSemester()"
                             aria-disabled="semesterForm.invalid"
-                            class="btn bg-slate-900 text-white flex-1 border-none">Update Schedule</button>
+                            class="btn bg-primary rounded-lg text-white flex-1 border-none hover:bg-primary/80 transition-all duration-200 ease-in-out">Update
+                            Schedule</button>
                         <button aria-label="Discard Changes" (click)="handleResetForm()"
                             aria-disabled="semesterForm.invalid" class="btn btn-ghost text-slate-500 flex-1">Discard
                             Changes</button>
@@ -103,6 +105,7 @@
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </button>
                                     <button type="button" aria-label="Delete"
+                                        (click)="handleDeleteSemester(semester?.id)"
                                         class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
@@ -150,7 +153,7 @@
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
                             <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                                aria-label="Delete">
+                                (click)="handleDeleteSemester(semester?.id)" aria-label="Delete">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
@@ -214,7 +217,7 @@
 }
 @case ('SUBJECTS') {
 @if(modalCreateSubject){
-<button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
+<button class="btn btn-primary border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
     (click)="handleSubjectModal()" aria-label="Create New Subject">
     <i class="fa-solid fa-plus"></i>
     Close Modal Subject </button>
@@ -255,7 +258,6 @@
             </div>
         </div>
         <div class="divider"></div>
-        <!-- Upload -->
         <div class="field">
             <label>Class image</label>
             <label class="upload-zone" for="fileInput">
@@ -297,7 +299,7 @@
             Manage and oversee the structural pillars of the university's academic excellence.
         </p>
     </div>
-    <button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
+    <button class="btn btn-primary border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
         (click)="handleSubjectModal()" aria-label="Create New Subject">
         <i class="fa-solid fa-plus"></i>
         Create New Subject </button>
@@ -326,7 +328,7 @@
         </div>
     </div>
     <div
-        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+        class="col-span-12 lg:col-span-4 bg-[#c5d1eb] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
         <p class="text-slate-400 italic text-sm leading-relaxed relative z-10">
             "Excellence is not an act, but a habit of the institution."
         </p>
@@ -343,34 +345,36 @@
     <div class=" grid grid-cols-4 gap-2">
         <div *ngFor="let dept of getAllSubject" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
             <div class="flex flex-col h-full">
-                <div class="space-y-0.5 grow">
-                    <div
-                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="dept.thumbnail" alt="image" />
+                <div class="w-full h-72 overflow-hidden rounded-lg flex-none">
+                    <img [src]="dept.thumbnail" alt="image" class="w-full h-full object-cover" />
+                </div>
+                <div class="space-y-0.5 grow py-2">
+                    <div class="truncate font-medium first-letter:uppercase">
+                        Department Name : {{ dept?.name }}
                     </div>
-                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.departmentName}}
+                    <div class="text-gray-500 first-letter:uppercase">
+                        Description :
+                        <span class="text-gray-900">{{ dept?.description }}</span>
                     </div>
-                    <div class="text-gray-500 first-letter:uppercase">Subject Name : <span class="text-gray-900"> {{
-                            dept?.name}}</span></div>
-                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
-                            dept?.description}}</span></div>
                     <div class="truncate text-gray-500" title="{{ students?.status }}">
-                        <span class="px-2 py-1 rounded text-white"
+                        <span class="px-2 py-1 rounded text-white text-xs"
                             [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
                             {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
                         </span>
                     </div>
                 </div>
-                <div class="flex justify-between mt-1 space-x-1">
-                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+
+                <div class="flex justify-between space-x-1 flex-none">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[14px] w-full"
                         aria-label="Edit">
                         <i class="fa-solid fa-pen-to-square"></i>
                     </button>
-                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[14px] w-full"
                         aria-label="Delete">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
+
             </div>
         </div>
         <div (click)="handleSubjectModal()"
@@ -441,9 +445,10 @@
         </p>
     </div>
     <button aria-label="Add New Course"
-        class="btn btn-neutral bg-[#001529] border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto"
+        class="btn btn-primary border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto transition-all hover:scale-105"
         (click)="handleCreateCourseModal()">
-        <span class="mr-2 text-lg">+</span> Add New Course
+        <span class="mr-2 text-lg">{{modalCreateCourse? '-': '+'}}</span>
+        {{modalCreateCourse? 'Close Course': 'Add New Course'}}
     </button>
 </header>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -514,12 +519,12 @@
                         </div>
                     </td>
                     <td>
-                        <span class="badge badge-ghost text-[9px] font-bold uppercase rounded-md py-3 px-3">
+                        <span class="badge badge-ghost text-[12px] font-bold uppercase rounded-md py-3 px-3">
                             {{ course.subjectName }}
                         </span>
                     </td>
                     <td>
-                        <span class="badge badge-ghost text-[9px] font-bold uppercase rounded-md py-3 px-3">
+                        <span class="badge badge-ghost text-[12px] font-bold uppercase rounded-md py-3 px-3">
                             {{ course.semesterName }}
                         </span>
                     </td>
@@ -590,18 +595,13 @@
 </div>
 }
 @case ('CLASSES') {
-<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4 md:gap-0">
-    <div class="max-w-2xl">
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#001529]">
-            Class
-        </h1>
-    </div>
+<div class="flex justify-end mb-4">
     <button aria-label="addNewClass" type="button"
-        class="btn btn-neutral bg-[#001529] border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto"
+        class="btn btn-primary border-none rounded-lg normal-case px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base w-full md:w-auto"
         onclick="my_modal_3.showModal()">
         <span class="mr-2 text-lg"><i class="fa-solid fa-plus"></i></span> Add New Class
     </button>
-</header>
+</div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
         <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-2">Total Class</p>
@@ -615,12 +615,12 @@
             <div class="bg-success h-1 rounded-full" style="width: 100%"></div>
         </div>
     </div>
-    <div class="bg-[#1E293B] p-6 rounded-2xl text-white relative overflow-hidden">
+    <div class="bg-[#45546c] p-6 rounded-2xl text-white relative overflow-hidden">
         <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-2">Upcoming Registration</p>
         <h3 class="text-xl font-bold">Fall 2026 Enrollment</h3>
         <p class="text-xs text-slate-400 mt-2">Review and approve 42 pending course proposals before the July 15th
             deadline.</p>
-        <div class="absolute right-4 bottom-4 opacity-10 text-6xl">📅</div>
+        <div class="absolute right-4 bottom-4 opacity-10 text-6xl"><i class="fa-solid fa-graduation-cap"></i></div>
     </div>
 </div>
 <div class="bg-white rounded-lg border border-slate-100 shadow-sm overflow-hidden">
@@ -684,7 +684,7 @@
                                 class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
-                            <button type="button" aria-label="Delete"
+                            <button type="button" aria-label="Delete" (click)="handleDeletedDepartment(class?.id)"
                                 class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
@@ -810,7 +810,7 @@
 }
 @default {
 @if(modalCreateDepartment){
-<button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all mt-5"
+<button class="btn btn-primary border-none px-8 rounded-xl normal-case hover:scale-105 transition-all mt-5"
     aria-label="Create New Department" (click)="departmentModal()">
     <i class="fa-solid fa-plus"></i>
     Close Moda Department
@@ -863,7 +863,7 @@
         <div class="submit-row">
             <button type="button" (click)="closeDepartmentModal()" class="btn-cancel" aria-label="Cancel"
                 routerLink="/classes">Cancel</button>
-            <button type="button" class="btn-submit" aria-label="Create Department" (click)="handleCreateDepartment()">
+            <button type="button" class="btn-submit " aria-label="Create Department" (click)="handleCreateDepartment()">
                 <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
                     stroke="white">
                     <path d="M5 12h14M12 5l7 7-7 7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -876,14 +876,8 @@
 }@else {
 <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
     <div class="space-y-1">
-        <h1 class="text-4xl font-extrabold tracking-tight">
-            Department <span class="text-slate-600 font-medium">Nexus</span>
-        </h1>
-        <p class="text-slate-600 max-w-md leading-relaxed">
-            Manage and oversee the structural pillars of the university's academic excellence.
-        </p>
     </div>
-    <button class="btn btn-neutral bg-[#0F172A] border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
+    <button class="btn btn-primary border-none px-8 rounded-xl normal-case hover:scale-105 transition-all"
         aria-label="Create New Department" (click)="departmentModal()">
         <i class="fa-solid fa-plus"></i>
         Create New Department
@@ -913,7 +907,7 @@
         </div>
     </div>
     <div
-        class="col-span-12 lg:col-span-4 bg-[#0F172A] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+        class="col-span-12 lg:col-span-4 bg-[#caccd0] rounded-4xl p-8 text-white flex flex-col justify-between group cursor-pointer overflow-hidden relative">
         <p class="text-slate-600 italic text-sm leading-relaxed relative z-10">
             "Excellence is not an act, but a habit of the institution."
         </p>
@@ -930,74 +924,40 @@
     <div class=" grid grid-cols-4 gap-2">
         <div *ngFor="let dept of getAllDepartment" class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
             <div class="flex flex-col h-full">
-
-                <!-- Image (top) - full width cover -->
                 <div class="w-full h-72 overflow-hidden rounded-lg flex-none">
                     <img [src]="dept.thumbnail" alt="image" class="w-full h-full object-cover" />
                 </div>
-
-                <!-- Text Content (middle) -->
                 <div class="space-y-0.5 grow py-2">
-
                     <div class="truncate font-medium first-letter:uppercase">
                         Department Name : {{ dept?.name }}
                     </div>
-
                     <div class="text-gray-500 first-letter:uppercase">
                         Description :
                         <span class="text-gray-900">{{ dept?.description }}</span>
                     </div>
-
                     <div class="truncate text-gray-500" title="{{ students?.status }}">
                         <span class="px-2 py-1 rounded text-white text-xs"
                             [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
                             {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
                         </span>
                     </div>
-
                 </div>
 
                 <!-- Buttons (bottom) -->
                 <div class="flex justify-between space-x-1 flex-none">
-                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Edit">
+                    <button type="button"
+                        class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[14px] w-full hover:cursor-pointer"
+                        (click)="openUpdateModal(dept)" aria-label="Edit">
                         <i class="fa-solid fa-pen-to-square"></i>
                     </button>
-                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Delete">
+                    <button type="button"
+                        class="bg-red-500 text-white px-1 py-0.5 rounded text-[14px] w-full hover:cursor-pointer"
+                        (click)="handleDeletedDepartment(dept?.id)" aria-label="Delete">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
 
             </div>
-            <!-- <div class="flex flex-col h-full">
-                <div class="space-y-0.5 grow">
-                    <div
-                        class="h-30 w-full object-fit-cover rounded-full ring ring-white ring-offset-base-100 ring-offset-2">
-                        <img [src]="dept.thumbnail" alt="image" />
-                    </div>
-                    <div class="truncate font-medium first-letter:uppercase">Department Name : {{dept?.name}}
-                    </div>
-                    <div class="text-gray-500 first-letter:uppercase">Description : <span class="text-gray-900"> {{
-                            dept?.description}}</span></div>
-                    <div class="truncate text-gray-500" title="{{ students?.status }}">
-                        <span class="px-2 py-1 rounded text-white"
-                            [ngClass]="students?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
-                            {{ students?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
-                        </span>
-                    </div>
-                </div>
-                <div class="flex justify-between mt-1 space-x-1">
-                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Edit">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                    </button>
-                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </div>
-            </div> -->
         </div>
         <div (click)="departmentModal()"
             class="border-2 border-dashed border-slate-200 rounded-[2.5rem] bg-slate-50/40 flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-white hover:border-slate-300 transition-colors">
@@ -1031,11 +991,11 @@
                 </div>
                 <div class="flex justify-between mt-1 space-x-1">
                     <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Edit">
+                        (click)="openUpdateModal(dept)" aria-label="Edit">
                         <i class="fa-solid fa-pen-to-square"></i>
                     </button>
                     <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
-                        aria-label="Delete">
+                        (click)="handleDeletedDepartment(dept?.id)" aria-label="Delete">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
@@ -1054,3 +1014,67 @@
 }
 }
 }
+<dialog id="updateDepartment" #updateDepartment class="modal">
+    <div class="modal-box">
+        <button type="button" class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+            (click)="closeModalupdateDepartment()">✕</button>
+        <div class="card p-2 mt-5">
+            <div class="preview-strip" *ngIf="imagePreview">
+                <div class="preview-img">
+                    <img [src]="imagePreview" alt="preview"
+                        style="width:48px;height:48px;object-fit:cover;border-radius:8px;" />
+                </div>
+                <div class="preview-info">
+                    <div class="preview-name">{{ selectedFile?.name }}</div>
+                    <div class="preview-size">{{ (selectedFile?.size / 1048576).toFixed(1) }} MB</div>
+                </div>
+                <button type="button" class="remove-btn" aria-label="remove"
+                    (click)="imagePreview = null; selectedFile = null">✕</button>
+            </div>
+            <form>
+                <div class="field">
+                    <label for="name">Department name</label>
+                    <input id="name" name="name" [(ngModel)]="department.name" type="text" class="rounded-full"
+                        placeholder="e.g. Computer Science" />
+                </div>
+                <div class="field">
+                    <label for="description">Description</label>
+                    <input id="description" name="description" [(ngModel)]="department.description" type="text"
+                        class="rounded-full" placeholder="e.g. CS-101" />
+                </div>
+                <div class="divider"></div>
+                <div class="field">
+                    <label>Class image</label>
+                    <label class="upload-zone" for="fileInput">
+                        <div class="upload-icon">
+                            <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14"
+                                height="14" stroke="currentColor">
+                                <path d="M12 15V3m0 0l-4 4m4-4l4 4" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="upload-label">Click to upload</div>
+                        <div class="upload-sub">PNG or JPG, up to 5 MB</div>
+                        <input type="file" id="fileInput" class="hidden-input" accept=".png,.jpg,.jpeg"
+                            (change)="handleOnFileChange($event)" />
+                    </label>
+                </div>
+                <div class="submit-row">
+                    <button type="button" (click)="closeModalupdateDepartment()" class="btn-cancel" aria-label="Cancel"
+                        routerLink="/classes">Cancel</button>
+                    <button type="button" class="btn-submit " (click)="handleUpdateDepartment()"
+                        aria-label="Create Department">
+                        <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                            stroke="white">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Update Department
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</dialog>

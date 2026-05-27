@@ -12,6 +12,7 @@ import { ApiResponse, Department, ClassResponse } from 'src/app/models/Departmen
 import { PageResponse } from 'src/app/models/PageResponse.model';
 @Component( {
   selector: 'app-class-semester-page',
+  standalone: true,
   imports: [ CommonModule, ReactiveFormsModule, FormsModule, CourseFormComponent ],
   templateUrl: './class-semester-page.component.html',
   styleUrl: './class-semester-page.component.scss',
@@ -20,6 +21,7 @@ import { PageResponse } from 'src/app/models/PageResponse.model';
 export class ClassSemesterPageComponent implements OnInit
 {
   @ViewChild( 'my_modal_3' ) my_modal_3!: ElementRef<HTMLDialogElement>;
+  @ViewChild( 'updateDepartment' ) updateDepartment!: ElementRef<HTMLDialogElement>;
   activeTab = signal( 'DEPARTMENTS' );
   tabs = [ 'DEPARTMENTS', 'CLASSES', 'SEMESTERS', 'SUBJECTS', 'COURSES' ];
   modalCreateClass = signal( false );
@@ -46,6 +48,13 @@ export class ClassSemesterPageComponent implements OnInit
   currentUserRole: string = '';
   errorResponse: any[] = [];
   environment = environments;
+  department: Department = {
+    name: '',
+    description: '',
+    thumbnail: new File( [], '' ),
+    code: '',
+    departmentId: '',
+  }
   // constructor 
   constructor( private fb: FormBuilder, private router: Router, private departmentClassService: DepartmentClassServiceService, private signupAdminPageService: SignupAdminPageService )
   {
@@ -264,7 +273,7 @@ export class ClassSemesterPageComponent implements OnInit
     } );
   }
   // handle file for upload  department
-  private handleOnFileChange ( event: Event )
+  public handleOnFileChange ( event: Event )
   {
     const file = ( event.target as HTMLInputElement ).files?.[ 0 ];
     if ( file )
@@ -383,6 +392,175 @@ export class ClassSemesterPageComponent implements OnInit
     );
   }
 
+  handleDeletedDepartment ( id: String )
+  {
+
+    Swal.fire( {
+      icon: 'question',
+      iconColor: '#ef4444',
+      html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ</span>?</p>`,
+      showCancelButton: true,
+      showConfirmButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#10b981',
+    } ).then( ( result ) =>
+    {
+
+      if ( result.isConfirmed )
+      {
+        this.departmentClassService.deletedDepartment( id ).subscribe( {
+          next: ( res: any ) =>
+          {
+            this.handleGetAllDepartment();
+            Swal.fire( {
+              icon: 'success',
+              timer: 2500,
+              iconColor: '#10b981',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          },
+          error: ( err ) =>
+          {
+            this.errorResponse = err.message;
+            console.log( "Error Response", this.errorResponse )
+            Swal.fire( {
+              icon: 'error',
+              timer: 2500,
+              iconColor: '#ef4444',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">${ this.errorResponse }</span></p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          }
+        } );
+      }
+    } )
+  }
+
+  handleDeleteSemester ( id: String )
+  {
+
+    Swal.fire( {
+      icon: 'question',
+      iconColor: '#ef4444',
+      html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ</span>?</p>`,
+      showCancelButton: true,
+      showConfirmButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#10b981',
+    } ).then( ( result ) =>
+    {
+
+      if ( result.isConfirmed )
+      {
+        this.departmentClassService.deletedSemester( id ).subscribe( {
+          next: ( res: any ) =>
+          {
+            this.handleGetAllDepartment();
+            Swal.fire( {
+              icon: 'success',
+              timer: 2500,
+              iconColor: '#10b981',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          },
+          error: ( err ) =>
+          {
+            this.errorResponse = err.message;
+            console.log( "Error Response", this.errorResponse )
+            Swal.fire( {
+              icon: 'error',
+              timer: 2500,
+              iconColor: '#ef4444',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">${ this.errorResponse }</span></p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          }
+        } );
+      }
+    } )
+  }
+
+  openUpdateModal ( dept: any )
+  {
+
+    this.department = {
+      departmentId: dept.id,
+      name: dept.name,
+      code: dept.code,
+      description: dept.description,
+      thumbnail: dept.thumbnail
+    };
+
+    this.imagePreview = dept.thumbnail;
+
+    this.updateDepartment.nativeElement.showModal();
+  }
+  handleUpdateDepartment ()
+  {
+    const formData = new FormData();
+
+    formData.append( 'name', this.department.name );
+    formData.append( 'code', this.department.code );
+    formData.append( 'description', this.department.description );
+
+    // ALWAYS send image (fix backend requirement)
+    if ( this.selectedFile )
+    {
+      formData.append( 'image', this.selectedFile );
+    } else
+    {
+      formData.append( 'image', new Blob( [] ), '' ); // empty file trick
+    }
+    this.departmentClassService
+      .updateDepartment( this.department.departmentId, formData )
+      .subscribe( {
+
+        next: ( res: any ) =>
+        {
+          this.handleGetAllDepartment();
+          this.closeModalupdateDepartment();
+
+          Swal.fire( {
+            icon: 'success',
+            timer: 2500,
+            iconColor: '#10b981',
+            html: `<p style="font-size:16px;">
+                  <span style="font-weight: bold;color: #10b981;">
+                    ${ res.message }
+                  </span>!
+                </p>`,
+            showCancelButton: false,
+            showConfirmButton: false,
+          } );
+        },
+
+        error: ( err ) =>
+        {
+          this.errorResponse = err.message;
+
+          Swal.fire( {
+            icon: 'error',
+            timer: 2500,
+            iconColor: '#ef4444',
+            html: `<p style="font-size:16px;">
+                  <span style="font-weight: bold;color: #ef4444;">
+                    ${ this.errorResponse }
+                  </span>
+                </p>`,
+            showCancelButton: false,
+            showConfirmButton: false,
+          } );
+        }
+
+      } );
+  }
+
   get visiblePages (): ( number | '...' )[]
   {
     const total = this.pageResponse?.totalPage ?? 0;
@@ -430,6 +608,10 @@ export class ClassSemesterPageComponent implements OnInit
   closeModal ()
   {
     this.my_modal_3.nativeElement.close();
+  }
+  closeModalupdateDepartment ()
+  {
+    this.updateDepartment.nativeElement.close();
   }
   // Actions
   setActiveTab ( tab: string ): void

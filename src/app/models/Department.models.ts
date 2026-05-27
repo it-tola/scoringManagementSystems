@@ -3,7 +3,7 @@ export interface Department
 {
     departmentId: string;
     name: string;
-    thumbnail: string;
+    thumbnail: File;
     code: string;
     description: string;
 }

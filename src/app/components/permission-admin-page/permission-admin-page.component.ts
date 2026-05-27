@@ -154,6 +154,53 @@ export class PermissionAdminPageComponent implements OnInit
       }
     } )
   }
+
+  handleDeletedRole ( id: String )
+  {
+
+    Swal.fire( {
+      icon: 'question',
+      iconColor: '#ef4444',
+      html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ</span>?</p>`,
+      showCancelButton: true,
+      showConfirmButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#10b981',
+    } ).then( ( result ) =>
+    {
+
+      if ( result.isConfirmed )
+      {
+        this.rolePermissionService.deletedRole( id ).subscribe( {
+          next: ( res: any ) =>
+          {
+            this.handleGetAllRoles();
+            Swal.fire( {
+              icon: 'success',
+              timer: 2500,
+              iconColor: '#10b981',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          },
+          error: ( err ) =>
+          {
+            this.errorResponse = err.message;
+            console.log( "Error Response", this.errorResponse )
+            Swal.fire( {
+              icon: 'error',
+              timer: 2500,
+              iconColor: '#ef4444',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">${ this.errorResponse }</span></p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          }
+        } );
+      }
+    } )
+  }
   viewMode: 'grid' | 'json' = 'grid';
 
   roles: Role[] = [
@@ -184,6 +231,7 @@ export class PermissionAdminPageComponent implements OnInit
       } )
     }
   ];
+
 
   selectedRole: Role = this.roles[ 0 ];
 

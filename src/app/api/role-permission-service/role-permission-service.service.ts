@@ -52,4 +52,14 @@ export class RolePermissionServiceService
     )
   }
 
+  public deletedRole ( id: String ): Observable<any>
+  {
+    return this.httpClient.delete<any>( `${ this.API1 }/${ id }`, this.getHttpOption() );
+  }
+
+  // public deletedRole ( id: String ): Observable<any>
+  // {
+  //   return this.httpClient.delete<any>( `${ this.API1 }/${ id }`, this.getHttpOption() );
+  // }
+
 }

@@ -113,4 +113,36 @@ export class DepartmentClassServiceService
       this.API2
       , this.getHttpOption( true ) );
   }
+  // deleted department
+  public deletedDepartment ( id: String ): Observable<any>
+  {
+    return this.httpClient.delete<any>(
+      `${ this.API1 }/${ id }`,
+      this.getHttpOption( true )
+    );
+  }
+  // deleted class
+  public deletedClass ( id: String ): Observable<any>
+  {
+    return this.httpClient.delete<any>(
+      `${ this.API }/${ id }`,
+      this.getHttpOption( true )
+    )
+  }
+  // deleted semester
+  public deletedSemester ( id: String ): Observable<any>
+  {
+    return this.httpClient.delete<any>(
+      `${ this.API }/${ id }`,
+      this.getHttpOption( true )
+    )
+  }
+  public updateDepartment ( id: string, data: any ): Observable<ApiResponse<Department[]>>
+  {
+    return this.httpClient.put<ApiResponse<Department[]>>(
+      `${ this.API1 }/${ id }`,
+      data,
+      this.getHttpOption( true )
+    );
+  }
 }

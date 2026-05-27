@@ -64,7 +64,7 @@
                     <label>
                         <select class="select w-64 bg-slate-50 border border-slate-200 rounded-full"
                             (change)="handleCourseChange($any($event.target).value)">
-                            <option value="" disabled selected>-- Select Course --</option>
+                            <option value="" disabled selected>-- Select Subject Name --</option>
                             @for (course of getAllCourse;track course) {
                             <option [value]="course.subjectId">{{ course.subjectName }}
                             </option>

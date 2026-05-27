@@ -163,6 +163,52 @@ export class StudentManagementComponent implements OnInit
       }
     } );
   }
+
+  handleDeletedstudent ( id: String )
+  {
+    Swal.fire( {
+      icon: 'question',
+      iconColor: '#ef4444',
+      html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #ef4444;">តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ</span>?</p>`,
+      showCancelButton: true,
+      showConfirmButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#10b981',
+    } ).then( ( result ) =>
+    {
+
+      if ( result.isConfirmed )
+      {
+        this.studentsService.deleteStudent( id ).subscribe( {
+          next: ( res: any ) =>
+          {
+            this.getAllStudents();
+            Swal.fire( {
+              icon: 'success',
+              timer: 2500,
+              iconColor: '#10b981',
+              html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          },
+          error: ( err ) =>
+          {
+            this.errorResponse = err.message;
+            console.log( "Error Response", this.errorResponse )
+            Swal.fire( {
+              icon: 'error',
+              timer: 2500,
+              iconColor: '#ef4444',
+              html: `<p style="font-size:16px;">ได้<span style="font-weight: bold;color: #ef4444;">ไม่สามารถลบได้</span>ទេ!</p>`,
+              showCancelButton: false,
+              showConfirmButton: false,
+            } );
+          }
+        } );
+      }
+    } )
+  }
   // create students
   handleCreateStudent ()
   {
@@ -189,7 +235,7 @@ export class StudentManagementComponent implements OnInit
           icon: 'success',
           timer: 2500,
           iconColor: '#10b981',
-          html: `<p style="font-size:16px;">បាន<span style="font-weight: bold;color: #10b981;">create student successfully</span>បានទេ!</p>`,
+          html: `<p style="font-size:16px;"><span style="font-weight: bold;color: #10b981;">${ res.message }</span>!</p>`,
           showCancelButton: false,
           showConfirmButton: false,
         } );

@@ -145,15 +145,15 @@
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
-            @for (permission of getAllRoles; track $index) {
+            @for (role of getAllRoles; track $index) {
             <tr class="hover:bg-gray-50 odd:bg-white even:bg-gray-50">
                 <td>{{ $index + 1 }}</td>
-                <td class="px-4 py-3 first-letter:uppercase">{{ permission?.name || 'NA'}}</td>
-                <td class="px-4 py-3 first-letter:uppercase">{{ permission?.description || 'NA'}}</td>
+                <td class="px-4 py-3 first-letter:uppercase">{{ role?.name || 'NA'}}</td>
+                <td class="px-4 py-3 first-letter:uppercase">{{ role?.description || 'NA'}}</td>
                 <td class="px-4 py-3">
                     <span class="px-2 py-1 rounded text-white"
-                        [ngClass]="permission?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
-                        {{ permission?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                        [ngClass]="role?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                        {{ role?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
                     </span>
                 </td>
                 <td class="px-4 py-3">
@@ -167,7 +167,7 @@
                             class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
-                        <button type="button" aria-label="Delete"
+                        <button type="button" aria-label="Delete" (click)="handleDeletedRole(role.id)"
                             class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
                             <i class="fa-solid fa-trash"></i>
                         </button>
@@ -178,6 +178,35 @@
             }
         </tbody>
     </table>
+</div>
+<div class="sm:hidden p-0 mt-5">
+    <div class="grid grid-cols-2 gap-2">
+        <div *ngFor="let role of getAllRoles; let i = index"
+            class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 grow">
+                    <div class="truncate font-medium first-letter:uppercase">Role : {{ role?.name || 'NA'}}</div>
+                    <div class="text-gray-500 first-letter:uppercase">Description : {{role?.description || 'NA'}}</div>
+                    <div class="truncate text-gray-500" title="{{ role?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="role?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
+                            {{role?.status}}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-1 space-x-1">
+                    <button type="button" class="bg-yellow-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        aria-label="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" class="bg-red-500 text-white px-1 py-0.5 rounded text-[10px] w-full"
+                        (click)="handleDeletedRole(role.id)" aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 }
 }
