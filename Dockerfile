@@ -10,7 +10,7 @@ COPY --from=builder /app/dist/scoring-management-systems/browser /usr/share/ngin
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD echo "" && \
-	echo "  ➜  Local:   http://rupp.edu.kh/signin" && \
-	echo "  ➜  Network: http://192.168.1.44/signin" && \
+	echo "  ➜  Local:   http://rupp.edu.kh/login" && \
+	echo "  ➜  Network: http://192.168.1.44/login" && \
 	echo "" && \
 	nginx -g "daemon off;"

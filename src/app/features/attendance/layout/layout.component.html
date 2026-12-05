@@ -1,0 +1,20 @@
+<div class="attendance-route-shell h-screen w-full flex flex-col pb-[68px]">
+	<div class="flex-grow overflow-auto">
+		<router-outlet></router-outlet>
+	</div>
+</div>
+
+
+<nav class="attendance-dock fixed bottom-0 left-0 right-0 z-50" aria-label="Attendance navigation">
+	<div class="attendance-dock-inner">
+		<a class="attendance-nav-link" routerLink="/attendance" [class.active]="isActive('/attendance')">
+			<i class="fa-solid fa-house"></i>
+			<span>Time clock</span>
+		</a>
+		<a class="attendance-nav-link" routerLink="/attendance/list-attendance-staff"
+			[class.active]="isActive('/attendance/list-attendance-staff')">
+			<i class="fa-solid fa-clipboard-list"></i>
+			<span>Staff records</span>
+		</a>
+	</div>
+</nav>

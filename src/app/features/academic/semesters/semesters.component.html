@@ -1,0 +1,109 @@
+<main class="academic-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ACADEMICS / CALENDAR</p>
+            <h1 class="academic-page-title">Semesters</h1>
+            <p class="academic-page-subtitle">Configure academic terms, start and end dates, and term timelines.</p>
+        </div>
+        @if (currentUserRole !== 'ROLE_STAFF') { <div class="academic-header-actions"><button type="button"
+                class="academic-primary-action" (click)="toggleCreateForm()"><i class="fa-solid"
+                    [class.fa-plus]="!showCreateForm()" [class.fa-xmark]="showCreateForm()"></i><span>{{
+                    showCreateForm() ? 'Close form' : 'Add semester' }}</span></button></div> }
+    </header>
+
+    <section class="academic-kpi-grid" aria-label="Semester summary">
+        <article class="academic-kpi" style="--kpi-color:#23776b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-calendar-days"></i></span>
+            <div class="academic-kpi-copy"><span>Total semesters</span><strong>{{ semesters().length }}</strong></div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#477db5"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-calendar-check"></i></span>
+            <div class="academic-kpi-copy"><span>Current</span><strong>{{ currentSemesterCount() }}</strong></div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#c08a2b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-calendar-plus"></i></span>
+            <div class="academic-kpi-copy"><span>Upcoming</span><strong>{{ upcomingSemesterCount() }}</strong></div>
+        </article>
+    </section>
+
+    @if (showCreateForm()) {
+    <section class="academic-create-panel">
+        <header class="academic-create-heading">
+            <div>
+                <h2>Add semester</h2>
+                <p>Set the term name and its date range.</p>
+            </div>
+        </header>
+        <form [formGroup]="formCreate" (ngSubmit)="createSemester()" class="academic-create-grid">
+            <label class="academic-form-field"><span>Semester name</span><input formControlName="name"
+                    placeholder="e.g. Semester 1 (2026)" /></label>
+            <label class="academic-form-field"><span>Description</span><input formControlName="description"
+                    placeholder="e.g. Fall term" /></label>
+            <label class="academic-form-field"><span>Start date</span><input type="date"
+                    formControlName="startDate" /></label>
+            <label class="academic-form-field"><span>End date</span><input type="date"
+                    formControlName="endDate" /></label>
+            <footer class="academic-modal-actions"><button type="button" class="academic-secondary-action"
+                    (click)="toggleCreateForm()">Cancel</button><button type="submit" class="academic-primary-action"
+                    [disabled]="formCreate.invalid">Save semester</button></footer>
+        </form>
+    </section>
+    }
+
+    <section class="academic-toolbar" aria-label="Semester filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                placeholder="Search semester name or description" aria-label="Search semesters" /></label>
+        <select class="academic-filter" [ngModel]="periodFilter()" (ngModelChange)="periodFilter.set($event)"
+            aria-label="Filter by period">
+            <option value="all">All periods</option>
+            <option value="current">Current</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Completed</option>
+        </select>
+    </section>
+
+    <section class="academic-table-shell" aria-label="Academic timeline">
+        @if (isLoading()) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading
+                semesters</strong></div>
+        } @else if (filteredSemesters().length === 0) {
+        <div class="academic-empty"><i class="fa-solid fa-calendar-days"></i><strong>No semesters
+                found</strong><span>Adjust your filters or add an academic semester.</span></div>
+        } @else {
+        <div class="academic-table-wrap">
+            <table class="academic-table">
+                <thead>
+                    <tr>
+                        <th>Semester</th>
+                        <th>Description</th>
+                        <th>Start date</th>
+                        <th>End date</th>
+                        <th>Period</th>@if (currentUserRole !== 'ROLE_STAFF') { <th class="text-right">Actions</th> }
+                    </tr>
+                </thead>
+                <tbody>@for (semester of filteredSemesters(); track semester.id || $index) {
+                    <tr>
+                        <td class="cell-primary">{{ semester.name }}</td>
+                        <td>{{ semester.description || '—' }}</td>
+                        <td>{{ semester.startDate | date: 'mediumDate' }}</td>
+                        <td>{{ semester.endDate | date: 'mediumDate' }}</td>
+                        <td><span class="academic-status"
+                                [ngClass]="'state-' + semesterState(semester).toLowerCase()">{{ semesterState(semester)
+                                }}</span></td>
+                        @if (currentUserRole !== 'ROLE_STAFF') { <td>
+                            <div class="academic-row-actions"><button type="button"
+                                    class="academic-icon-action is-danger" (click)="deleteSemester(semester.id)"
+                                    title="Delete semester" aria-label="Delete semester"><i
+                                        class="fa-solid fa-trash"></i></button></div>
+                        </td> }
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredSemesters().length }} of {{ semesters().length }}
+                semesters</span></footer>
+    </section>
+</main>

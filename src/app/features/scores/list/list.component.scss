@@ -1,0 +1,361 @@
+.score-page {
+  --score-ink: #203548;
+  --score-muted: #74838e;
+  --score-line: #e3eaed;
+  display: grid;
+  gap: 20px;
+  color: var(--score-ink);
+}
+
+.score-page-header {
+  align-items: flex-end;
+}
+
+.score-page .academic-page-title {
+  font-size: 32px;
+}
+
+.score-page .academic-page-subtitle {
+  font-size: 15px;
+}
+
+.score-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.score-kpi {
+  display: flex;
+  min-width: 0;
+  min-height: 96px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--score-kpi-color) 25%, var(--score-line));
+  border-top: 3px solid var(--score-kpi-color);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(30 50 65 / 5%);
+}
+
+.score-kpi-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--score-kpi-color) 19%, white);
+  color: var(--score-kpi-color);
+  font-size: 20px;
+}
+
+.score-kpi > div {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.score-kpi > div > span {
+  color: #405967;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.score-kpi strong {
+  color: #203548;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.05;
+}
+
+.score-kpi strong small,
+.score-kpi > div > small {
+  color: #7a8a92;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.score-kpi-average {
+  --score-kpi-color: #477db5;
+}
+.score-kpi-pass {
+  --score-kpi-color: #23776b;
+}
+.score-kpi-fail {
+  --score-kpi-color: #b94f48;
+}
+.score-kpi-total {
+  --score-kpi-color: #c08a2b;
+}
+
+.score-filter-panel {
+  overflow: hidden;
+  border: 1px solid var(--score-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(30 50 65 / 4%);
+}
+
+.score-filter-heading,
+.score-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eaf0f1;
+}
+
+.score-filter-heading h2,
+.score-results-heading h2 {
+  margin: 4px 0 0;
+  color: var(--score-ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.score-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  padding: 17px 20px;
+}
+
+.score-filter-grid .academic-form-field {
+  gap: 8px;
+  font-size: 15px;
+}
+
+.score-filter-grid .academic-form-field > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #415866;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.score-filter-grid .academic-form-field b {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf4f1;
+  color: #23776b;
+  font-size: 12px;
+}
+
+.score-filter-grid .academic-form-field select {
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--score-line);
+  border-radius: 6px;
+  background: #fbfcfc;
+  color: var(--score-ink);
+  font-size: 15px;
+}
+
+.score-filter-grid select:disabled {
+  cursor: not-allowed;
+  background: #f0f3f4;
+  color: #9aa6ac;
+}
+
+.score-filter-secondary {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 17px;
+}
+
+.score-filter-secondary .academic-search {
+  min-height: 43px;
+}
+
+.score-filter-secondary .academic-search input,
+.score-filter-secondary .academic-filter {
+  font-size: 15px;
+}
+
+.score-filter-secondary .academic-filter {
+  min-width: 190px;
+}
+
+.score-results-shell {
+  overflow: hidden;
+  border: 1px solid var(--score-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(30 50 65 / 4%);
+}
+
+.score-results-heading {
+  border-bottom: 1px solid #eaf0f1;
+}
+
+.score-results-heading p {
+  margin: 4px 0 0;
+  color: var(--score-muted);
+  font-size: 13px;
+}
+
+.score-results-table {
+  min-width: 1050px;
+}
+
+.score-result-student {
+  display: flex;
+  min-width: 190px;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-result-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #dfeae7;
+  border-radius: 50%;
+  background: #edf5f2;
+  color: #28796e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.score-result-student > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.score-result-student strong {
+  color: #304653;
+  font-size: 14px;
+}
+
+.score-result-student small {
+  color: #77868e;
+  font-size: 12px;
+}
+
+.result-score {
+  color: #23776b;
+  font-size: 17px;
+}
+
+.result-score.score-fail {
+  color: #b94f48;
+}
+
+.score-grade,
+.score-result-status {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.score-grade.grade-a {
+  background: #e5f2ee;
+  color: #236d5e;
+}
+.score-grade.grade-b {
+  background: #e8f0f8;
+  color: #426d93;
+}
+.score-grade.grade-c {
+  background: #fbf1da;
+  color: #8a641c;
+}
+.score-grade.grade-f {
+  background: #f8e9e7;
+  color: #a64e47;
+}
+.score-result-status.is-passing {
+  background: #e5f2ee;
+  color: #236d5e;
+}
+.score-result-status.is-failing {
+  background: #f8e9e7;
+  color: #a64e47;
+}
+
+@media (max-width: 1000px) {
+  .score-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .score-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .score-page {
+    gap: 14px;
+  }
+
+  .score-page .academic-page-title {
+    font-size: 27px;
+  }
+
+  .score-page-header .academic-header-actions,
+  .score-page-header .academic-primary-action {
+    width: 100%;
+  }
+
+  .score-kpi-grid,
+  .score-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-kpi {
+    min-height: 82px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .score-kpi-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+    font-size: 16px;
+  }
+
+  .score-kpi strong {
+    font-size: 20px;
+  }
+
+  .score-kpi > div > span {
+    font-size: 11px;
+  }
+
+  .score-filter-heading,
+  .score-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .score-filter-grid {
+    padding: 15px;
+  }
+
+  .score-filter-secondary {
+    display: grid;
+    padding: 0 15px 15px;
+  }
+
+  .score-filter-secondary .academic-filter {
+    min-width: 0;
+    min-height: 43px;
+  }
+}

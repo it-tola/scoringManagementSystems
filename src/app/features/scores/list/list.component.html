@@ -1,0 +1,139 @@
+<main class="score-page score-overview-page">
+    <header class="academic-page-header score-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ASSESSMENT / REPORTS</p>
+            <h1 class="academic-page-title">Score overview</h1>
+            <p class="academic-page-subtitle">Explore student results by academic department, class, semester, and
+                subject.</p>
+        </div>
+        <div class="academic-header-actions"><a class="academic-primary-action" routerLink="/upload-score"><i
+                    class="fa-solid fa-cloud-arrow-up"></i>Upload scores</a></div>
+    </header>
+
+    <section class="score-kpi-grid score-overview-kpis" aria-label="Score summary">
+        <article class="score-kpi score-kpi-average"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-chart-line"></i></span>
+            <div><span>Average score</span><strong>{{ averageScore | number: '1.1-1' }}<small> / 100</small></strong>
+            </div>
+        </article>
+        <article class="score-kpi score-kpi-pass"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-circle-check"></i></span>
+            <div><span>Passing</span><strong>{{ passedCount }}</strong><small>{{ passRate }}% of filtered
+                    results</small></div>
+        </article>
+        <article class="score-kpi score-kpi-fail"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-circle-exclamation"></i></span>
+            <div><span>Below passing</span><strong>{{ failedCount }}</strong><small>Pass mark: 50</small></div>
+        </article>
+        <article class="score-kpi score-kpi-total"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-file-lines"></i></span>
+            <div><span>Filtered records</span><strong>{{ filteredScores.length }}</strong><small>of {{
+                    studentsList.length }} total</small></div>
+        </article>
+    </section>
+
+    <section class="score-filter-panel" aria-label="Score report filters">
+        <header class="score-filter-heading">
+            <div>
+                <p class="academic-eyebrow">FILTER RESULTS</p>
+                <h2>Select academic hierarchy</h2>
+            </div><button type="button" class="academic-secondary-action" (click)="clearFilters()"><i
+                    class="fa-solid fa-rotate-left"></i>Reset filters</button>
+        </header>
+        <div class="score-filter-grid">
+            <label class="academic-form-field"><span><b>1</b> Department</span><select [ngModel]="departmentFilter"
+                    (ngModelChange)="onDepartmentChange($event)">
+                    <option value="">All departments</option>@for (item of departments; track item.id ||
+                    item.departmentId) { <option [value]="item.id || item.departmentId">{{ item.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span><b>2</b> Class</span><select [ngModel]="classFilter"
+                    (ngModelChange)="onClassChange($event)" [disabled]="!departmentFilter">
+                    <option value="">All classes</option>@for (item of availableClasses; track item.id) { <option
+                        [value]="item.id">{{ item.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span><b>3</b> Semester</span><select [ngModel]="semesterFilter"
+                    (ngModelChange)="semesterFilter = $event" [disabled]="!classFilter">
+                    <option value="">All semesters</option>@for (item of semesters; track item.id) { <option
+                        [value]="item.id">{{ item.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span><b>4</b> Subject</span><select [ngModel]="subjectFilter"
+                    (ngModelChange)="subjectFilter = $event" [disabled]="!classFilter">
+                    <option value="">All subjects</option>@for (item of availableSubjects; track item.id ||
+                    item.subjectId) { <option [value]="item.id || item.subjectId">{{ item.name }}</option> }
+                </select></label>
+        </div>
+        <div class="score-filter-secondary">
+            <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                    [(ngModel)]="searchQuery" placeholder="Search student name or student ID"
+                    aria-label="Search scores" /></label>
+            <select class="academic-filter" [(ngModel)]="statusFilter" aria-label="Filter by result">
+                <option value="">All results</option>
+                <option value="passed">Passing (50+)</option>
+                <option value="failed">Below passing</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="academic-table-shell score-results-shell" aria-label="Student score records">
+        <header class="score-results-heading">
+            <div>
+                <h2>Student results</h2>
+                <p>{{ filteredScores.length }} records match the selected filters</p>
+            </div>
+        </header>
+        @if (isLoading) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading score
+                records</strong></div>
+        } @else if (errorResponse) {
+        <div class="academic-empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Unable to load score
+                records</strong><span>{{ errorResponse.message }}</span></div>
+        } @else if (!filteredScores.length) {
+        <div class="academic-empty"><i class="fa-solid fa-square-poll-vertical"></i><strong>No matching score
+                records</strong><span>Adjust the filters or upload scores for this academic group.</span><a
+                class="academic-secondary-action" routerLink="/upload-score"><i
+                    class="fa-solid fa-cloud-arrow-up"></i>Upload scores</a></div>
+        } @else {
+        <div class="academic-table-wrap score-results-table-wrap">
+            <table class="academic-table score-results-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Score</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                        <th>Recorded</th>
+                    </tr>
+                </thead>
+                <tbody>@for (student of filteredScores; track student.studentId + student.subjectName +
+                    student.semesterName) {
+                    <tr>
+                        <td>
+                            <div class="score-result-student"><span class="score-result-avatar">{{ (student.enFirstName
+                                    || student.khFirstName || '?').slice(0, 1) }}</span><span><strong>{{
+                                        student.enFirstName }} {{ student.enLastName }}</strong><small>{{
+                                        student.studentCode }}</small></span></div>
+                        </td>
+                        <td>{{ student.className || '—' }}</td>
+                        <td>{{ student.subjectName || '—' }}</td>
+                        <td>{{ student.semesterName || '—' }}</td>
+                        <td><strong class="result-score" [class.score-fail]="student.Score < 50">{{ student.Score
+                                }}</strong></td>
+                        <td><span class="score-grade" [ngClass]="gradeTone(student.Score)">{{ gradeFor(student.Score)
+                                }}</span></td>
+                        <td><span class="score-result-status" [class.is-passing]="student.Score >= 50"
+                                [class.is-failing]="student.Score < 50">{{ student.Score >= 50 ? 'Passing' : 'Below
+                                passing' }}</span></td>
+                        <td>{{ student.creationAt | date: 'mediumDate' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredScores.length }} of {{ studentsList.length }}
+                score records</span></footer>
+    </section>
+</main>

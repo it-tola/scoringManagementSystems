@@ -1,0 +1,92 @@
+<form [formGroup]="formCreateCourse" (ngSubmit)="handleCreateCourse()" class="academic-course-form">
+    <section class="academic-course-section">
+        <header class="academic-create-heading">
+            <div>
+                <h2>Course details</h2>
+                <p>Fields marked required must be completed. Description and schedule summary are optional.</p>
+            </div>
+        </header>
+        <div class="academic-course-grid">
+            <label class="academic-form-field"><span>Subject <small class="field-requirement">Required</small></span><select formControlName="subjectId">
+                    <option value="">Select subject</option>@for (subject of getAllSubject; track subject.id || $index)
+                    { <option [value]="subject.id || subject.subjectId">{{ subject.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span>Semester <small class="field-requirement">Required</small></span><select formControlName="semesterId" (change)="onSemesterChange()">
+                    <option value="">Select semester</option>@for (semester of getAllSemesters; track semester.id ||
+                    $index) { <option [value]="semester.id">{{ semester.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span>Instructor <small class="field-requirement">Required</small></span><select formControlName="instructorId">
+                    <option value="">Select instructor</option>@for (user of getAllUser; track user.id || $index) { @if
+                    (user.fullName !== 'admin') { <option [value]="user.id">{{ user.fullName }}</option> } }
+                </select></label>
+            <label class="academic-form-field"><span>Course name <small class="field-requirement">Required</small></span><input formControlName="name"
+                    placeholder="e.g. Data Structures - Section A" /></label>
+            <label class="academic-form-field"><span>Course description <small class="field-optional">Optional</small></span><input formControlName="description"
+                    placeholder="Add a short description (optional)" /></label>
+            <label class="academic-form-field"><span>Schedule summary <small class="field-optional">Optional</small></span><input formControlName="schedule"
+                    placeholder="e.g. Mon / Wed, 08:00" /></label>
+            <label class="academic-form-field course-date-field">
+                <span>Course starts <small class="field-requirement">Required</small></span>
+                <span class="course-picker">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <input type="date" formControlName="startAt" aria-label="Course start date" />
+                </span>
+                <small class="picker-hint">Defaults to the selected semester start date.</small>
+            </label>
+            <label class="academic-form-field course-date-field">
+                <span>Course ends <small class="field-requirement">Required</small></span>
+                <span class="course-picker">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                    <input type="date" formControlName="endAt" aria-label="Course end date" />
+                </span>
+                <small class="picker-hint">Defaults to the selected semester end date.</small>
+            </label>
+        </div>
+    </section>
+
+    <section class="academic-course-section">
+        <header class="academic-create-heading academic-schedule-heading">
+            <div>
+                <h2>Weekly schedule</h2>
+                <p>Starter meeting: Monday, 08:00–09:30. Keep it or adjust it; room is required.</p>
+            </div><button type="button" class="academic-secondary-action" (click)="addSchedule()"><i
+                    class="fa-solid fa-plus"></i>Add meeting</button>
+        </header>
+        <div formArrayName="schedules" class="academic-meeting-list">
+            @if (count === 0) { <div class="academic-detail-empty">No meeting times added yet.</div> }
+            @for (schedule of schedules.controls; track $index; let i = $index) {
+            <div [formGroupName]="i" class="academic-meeting-row">
+                <label class="academic-form-field"><span>Day <small class="field-requirement">Required</small></span><select formControlName="dayOfWeek">@for (day of
+                        days; track day) { <option [value]="day">{{ day }}</option> }</select></label>
+                <label class="academic-form-field course-time-field">
+                    <span>Start time <small class="field-requirement">Required</small></span>
+                    <span class="course-picker">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <input type="time" formControlName="startTime" aria-label="Meeting start time" />
+                    </span>
+                </label>
+                <label class="academic-form-field course-time-field">
+                    <span>End time <small class="field-requirement">Required</small></span>
+                    <span class="course-picker">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <input type="time" formControlName="endTime" aria-label="Meeting end time" />
+                    </span>
+                </label>
+                <label class="academic-form-field"><span>Room number <small class="field-requirement">Required</small></span><input type="number" min="1" step="1"
+                        formControlName="room" placeholder="e.g. 204" />
+                    @if (schedule.get('room')?.invalid && schedule.get('room')?.touched) {
+                    <small class="field-error">Enter a room number.</small>
+                    }
+                </label>
+                <button type="button" class="academic-icon-action is-danger" (click)="removeSchedule(i)"
+                    [disabled]="count === 1" [title]="count === 1 ? 'At least one meeting is required' : 'Remove meeting'"
+                    [attr.aria-label]="count === 1 ? 'At least one meeting is required' : 'Remove meeting'"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            }
+        </div>
+    </section>
+
+    <footer class="academic-course-footer"><span>{{ count }} meeting{{ count === 1 ? '' : 's' }} added</span><button
+            type="submit" class="academic-primary-action" [disabled]="isSubmitting"><i
+                [class]="isSubmitting ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-check'"></i>{{ isSubmitting ? 'Creating…' : 'Create course' }}</button></footer>
+</form>

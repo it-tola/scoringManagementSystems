@@ -1,6 +1,6 @@
-<div class="flex h-screen bg-gray-50 font-sans overflow-hidden">
+<div class="admin-layout flex h-screen overflow-hidden">
   <div *ngIf="isLoading; else dashboardContent" class="flex h-screen w-full bg-gray-100">
-    <aside class="flex flex-col bg-[#1a2a5e] p-4 w-64 space-y-6">
+    <aside class="admin-sidebar flex flex-col p-4 w-64 space-y-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="h-10 w-10 rounded-full bg-blue-400 animate-pulse"></div>
         <div class="flex flex-col gap-1">
@@ -20,7 +20,7 @@
         </ng-container>
       </div>
     </aside>
-    <div class="flex-1 flex flex-col p-6 space-y-6">
+    <div class="admin-main flex-1 flex flex-col p-6 space-y-6">
       <span class="text-center text-lg font-semibold text-gray-600 animate-pulse">
         Your dashboard is loading...!!
       </span>
@@ -39,7 +39,7 @@
       <i class="fas fa-bars text-lg"></i>
     </button>
     <!-- <div *ngIf="sidebarOpen()" (click)="closeSidebar()" class="fixed inset-0 z-30 md:hidden"></div> -->
-    <aside class="fixed md:relative z-40 flex flex-col transition-all duration-300 bg-[#1a2a5e] text-white h-full"
+    <aside class="admin-sidebar fixed md:relative z-40 flex flex-col transition-all duration-300 text-white h-full"
       [class.w-64]="sidebarOpen()" [class.w-0]="!sidebarOpen()" [class.md:w-16]="!sidebarOpen()"
       [class.-translate-x-full]="!sidebarOpen()" [class.md:translate-x-0]="true"
       [class.overflow-hidden]="!sidebarOpen()">
@@ -57,18 +57,18 @@
           <p class="text-sm font-bold leading-tight">Royal University of Phnom Penh</p>
         </div>
       </div>
-      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-4">
+      <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-5">
         <div *ngFor="let section of filteredSections; trackBy: trackByTitle">
           @if(sidebarOpen()){
-          <p class="text-[10px] font-semibold text-gray-300/70 tracking-widest px-2 mb-1">
+          <p class="sidebar-section-label text-[10px] font-semibold tracking-widest px-2 mb-2">
             {{ section.title }}
           </p>
           }
 
           <button type="button" *ngFor="let item of section.items; trackBy: trackByLabel"
             (click)="onClickRouter(item.route)" aria-label="{{ item.label }}"
-            class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150 hover:cursor-pointer"
-            [class.bg-blue-600]="item.active" [class.text-white]="item.active" [class.hover:bg-gray-600]="!item.active">
+            class="sidebar-link w-full flex items-center gap-3 px-3 py-2 text-sm transition-all duration-150"
+            [class.is-active]="isNavActive(item.route)" [attr.title]="sidebarOpen() ? null : item.label">
             <span class="w-5 h-5 shrink-0 flex items-center justify-center text-base">
               <i [class]="item.icon"></i>
             </span>
@@ -79,8 +79,8 @@
         </div>
       </nav>
     </aside>
-    <div class="flex-1 flex flex-col overflow-hidden p-2">
-      <header class="bg-gray-50 border-b border-gray-200 flex items-center justify-between px-6 py-3 gap-4">
+    <div class="admin-main flex-1 flex flex-col overflow-hidden">
+      <header class="admin-topbar flex items-center justify-between px-5 py-3 gap-4">
         <div class="flex items-center gap-4 flex-1">
           <button type="button" aria-label="Toggle Sidebar" (click)="toggleSidebar()"
             class="btn btn-ghost btn-sm btn-circle text-gray-600">
@@ -155,7 +155,7 @@
           </div>
         </div>
       </header>
-      <main class="flex-1 overflow-y-auto p-3 space-y-4">
+      <main class="admin-content flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
         <router-outlet></router-outlet>
       </main>
       <app-footer-admin-page></app-footer-admin-page>

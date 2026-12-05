@@ -1,0 +1,229 @@
+<main class="attendance-workspace">
+    <header class="attendance-heading">
+        <div>
+            <p class="attendance-eyebrow">CLASSROOM TOOLS / ATTENDANCE</p>
+            <h1>Take attendance</h1>
+            <p class="attendance-subtitle">Record today's attendance for your class.</p>
+        </div>
+        <div class="attendance-date"><i class="fa-regular fa-calendar"></i>{{ sessionDateValue | date: 'EEEE, d MMMM y'
+            }}</div>
+    </header>
+
+    <section class="session-setup" aria-label="Attendance session">
+        <label class="setup-field">
+            <span>Class</span>
+            <select class="select select-bordered" aria-label="Select class" [ngModel]="currentClassId"
+                (ngModelChange)="handleFilterStudentsByClassId($event)">
+                <option value="">Choose a class</option>
+                @for (class of classResponseId(); track class.id) {
+                <option [value]="class.id">{{ class.name }}</option>
+                }
+            </select>
+        </label>
+        <label class="setup-field">
+            <span>Course</span>
+            <select class="select select-bordered" aria-label="Select course" [ngModel]="currentSubjectId"
+                (ngModelChange)="handleCourseChange($event)">
+                <option value="">Choose a course</option>
+                @for (course of getAllCourse; track course.subjectId) {
+                <option [value]="course.subjectId">{{ course.subjectName }}</option>
+                }
+            </select>
+        </label>
+        <div class="session-context">
+            <span class="session-context-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+            <div>
+                <strong>{{ selectedClassName || 'No class selected' }}</strong>
+                <span>{{ selectedCourseName || 'Select a course to continue' }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="attendance-metrics" aria-label="Attendance summary">
+        <article class="attendance-metric metric-total">
+            <span class="metric-symbol"><i class="fa-solid fa-users"></i></span>
+            <div><span>Enrolled</span><strong>{{ countTotalStudent }}</strong></div>
+        </article>
+        <article class="attendance-metric metric-present">
+            <span class="metric-symbol"><i class="fa-solid fa-user-check"></i></span>
+            <div><span>Present</span><strong>{{ countPresent }}</strong></div>
+        </article>
+        <article class="attendance-metric metric-absent">
+            <span class="metric-symbol"><i class="fa-solid fa-user-xmark"></i></span>
+            <div><span>Absent</span><strong>{{ countAbsent }}</strong></div>
+        </article>
+        <article class="attendance-metric metric-other">
+            <span class="metric-symbol"><i class="fa-solid fa-clock"></i></span>
+            <div><span>Late / Excused</span><strong>{{ countLate + countExcused }}</strong></div>
+        </article>
+        <article class="attendance-rate">
+            <div class="rate-heading"><span>Present rate</span><strong>{{ attendanceRate }}%</strong></div>
+            <div class="rate-track"><span [style.width.%]="attendanceRate"></span></div>
+            <small>Based on {{ countTotalStudent }} enrolled students</small>
+        </article>
+    </section>
+
+    <section class="roster-panel">
+        <header class="roster-heading">
+            <div>
+                <p class="attendance-eyebrow">CLASS ROSTER</p>
+                <h2>Students <span>{{ filteredStudents.length }}<ng-container
+                            *ngIf="filteredStudents.length !== countTotalStudent"> of {{ countTotalStudent
+                            }}</ng-container></span></h2>
+            </div>
+            <button type="button" class="mark-all-button" [disabled]="!filteredStudents.length || !currentSubjectId"
+                (click)="setFilteredStudentsStatus('Present')">
+                <i class="fa-solid fa-check-double"></i> Mark all present
+            </button>
+        </header>
+
+        <div class="roster-filters" *ngIf="hasLoadedRoster">
+            <label class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" [(ngModel)]="searchQuery" placeholder="Search name or student ID"
+                    aria-label="Search roster" />
+            </label>
+            <label class="compact-filter">
+                <span>Gender</span>
+                <select [(ngModel)]="genderFilter" aria-label="Filter by gender">
+                    <option value="">All</option>
+                    <option value="F">Female</option>
+                    <option value="M">Male</option>
+                </select>
+            </label>
+            <label class="compact-filter">
+                <span>Status</span>
+                <select [(ngModel)]="statusFilter" aria-label="Filter by attendance status">
+                    <option value="">All</option>
+                    @for (status of attendanceStatusOptions; track status) { <option [value]="status">{{ status }}
+                    </option> }
+                </select>
+            </label>
+            <label class="compact-filter">
+                <span>Sort</span>
+                <select [(ngModel)]="sortOrder" aria-label="Sort roster">
+                    <option value="name-asc">Name A–Z</option>
+                    <option value="name-desc">Name Z–A</option>
+                    <option value="code-asc">Student ID</option>
+                </select>
+            </label>
+            <button type="button" class="academic-secondary-action roster-clear-filters" (click)="clearRosterFilters()">
+                <i class="fa-solid fa-rotate-left"></i>Clear filters
+            </button>
+        </div>
+
+        @if (!currentClassId) {
+        <div class="roster-empty"><i class="fa-solid fa-arrow-up"></i><strong>Select a class to load its
+                roster</strong><span>Choose a class and course above to begin taking attendance.</span></div>
+        } @else if (isLoadingRoster) {
+        <div class="roster-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading class
+                roster</strong></div>
+        } @else if (rosterError) {
+        <div class="roster-empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Roster
+                unavailable</strong><span>{{ rosterError }}</span></div>
+        } @else if (!filteredStudents.length) {
+        <div class="roster-empty"><i class="fa-solid fa-user-group"></i><strong>No matching
+                students</strong><span>Change your search or filters to see more students.</span></div>
+        } @else {
+        <div class="roster-table-wrap">
+            <table class="roster-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Student ID</th>
+                        <th>Gender</th>
+                        <th class="status-column">Attendance status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (student of filteredStudents; track student.studentId) {
+                    <tr>
+                        <td>
+                            <div class="student-identity">
+                                <span class="student-avatar">{{ (student.enFirstName || student.khFirstName ||
+                                    '?').slice(0, 1) }}</span>
+                                <span><strong>{{ student.enFirstName }} {{ student.enLastName }}</strong><small>{{
+                                        student.khFirstName }} {{ student.khLastName }}</small></span>
+                            </div>
+                        </td>
+                        <td class="student-code">{{ student.studentCode || '—' }}</td>
+                        <td>{{ student.gender === 'F' ? 'Female' : student.gender === 'M' ? 'Male' : '—' }}</td>
+                        <td class="status-column">
+                            <div class="status-options" role="group"
+                                [attr.aria-label]="'Attendance for ' + student.enFirstName + ' ' + student.enLastName">
+                                @for (status of attendanceStatusOptions; track status) {
+                                <button type="button" [ngClass]="'status-' + status.toLowerCase()"
+                                    [class.is-selected]="isStatusSelected(student, status)"
+                                    [attr.aria-pressed]="isStatusSelected(student, status)"
+                                    [disabled]="!currentSubjectId || isSaving"
+                                    (click)="updateStatus(student, status)">{{ status }}</button>
+                                }
+                            </div>
+                        </td>
+                        <td class="remarks-column">
+                            <input type="text" maxlength="500" placeholder="Optional note"
+                                [ngModel]="attendanceRemarks(student)"
+                                (ngModelChange)="updateAttendanceRemarks(student, $event)"
+                                [disabled]="isSaving" [attr.aria-label]="'Remarks for ' + student.enFirstName + ' ' + student.enLastName" />
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="mobile-roster">
+            @for (student of filteredStudents; track student.studentId) {
+            <article class="mobile-student">
+                <div class="student-identity">
+                    <span class="student-avatar">{{ (student.enFirstName || student.khFirstName || '?').slice(0, 1)
+                        }}</span>
+                    <span><strong>{{ student.enFirstName }} {{ student.enLastName }}</strong><small>{{
+                            student.studentCode || 'No student ID' }} · {{ student.gender === 'F' ? 'Female' :
+                            student.gender === 'M' ? 'Male' : '—' }}</small></span>
+                </div>
+                <div class="mobile-status-options" role="group"
+                    [attr.aria-label]="'Attendance for ' + student.enFirstName + ' ' + student.enLastName">
+                    @for (status of attendanceStatusOptions; track status) {
+                    <button type="button" [ngClass]="'status-' + status.toLowerCase()"
+                        [class.is-selected]="isStatusSelected(student, status)"
+                        [attr.aria-pressed]="isStatusSelected(student, status)"
+                        [disabled]="!currentSubjectId || isSaving" (click)="updateStatus(student, status)">{{ status
+                        }}</button>
+                    }
+                </div>
+                <label class="mobile-remarks"><span>Optional remarks</span><input type="text" maxlength="500"
+                    [ngModel]="attendanceRemarks(student)" (ngModelChange)="updateAttendanceRemarks(student, $event)"
+                    [disabled]="isSaving" /></label>
+            </article>
+            }
+        </div>
+        }
+
+        <footer class="attendance-actions" *ngIf="hasLoadedRoster">
+            <div class="attendance-live-summary" aria-label="Live attendance counts">
+                <span class="live-present">Present <strong>{{ countPresent }}</strong></span>
+                <span class="live-absent">Absent <strong>{{ countAbsent }}</strong></span>
+                <span class="live-late">Late <strong>{{ countLate }}</strong></span>
+                <span class="live-excused">Excused <strong>{{ countExcused }}</strong></span>
+            </div>
+            <div class="save-message" [class.has-changes]="hasUnsavedChanges">
+                <i [class]="hasUnsavedChanges ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check'"></i>
+                {{ !hasSavedAttendance ? 'Attendance not saved yet' : hasUnsavedChanges ? 'Unsaved attendance changes' :
+                'All changes saved' }}
+            </div>
+            <div class="action-buttons">
+                <button type="button" class="revert-button" [disabled]="!hasUnsavedChanges || isSaving"
+                    (click)="revertAttendanceChanges()">
+                    <i class="fa-solid fa-rotate-left"></i> Undo changes
+                </button>
+                <button type="button" class="save-button"
+                    [disabled]="!currentSubjectId || !hasUnsavedChanges || isSaving"
+                    (click)="handleSaveStudentAttendance()">
+                    <i [class]="isSaving ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-check'"></i>
+                    {{ isSaving ? 'Saving…' : 'Save attendance' }}
+                </button>
+            </div>
+        </footer>
+    </section>
+</main>

@@ -1,29 +1,39 @@
 import { Routes } from '@angular/router';
-import { LoginGuard } from './api/guard/login.guard';
-import { CustomePageNotFoundComponent } from './shared/components/custome-page-not-found/custome-page-not-found.component';
+import { LoginGuard } from './core/guards/auth.guard';
+import { CustomePageNotFoundComponent } from './shared/components/not-found/not-found.component';
 export const routes: Routes = [
     {
-        path: 'signin',
+        path: 'signup',
+        redirectTo: 'login',
+        pathMatch: 'full'
+    },
+    {
+        path: 'login',
         loadComponent: () =>
-            import( './components/signin-page/signin-page.component' )
-                .then( m => m.SigninPageComponent )
+            import( './features/auth/login/login.component' )
+                .then( m => m.LoginPageComponent )
+    },
+    {
+        path: 'signin',
+        redirectTo: 'login',
+        pathMatch: 'full'
     },
     {
         path: 'forgot-password',
         loadComponent: () =>
-            import( './components/forgot-password-page/forgot-password-page.component' )
+            import( './features/auth/forgot-password/forgot-password.component' )
                 .then( m => m.ForgotPasswordPageComponent )
     },
     {
         path: 'login/attendance',
         loadComponent: () =>
-            import( './components/login-attendance-page/login-attendance-page.component' )
+            import( './features/auth/login-attendance/login-attendance.component' )
                 .then( m => m.LoginAttendancePageComponent )
     },
     {
         path: '',
         loadComponent: () =>
-            import( './components/scoring-management-system-admin-page/scoring-management-system-admin-page.component' )
+            import( './features/admin/layout/layout.component' )
                 .then( m => m.ScoringManagementSystemAdminPageComponent ),
         canActivate: [ LoginGuard ],
         canActivateChild: [ LoginGuard ],
@@ -35,26 +45,26 @@ export const routes: Routes = [
                 canActivateChild: [ LoginGuard ],
                 data: { roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
                 loadComponent: () =>
-                    import( './components/admin-page/admin-page.component' )
+                    import( './features/admin/dashboard/dashboard.component' )
                         .then( m => m.AdminPageComponent )
-            },
-            {
-                path: 'signup',
-                loadComponent: () =>
-                    import( './components/sign-up-page/sign-up-page.component' )
-                        .then( m => m.SignUpPageComponent )
             },
             {
                 path: 'students',
                 loadComponent: () =>
-                    import( './components/students-list/students-list.component' )
+                    import( './features/students/list/list.component' )
                         .then( m => m.StudentsListComponent )
+            },
+            {
+                path: 'class-schedule',
+                loadComponent: () =>
+                    import( './features/attendance/schedule/schedule.component' )
+                        .then( m => m.AttendanceScheduleComponent )
             },
 
             {
                 path: 'student-management',
                 loadComponent: () =>
-                    import( './components/student-management/student-management.component' )
+                    import( './features/students/management/management.component' )
                         .then( m => m.StudentManagementComponent )
             },
 
@@ -63,51 +73,71 @@ export const routes: Routes = [
                 canActivateChild: [ LoginGuard ],
                 data: { roles: [ 'ROLE_ADMIN', 'ROLE_STAFF' ] },
                 loadComponent: () =>
-                    import( './components/retrieve-attendance-student-view/retrieve-attendance-student-view.component' )
+                    import( './features/attendance/student-view/student-view.component' )
                         .then( m => m.RetrieveAttendanceStudentViewComponent )
             },
             {
                 path: 'permissions',
                 loadComponent: () =>
-                    import( './components/permission-admin-page/permission-admin-page.component' )
+                    import( './features/admin/permissions/permissions.component' )
                         .then( m => m.PermissionAdminPageComponent )
             },
             {
                 path: 'upload-score',
                 loadComponent: () =>
-                    import( './components/upload-score-page/upload-score-page.component' )
+                    import( './features/scores/upload/upload.component' )
                         .then( m => m.UploadScorePageComponent )
             },
             {
                 path: 'list-score',
                 loadComponent: () =>
-                    import( './components/list-score-page/list-score.component' )
+                    import( './features/scores/list/list.component' )
                         .then( m => m.ListScoreComponent )
             }, {
-                path: 'class-semester',
+                path: 'departments',
                 loadComponent: () =>
-                    import( './components/class-semester-page/class-semester-page.component' )
-                        .then( m => m.ClassSemesterPageComponent )
+                    import( './features/academic/departments/departments.component' )
+                        .then( m => m.DepartmentsComponent )
+            }, {
+                path: 'classes',
+                loadComponent: () =>
+                    import( './features/academic/classes/classes.component' )
+                        .then( m => m.ClassesComponent )
+            }, {
+                path: 'semesters',
+                loadComponent: () =>
+                    import( './features/academic/semesters/semesters.component' )
+                        .then( m => m.SemestersComponent )
+            }, {
+                path: 'subjects',
+                loadComponent: () =>
+                    import( './features/academic/subjects/subjects.component' )
+                        .then( m => m.SubjectsComponent )
+            }, {
+                path: 'courses',
+                loadComponent: () =>
+                    import( './features/academic/courses/courses.component' )
+                        .then( m => m.CoursesComponent )
             }, {
                 path: 'system-log',
                 loadComponent: () =>
-                    import( './components/system-log-page/system-log-page.component' )
+                    import( './features/admin/system-log/system-log.component' )
                         .then( m => m.SystemLogPageComponent )
             }, {
                 path: 'check-attendance',
                 loadComponent: () =>
-                    import( './components/view-attendance-page/view-attendance-page.component' )
+                    import( './features/attendance/view/view.component' )
                         .then( m => m.ViewAttendancePageComponent )
             }, {
                 path: 'check-attendance/attendance-request',
                 loadComponent: () =>
-                    import( './components/attendance-request-page/attendance-request-page.component' )
+                    import( './features/attendance/request/request.component' )
                         .then( m => m.AttendanceRequestPageComponent )
             },
             {
                 path: 'check-attendance/attendance-request/view-attendance',
                 loadComponent: () =>
-                    import( './components/list-view-attendane-staff/list-view-attendane-staff.component' )
+                    import( './features/attendance/staff-view/staff-view.component' )
                         .then( m => m.ListViewAttendaneStaffComponent )
             }
         ]
@@ -117,19 +147,19 @@ export const routes: Routes = [
         canActivate: [ LoginGuard ],
         canActivateChild: [ LoginGuard ],
         loadComponent: () =>
-            import( './components/attendance-page/attendance-page.component' )
+            import( './features/attendance/layout/layout.component' )
                 .then( m => m.AttendancePageComponent ),
         children: [
             {
                 path: '',
                 loadComponent: () =>
-                    import( './components/attendance-home/attendance-home.component' )
+                    import( './features/attendance/home/home.component' )
                         .then( m => m.AttendanceHomeComponent )
             },
             {
                 path: 'list-attendance-staff',
                 loadComponent: () =>
-                    import( './components/list-attendance-staff/list-attendance-staff.component' )
+                    import( './features/attendance/staff-list/staff-list.component' )
                         .then( m => m.ListAttendanceStaffComponent )
             }
         ]
@@ -137,7 +167,7 @@ export const routes: Routes = [
     {
         path: 'not-found',
         loadComponent: () =>
-            import( './shared/components/custome-page-not-found/custome-page-not-found.component' )
+            import( './shared/components/not-found/not-found.component' )
                 .then( m => m.CustomePageNotFoundComponent )
     },
     { path: '**', component: CustomePageNotFoundComponent }

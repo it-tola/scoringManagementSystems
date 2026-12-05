@@ -1,0 +1,142 @@
+<main class="academic-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ACADEMICS / DELIVERY</p>
+            <h1 class="academic-page-title">Courses</h1>
+            <p class="academic-page-subtitle">Manage course offerings, instructors, semesters, and weekly schedules.</p>
+        </div>
+        <div class="academic-header-actions"><button type="button" class="academic-primary-action"
+                (click)="toggleCreateForm()"><i class="fa-solid" [class.fa-plus]="!showCreateForm()"
+                    [class.fa-xmark]="showCreateForm()"></i><span>{{ showCreateForm() ? 'Close form' : 'Add course'
+                    }}</span></button></div>
+    </header>
+
+    <section class="academic-kpi-grid" aria-label="Course summary">
+        <article class="academic-kpi" style="--kpi-color:#23776b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-layer-group"></i></span>
+            <div class="academic-kpi-copy"><span>Total courses</span><strong>{{ courses().length }}</strong></div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#477db5"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-calendar-days"></i></span>
+            <div class="academic-kpi-copy"><span>Semesters represented</span><strong>{{ semesters().length }}</strong>
+            </div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#c08a2b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-filter"></i></span>
+            <div class="academic-kpi-copy"><span>Matching results</span><strong>{{ filteredCourses().length }}</strong>
+            </div>
+        </article>
+    </section>
+
+    <section class="academic-toolbar" aria-label="Course filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                placeholder="Search course, subject, instructor, or semester" aria-label="Search courses" /></label>
+        <select class="academic-filter" [ngModel]="semesterFilter()" (ngModelChange)="semesterFilter.set($event)"
+            aria-label="Filter by semester">
+            <option value="all">All semesters</option>@for (semester of semesters(); track semester) { <option
+                [value]="semester">{{ semester }}</option> }
+        </select>
+        <select class="academic-filter" [ngModel]="instructorFilter()" (ngModelChange)="instructorFilter.set($event)"
+            aria-label="Filter by instructor">
+            <option value="all">All instructors</option>@for (instructor of instructors(); track instructor) { <option
+                [value]="instructor">{{ instructor }}</option> }
+        </select>
+    </section>
+
+    @if (showCreateForm()) {
+    <section class="academic-create-panel">
+        <header class="academic-create-heading">
+            <div>
+                <h2>Add course</h2>
+                <p>Assign a subject, semester, instructor, and schedule.</p>
+            </div>
+        </header><app-course-form [initialSubjectId]="selectedSubjectId()"></app-course-form>
+    </section>
+    }
+
+    <section class="academic-table-shell" aria-label="Course offerings">
+        @if (isLoading()) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading
+                courses</strong></div>
+        } @else if (filteredCourses().length === 0) {
+        <div class="academic-empty"><i class="fa-solid fa-layer-group"></i><strong>No courses found</strong><span>Adjust
+                your filters or add a course.</span></div>
+        } @else {
+        <div class="academic-table-wrap">
+            <table class="academic-table">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Subject</th>
+                        <th>Instructor</th>
+                        <th>Semester</th>
+                        <th>Dates</th>
+                        <th>Days</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>@for (course of filteredCourses(); track course.id || $index) {
+                    <tr>
+                        <td class="cell-primary">{{ course.name }}</td>
+                        <td>{{ course.subjectName || '—' }}</td>
+                        <td>{{ course.instructorName || '—' }}</td>
+                        <td>{{ course.semesterName || '—' }}</td>
+                        <td>{{ course.startAt | date: 'mediumDate' }} – {{ course.endAt | date: 'mediumDate' }}</td>
+                        <td>{{ course.schedules?.length || 0 }}</td>
+                        <td>
+                            <div class="academic-row-actions"><button type="button" class="academic-icon-action"
+                                    (click)="viewCourse(course)" title="View course schedule"
+                                    aria-label="View course schedule"><i class="fa-solid fa-eye"></i></button></div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredCourses().length }} of {{ courses().length }}
+                courses</span></footer>
+    </section>
+</main>
+
+@if (selectedCourse(); as course) {
+<div class="academic-modal-backdrop" (click)="closeCourseDetails()">
+    <section class="academic-modal" role="dialog" aria-modal="true" aria-labelledby="course-details-title"
+        (click)="$event.stopPropagation()">
+        <header class="academic-modal-header">
+            <div>
+                <h2 id="course-details-title">{{ course.name }}</h2>
+                <p>Course schedule and assignment details.</p>
+            </div><button type="button" class="academic-icon-action" (click)="closeCourseDetails()"
+                aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <dl class="academic-detail-list">
+            <div>
+                <dt>Subject</dt>
+                <dd>{{ course.subjectName || '—' }}</dd>
+            </div>
+            <div>
+                <dt>Instructor</dt>
+                <dd>{{ course.instructorName || '—' }}</dd>
+            </div>
+            <div>
+                <dt>Semester</dt>
+                <dd>{{ course.semesterName || '—' }}</dd>
+            </div>
+            <div>
+                <dt>Dates</dt>
+                <dd>{{ course.startAt | date: 'mediumDate' }} – {{ course.endAt | date: 'mediumDate' }}</dd>
+            </div>
+        </dl>
+        <h3 class="academic-detail-heading">Weekly schedule</h3>
+        @for (schedule of course.schedules || []; track $index) { <div class="academic-schedule-row"><strong>{{
+                schedule.dayOfWeek || schedule.day || 'Day not set' }}</strong><span>{{ schedule.startTime || '' }}{{
+                schedule.endTime ? ' – ' + schedule.endTime : '' }}</span><span>{{ schedule.room || 'Room not set'
+                }}</span></div> }
+        @if (!course.schedules?.length) { <p class="academic-detail-empty">No weekly schedule has been added.</p> }
+        <footer class="academic-modal-actions"><button type="button" class="academic-secondary-action"
+                (click)="closeCourseDetails()">Close</button></footer>
+    </section>
+</div>
+}

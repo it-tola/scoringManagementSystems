@@ -1,0 +1,226 @@
+.attendance-history-page {
+  --history-present: #23776b;
+  --history-absent: #b94f48;
+}
+
+.attendance-history-kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.history-total {
+  --kpi-color: #477db5;
+}
+.history-present {
+  --kpi-color: #23776b;
+}
+.history-absent {
+  --kpi-color: #b94f48;
+}
+.history-rate {
+  --kpi-color: #c08a2b;
+}
+
+.attendance-history-toolbar {
+  flex-wrap: wrap;
+}
+
+.attendance-history-toolbar .academic-search {
+  flex-basis: 100%;
+}
+
+.attendance-history-toolbar .academic-filter {
+  flex: 1 1 145px;
+}
+
+.attendance-date-filter {
+  display: grid;
+  min-height: 38px;
+  flex: 1 1 145px;
+  gap: 2px;
+  padding: 3px 9px;
+  border: 1px solid #e3eaed;
+  border-radius: 6px;
+  background: #fff;
+  color: #74838e;
+  font-size: 12px;
+}
+
+.attendance-date-filter input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #304653;
+  font-size: 13px;
+}
+
+.attendance-clear {
+  flex: 0 0 auto;
+}
+
+.attendance-history-table {
+  min-width: 1040px;
+}
+
+.history-student {
+  display: flex;
+  min-width: 185px;
+  align-items: center;
+  gap: 9px;
+}
+
+.history-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid #dfeae7;
+  border-radius: 50%;
+  background: #edf5f2;
+  color: #28796e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-student > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.history-student strong {
+  overflow: hidden;
+  color: #2e4552;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-student small {
+  overflow: hidden;
+  color: #77868e;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-id {
+  color: #455d69 !important;
+  font-family: "JetBrainsCustom", monospace;
+  font-size: 13px !important;
+}
+
+.attendance-status {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.attendance-status.status-present {
+  background: #e5f2ee;
+  color: #236d5e;
+}
+
+.attendance-status.status-absent {
+  background: #f8e9e7;
+  color: #a64e47;
+}
+
+.attendance-status.status-late {
+  background: #fbf1da;
+  color: #8a641c;
+}
+
+.attendance-status.status-excused {
+  background: #e9f0f7;
+  color: #476d91;
+}
+
+.attendance-history-mobile {
+  display: none;
+}
+
+.attendance-refresh {
+  width: 38px;
+  padding: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .attendance-history-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .attendance-history-page .academic-header-actions {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .attendance-history-page .attendance-refresh {
+    width: 42px;
+  }
+
+  .attendance-history-toolbar .academic-filter,
+  .attendance-date-filter {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .attendance-history-toolbar .academic-search {
+    min-width: 0;
+  }
+
+  .attendance-clear {
+    width: 100%;
+  }
+
+  .attendance-history-table-wrap {
+    display: none;
+  }
+
+  .attendance-history-mobile {
+    display: grid;
+  }
+
+  .history-mobile-card {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid #e9eef0;
+  }
+
+  .history-mobile-card > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .history-mobile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .history-mobile-details span {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+    overflow-wrap: anywhere;
+    color: #344b58;
+    font-size: 13px;
+  }
+
+  .history-mobile-details b {
+    color: #77868e;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}

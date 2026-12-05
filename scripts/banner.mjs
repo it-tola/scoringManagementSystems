@@ -16,8 +16,8 @@ ${CYAN}${BOLD}
                                                               /____/                 
 ${RESET}
   ${GREEN}${BOLD}Score Management System${RESET}  ${GREEN}v${pkg.version}${RESET}
-  ${CYAN}➜  Local:   http://rupp.edu.kh/signin${RESET}
-  ${CYAN}➜  Network: http://192.168.1.44/signin${RESET}
+  ${CYAN}➜  Local:   http://rupp.edu.kh/login${RESET}
+  ${CYAN}➜  Network: http://192.168.1.44/login${RESET}
 `;
 
 console.log(banner);

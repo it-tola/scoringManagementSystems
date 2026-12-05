@@ -1,0 +1,228 @@
+<main class="academic-page student-directory-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">STUDENTS / DIRECTORY</p>
+            <h1 class="academic-page-title">Student management</h1>
+            <p class="academic-page-subtitle">Manage student records, enrollment, and class placement.</p>
+        </div>
+        <div class="academic-header-actions">
+            <button type="button" class="academic-primary-action" (click)="handleToggleStep()">
+                <i class="fa-solid" [class.fa-user-plus]="!showStep" [class.fa-xmark]="showStep"></i>
+                <span>{{ showStep ? 'Close form' : 'Add student' }}</span>
+            </button>
+        </div>
+    </header>
+
+    @if (showStep) {
+    <section class="academic-create-panel student-create-panel">
+        <header class="academic-create-heading">
+            <div>
+                <h2>{{ currentStep === 1 ? 'Student information' : 'Address information' }}</h2>
+                <p>Step {{ currentStep }} of 2 · Complete the fields before creating the student record.</p>
+            </div>
+            <div class="student-step-indicator" aria-label="Create student progress">
+                <span [class.active]="currentStep >= 1">1</span><i></i><span [class.active]="currentStep >= 2">2</span>
+            </div>
+        </header>
+
+        <form [formGroup]="studentForm" (ngSubmit)="handleCreateStudent()" class="academic-modal-form">
+            @if (currentStep === 1) {
+            <div class="student-form-grid">
+                <label class="academic-form-field"><span>Khmer first name</span><input formControlName="khFirstName"
+                        placeholder="Khmer first name" /></label>
+                <label class="academic-form-field"><span>Khmer last name</span><input formControlName="khLastName"
+                        placeholder="Khmer last name" /></label>
+                <label class="academic-form-field"><span>English first name</span><input formControlName="enFirstName"
+                        placeholder="First name" /></label>
+                <label class="academic-form-field"><span>English last name</span><input formControlName="enLastName"
+                        placeholder="Last name" /></label>
+                <label class="academic-form-field"><span>Email address</span><input type="email" formControlName="email"
+                        placeholder="name@example.com" /></label>
+                <label class="academic-form-field"><span>Date of birth</span><input type="date"
+                        formControlName="dateOfBirth" /></label>
+                <label class="academic-form-field"><span>Class</span><select formControlName="classId">
+                        <option value="">Select class</option>@for (class of classess; track class.id) { <option
+                            [value]="class.id">{{ class.name }}</option> }
+                    </select></label>
+                <label class="academic-form-field"><span>Gender</span><select formControlName="gender">
+                        <option value="">Select gender</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select></label>
+                <label class="academic-form-field"><span>Phone number</span><input type="tel"
+                        formControlName="phoneNumber" placeholder="Phone number" inputmode="numeric" /></label>
+                <label class="academic-form-field"><span>Enrollment date</span><input type="date"
+                        formControlName="enrollmentDate" /></label>
+            </div>
+            } @else {
+            <div formGroupName="address" class="student-form-grid">
+                <label class="academic-form-field"><span>Country</span><select formControlName="country">
+                        <option value="">Select country</option>
+                        <option value="Cambodia">Cambodia</option>
+                    </select></label>
+                <label class="academic-form-field"><span>Province</span><select formControlName="province">
+                        <option value="">Select province</option>@for (province of provinces; track province) { <option
+                            [value]="province">{{ province }}</option> }
+                    </select></label>
+                <label class="academic-form-field"><span>Khan / District</span><input formControlName="khan"
+                        placeholder="District" /></label>
+                <label class="academic-form-field"><span>Sangkat / Commune</span><input formControlName="sangkat"
+                        placeholder="Commune" /></label>
+                <label class="academic-form-field"><span>Street</span><input formControlName="street"
+                        placeholder="Street address" /></label>
+                <label class="academic-form-field"><span>House number</span><input formControlName="houseNumber"
+                        placeholder="House number" /></label>
+            </div>
+            }
+            <footer class="academic-modal-actions student-form-actions">
+                <button type="button" class="academic-secondary-action"
+                    (click)="currentStep === 1 ? handleToggleStep() : prevStep()">{{ currentStep === 1 ? 'Cancel' :
+                    'Back' }}</button>
+                @if (currentStep === 1) {
+                <button type="button" class="academic-primary-action" (click)="nextStep()">Continue <i
+                        class="fa-solid fa-arrow-right"></i></button>
+                } @else {
+                <button type="submit" class="academic-primary-action"><i class="fa-solid fa-check"></i>Create
+                    student</button>
+                }
+            </footer>
+        </form>
+    </section>
+    } @else {
+    <section class="academic-kpi-grid student-kpi-grid" aria-label="Student summary">
+        <article class="academic-kpi student-kpi-total"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-users"></i></span>
+            <div class="academic-kpi-copy"><span>Total students</span><strong>{{ totalElement }}</strong></div>
+        </article>
+        <article class="academic-kpi student-kpi-active"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-user-check"></i></span>
+            <div class="academic-kpi-copy"><span>Active students</span><strong>{{ countStudentActive }}</strong></div>
+        </article>
+        <article class="academic-kpi student-kpi-female"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-venus"></i></span>
+            <div class="academic-kpi-copy"><span>Female · current page</span><strong>{{ feamleCount }}</strong></div>
+        </article>
+        <article class="academic-kpi student-kpi-male"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-mars"></i></span>
+            <div class="academic-kpi-copy"><span>Male · current page</span><strong>{{ maleCount }}</strong></div>
+        </article>
+    </section>
+
+    <section class="academic-toolbar student-toolbar" aria-label="Student filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [(ngModel)]="searchQuery" (input)="filterStudents()"
+                placeholder="Search name, student ID, phone, or location" aria-label="Search students" /></label>
+        <select class="academic-filter" aria-label="Filter by class" [(ngModel)]="classFilter"
+            (change)="applyStudentFilters()">
+            <option value="">All classes</option>@for (class of classess; track class.id) { <option [value]="class.id">
+                {{ class.name }}</option> }
+        </select>
+        <select class="academic-filter" aria-label="Filter by gender" [(ngModel)]="genderFilter"
+            (change)="applyStudentFilters()">
+            <option value="">All genders</option>
+            <option value="F">Female</option>
+            <option value="M">Male</option>
+        </select>
+        <select class="academic-filter" aria-label="Filter by status" [(ngModel)]="statusFilter"
+            (change)="applyStudentFilters()">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+        <label class="student-date-filter"><span>Enrolled from</span><input type="date"
+                aria-label="Enrollment start date" [(ngModel)]="enrollmentFrom"
+                (change)="applyStudentFilters()" /></label>
+        <label class="student-date-filter"><span>To</span><input type="date" aria-label="Enrollment end date"
+                [(ngModel)]="enrollmentTo" (change)="applyStudentFilters()" /></label>
+        <select class="academic-filter" aria-label="Sort students" [(ngModel)]="sortOrder"
+            (change)="applyStudentFilters()">
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="code-asc">Student ID</option>
+            <option value="enrollment-newest">Newest enrollment</option>
+            <option value="enrollment-oldest">Oldest enrollment</option>
+        </select>
+        <button type="button" class="academic-secondary-action student-clear-action" (click)="clearStudentFilters()"><i
+                class="fa-solid fa-rotate-left"></i>Clear filters</button>
+    </section>
+
+    <section class="academic-table-shell student-table-shell" aria-label="Student directory">
+        @if (filtterStudents.length === 0) {
+        <div class="academic-empty"><i class="fa-solid fa-user-graduate"></i><strong>No students
+                found</strong><span>Adjust your search or filters, or add a student.</span></div>
+        } @else {
+        <div class="academic-table-wrap student-table-wrap">
+            <table class="academic-table student-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Student ID</th>
+                        <th>Class</th>
+                        <th>Gender</th>
+                        <th>Enrollment</th>
+                        <th>Contact</th>
+                        <th>Status</th>@if (currentUserRole === 'ROLE_ADMIN') { <th class="text-right">Actions</th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (student of filtterStudents; track student.id || $index) {
+                    <tr>
+                        <td>
+                            <div class="student-name-cell"><strong>{{ student.enFirstName || '—' }} {{
+                                    student.enLastName || '' }}</strong><span>{{ student.khFirstName || '' }} {{
+                                    student.khLastName || '' }}</span></div>
+                        </td>
+                        <td class="student-code-cell">{{ student.studentCode || '—' }}</td>
+                        <td>{{ student.className || '—' }}</td>
+                        <td>{{ student.gender === 'M' ? 'Male' : student.gender === 'F' ? 'Female' : '—' }}</td>
+                        <td>{{ student.enrollmentDate ? (student.enrollmentDate | date: 'mediumDate') : '—' }}</td>
+                        <td>{{ student.phoneNumber || student.email || '—' }}</td>
+                        <td><span class="student-status" [class.is-active]="isStudentActive(student)"
+                                [class.is-inactive]="!isStudentActive(student)">{{ isStudentActive(student) ? 'Active' :
+                                'Inactive' }}</span></td>
+                        @if (currentUserRole === 'ROLE_ADMIN') { <td>
+                            <div class="academic-row-actions"><button type="button"
+                                    class="academic-icon-action is-danger" (click)="handleDeletedstudent(student.id)"
+                                    title="Delete student" aria-label="Delete student"><i
+                                        class="fa-solid fa-trash"></i></button></div>
+                        </td> }
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="student-mobile-list">
+            @for (student of filtterStudents; track student.id || $index) {
+            <article class="student-mobile-card">
+                <div class="student-mobile-heading">
+                    <div class="student-name-cell"><strong>{{ student.enFirstName || student.khFirstName || 'Student' }}
+                            {{ student.enLastName || student.khLastName || '' }}</strong><span>{{ student.studentCode ||
+                            'No student ID' }}</span></div><span class="student-status"
+                        [class.is-active]="isStudentActive(student)" [class.is-inactive]="!isStudentActive(student)">{{
+                        isStudentActive(student) ? 'Active' : 'Inactive' }}</span>
+                </div>
+                <div class="student-mobile-details"><span><b>Class</b>{{ student.className || '—'
+                        }}</span><span><b>Gender</b>{{ student.gender === 'M' ? 'Male' : student.gender === 'F' ?
+                        'Female' : '—' }}</span><span><b>Enrolled</b>{{ student.enrollmentDate ? (student.enrollmentDate
+                        | date: 'mediumDate') : '—' }}</span><span><b>Contact</b>{{ student.phoneNumber || student.email
+                        || '—' }}</span></div>
+                @if (currentUserRole === 'ROLE_ADMIN') { <button type="button" class="student-mobile-delete"
+                    (click)="handleDeletedstudent(student.id)"><i class="fa-solid fa-trash"></i>Delete student</button>
+                }
+            </article>
+            }
+        </div>
+        }
+        <footer class="academic-table-footer student-table-footer">
+            <span>Showing {{ filtterStudents.length }} filtered on this page · {{ totalElement }} total students</span>
+            <div class="academic-pagination">
+                <button type="button" class="academic-secondary-action" [disabled]="!hastPrevious"
+                    (click)="handlePreviousPage()"><i class="fa-solid fa-angle-left"></i>Previous</button>
+                <span>Page {{ currentPage + 1 }} of {{ totalPage || 1 }}</span>
+                <button type="button" class="academic-secondary-action" [disabled]="!hastNext"
+                    (click)="handleNextPage()">Next<i class="fa-solid fa-angle-right"></i></button>
+            </div>
+        </footer>
+    </section>
+    }
+</main>

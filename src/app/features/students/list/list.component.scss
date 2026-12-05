@@ -1,0 +1,776 @@
+:host {
+  display: block;
+}
+
+.attendance-workspace {
+  --ink: #203548;
+  --muted: #74838e;
+  --line: #e3eaed;
+  --teal: #23776b;
+  color: var(--ink);
+}
+
+.attendance-heading,
+.roster-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.attendance-heading {
+  margin: 3px 0 18px;
+}
+
+.attendance-heading h1 {
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.attendance-eyebrow {
+  margin: 0;
+  color: #788891;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.attendance-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.attendance-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5e6f79;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.session-setup {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(
+      210px,
+      1.1fr
+    );
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(30 50 65 / 4%);
+}
+
+.setup-field {
+  display: grid;
+  gap: 6px;
+  color: #596c77;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.setup-field .select {
+  width: 100%;
+  min-height: 40px;
+  border-color: var(--line);
+  border-radius: 6px;
+  background-color: #fbfcfc;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.session-context {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 0 4px;
+}
+
+.session-context-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 6px;
+  background: #eaf4f1;
+  color: var(--teal);
+}
+
+.session-context > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.session-context strong,
+.session-context span:not(.session-context-icon) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-context strong {
+  color: #314957;
+  font-size: 14px;
+}
+
+.session-context div span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.attendance-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, 1.25fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.attendance-metric,
+.attendance-rate {
+  min-width: 0;
+  min-height: 78px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(30 50 65 / 3%);
+}
+
+.attendance-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric-symbol {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--metric-color) 12%, white);
+  color: var(--metric-color);
+  font-size: 13px;
+}
+
+.attendance-metric > div {
+  display: grid;
+  gap: 4px;
+}
+
+.attendance-metric > div span,
+.rate-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.attendance-metric strong {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.metric-total {
+  --metric-color: #477db5;
+}
+.metric-present {
+  --metric-color: #278071;
+}
+.metric-absent {
+  --metric-color: #bd5b55;
+}
+.metric-other {
+  --metric-color: #c08a2b;
+}
+
+.attendance-rate {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+}
+
+.rate-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rate-heading strong {
+  color: var(--teal);
+  font-size: 18px;
+}
+
+.rate-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #edf1f2;
+}
+
+.rate-track span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--teal);
+  transition: width 250ms ease;
+}
+
+.attendance-rate small {
+  color: #84929a;
+  font-size: 12px;
+}
+
+.roster-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.roster-heading {
+  padding: 17px 18px;
+  border-bottom: 1px solid #eaf0f1;
+}
+
+.roster-heading h2 {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.roster-heading h2 span {
+  margin-left: 6px;
+  color: #7d8b94;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mark-all-button,
+.revert-button,
+.save-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #50636f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.mark-all-button:hover:not(:disabled),
+.revert-button:hover:not(:disabled) {
+  border-color: #c5d8d4;
+  background: #f3f8f6;
+  color: #236d64;
+}
+
+.mark-all-button:disabled,
+.revert-button:disabled,
+.save-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.roster-filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #edf1f2;
+  background: #fbfcfc;
+}
+
+.roster-clear-filters {
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.search-field {
+  display: flex;
+  min-width: 180px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #89969c;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.search-field input::placeholder {
+  color: #9aa6ac;
+}
+
+.compact-filter {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #7b8a92;
+  font-size: 12px;
+}
+
+.compact-filter select {
+  max-width: 110px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #344b58;
+  font: inherit;
+  font-size: 13px;
+}
+
+.roster-table-wrap {
+  overflow-x: auto;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.roster-table th {
+  padding: 11px 16px;
+  background: #f6f8f8;
+  color: #70808a;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roster-table td {
+  padding: 10px 16px;
+  border-top: 1px solid #edf1f2;
+  color: #526570;
+  font-size: 14px;
+}
+
+.roster-table tbody tr:hover {
+  background: #fafcfc;
+}
+
+.status-column {
+  min-width: 315px;
+  text-align: right;
+}
+
+.student-identity {
+  display: flex;
+  min-width: 170px;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid #dfeae7;
+  border-radius: 50%;
+  background: #edf5f2;
+  color: #28796e;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.student-identity > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.student-identity strong {
+  overflow: hidden;
+  color: #304653;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-identity small {
+  overflow: hidden;
+  color: #86949b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-code {
+  color: #617680 !important;
+  font-family: "JetBrainsCustom", monospace;
+  font-size: 13px !important;
+}
+
+.remarks-column { min-width: 170px; }
+.remarks-column input, .mobile-remarks input { width: 100%; min-height: 34px; padding: 6px 9px; border: 1px solid #dce5e6; border-radius: 6px; background: #fff; color: #34434b; font-size: 12px; }
+.remarks-column input:focus, .mobile-remarks input:focus { border-color: #6ba79d; outline: 2px solid rgb(55 130 116 / 12%); }
+.mobile-remarks { display: grid; gap: 5px; color: #71818a; font-size: 11px; }
+
+.status-options,
+.mobile-status-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #e8edef;
+  border-radius: 6px;
+  background: #f7f9f9;
+}
+
+.status-options button,
+.mobile-status-options button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #71818a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.status-options button:hover,
+.mobile-status-options button:hover {
+  background: #fff;
+  color: #304653;
+}
+
+.status-options button:disabled,
+.mobile-status-options button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.status-options button.is-selected.status-present,
+.mobile-status-options button.is-selected.status-present {
+  border-color: #b7d9d0;
+  background: #dff0eb;
+  color: #216c5d;
+}
+.status-options button.is-selected.status-absent,
+.mobile-status-options button.is-selected.status-absent {
+  border-color: #e8c1be;
+  background: #f8e6e4;
+  color: #a33f39;
+}
+.status-options button.is-selected.status-late,
+.mobile-status-options button.is-selected.status-late {
+  border-color: #ecd7ac;
+  background: #fbf1d9;
+  color: #8a641c;
+}
+.status-options button.is-selected.status-excused,
+.mobile-status-options button.is-selected.status-excused {
+  border-color: #c8d9e8;
+  background: #e7f0f7;
+  color: #446d91;
+}
+
+.mobile-roster {
+  display: none;
+}
+
+.roster-empty {
+  display: grid;
+  min-height: 220px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  color: #839199;
+  text-align: center;
+}
+
+.roster-empty > i {
+  margin-bottom: 3px;
+  color: #94a5a9;
+  font-size: 21px;
+}
+
+.roster-empty strong {
+  color: #435965;
+  font-size: 15px;
+}
+
+.roster-empty span:not(.loading) {
+  font-size: 13px;
+}
+
+.attendance-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(8px);
+}
+
+.attendance-live-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: #526071;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.attendance-live-summary span { display: inline-flex; align-items: center; gap: 4px; }
+.attendance-live-summary strong { color: #253247; font-size: 12px; }
+.attendance-live-summary .live-present strong { color: #059669; }
+.attendance-live-summary .live-absent strong { color: #e11d48; }
+.attendance-live-summary .live-late strong { color: #d97706; }
+.attendance-live-summary .live-excused strong { color: #0284c7; }
+
+.save-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #71818a;
+  font-size: 13px;
+}
+
+.save-message i {
+  color: #378274;
+}
+
+.save-message.has-changes,
+.save-message.has-changes i {
+  color: #a67520;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.save-button {
+  min-width: 142px;
+  border-color: #23776b;
+  background: #23776b;
+  color: #fff;
+}
+
+.save-button:hover:not(:disabled) {
+  border-color: #1d6259;
+  background: #1d6259;
+}
+
+.save-button:disabled {
+  border-color: #9abbb4;
+  background: #9abbb4;
+  color: #fff;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .attendance-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .attendance-rate {
+    grid-column: 1 / -1;
+    min-height: 70px;
+  }
+
+  .session-setup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .session-context {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .attendance-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .attendance-heading h1 {
+    font-size: 21px;
+  }
+  .attendance-date {
+    font-size: 11px;
+  }
+
+  .session-setup {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .session-context {
+    grid-column: auto;
+  }
+
+  .attendance-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .attendance-metric {
+    min-height: 68px;
+    padding: 10px;
+  }
+  .attendance-metric strong {
+    font-size: 18px;
+  }
+  .metric-symbol {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 11px;
+  }
+  .attendance-rate {
+    grid-column: 1 / -1;
+  }
+
+  .roster-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .mark-all-button {
+    width: 100%;
+  }
+
+  .roster-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 11px;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .roster-clear-filters {
+    grid-column: 1 / -1;
+  }
+  .compact-filter {
+    justify-content: space-between;
+  }
+  .compact-filter select {
+    max-width: 105px;
+  }
+  .roster-table-wrap {
+    display: none;
+  }
+
+  .mobile-roster {
+    display: grid;
+  }
+
+  .mobile-student {
+    display: grid;
+    gap: 12px;
+    padding: 13px;
+    border-bottom: 1px solid #edf1f2;
+  }
+
+  .mobile-status-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mobile-status-options button {
+    min-height: 36px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  .attendance-actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgb(30 50 65 / 8%);
+  }
+
+  .save-message {
+    max-width: 145px;
+    font-size: 11px;
+  }
+
+  .attendance-live-summary { gap: 4px 8px; max-width: 150px; font-size: 10px; }
+  .attendance-live-summary span { gap: 3px; }
+  .action-buttons {
+    gap: 6px;
+  }
+  .revert-button,
+  .save-button {
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .save-button {
+    min-width: 122px;
+  }
+
+  .roster-panel {
+    margin-bottom: 52px;
+  }
+}

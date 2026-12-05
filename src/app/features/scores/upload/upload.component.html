@@ -1,0 +1,123 @@
+<main class="score-page">
+    <header class="academic-page-header score-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ASSESSMENT / SCORE ENTRY</p>
+            <h1 class="academic-page-title">Upload scores</h1>
+            <p class="academic-page-subtitle">Choose an academic group, load its roster, and enter scores in one pass.
+            </p>
+        </div>
+        <a class="academic-secondary-action score-view-link" routerLink="/list-score"><i
+                class="fa-solid fa-square-poll-vertical"></i>View score overview</a>
+    </header>
+
+    <section class="score-kpi-grid" aria-label="Upload progress">
+        <article class="score-kpi score-kpi-department"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-building-columns"></i></span>
+            <div><span>Department</span><strong>{{ selectedDepartmentName || 'Choose first' }}</strong></div>
+        </article>
+        <article class="score-kpi score-kpi-class"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-people-group"></i></span>
+            <div><span>Class roster</span><strong>{{ getAllStudent.length }} students</strong></div>
+        </article>
+        <article class="score-kpi score-kpi-entered"><span class="score-kpi-icon"><i
+                    class="fa-solid fa-pen-to-square"></i></span>
+            <div><span>Scores entered</span><strong>{{ completedScoreCount }} / {{ getAllStudent.length }}</strong>
+            </div>
+        </article>
+    </section>
+
+    <form [formGroup]="formInputClassId" class="score-workspace">
+        <section class="score-selection-panel" aria-label="Academic selection">
+            <header class="score-panel-heading">
+                <div>
+                    <p class="academic-eyebrow">STEP 1</p>
+                    <h2>Select academic group</h2>
+                    <p>Choose a department first. Class and subject options will follow that selection.</p>
+                </div>
+            </header>
+            <div class="score-select-grid">
+                <label class="academic-form-field"><span><b>1</b> Department</span><select
+                        formControlName="departmentId" (change)="handleDepartmentChange($any($event.target).value)">
+                        <option value="">Select department</option>@for (item of department; track item.id ||
+                        item.departmentId) { <option [value]="item.id || item.departmentId">{{ item.name }}</option> }
+                    </select></label>
+                <label class="academic-form-field"><span><b>2</b> Class</span><select formControlName="classId"
+                        [disabled]="!availableDepartmentId" (change)="handleClassChange($any($event.target).value)">
+                        <option value="">{{ availableDepartmentId ? 'Select class' : 'Select department first' }}
+                        </option>@for (item of availableClasses; track item.id) { <option [value]="item.id">{{ item.name
+                            }} · {{ item.academicYear }}</option> }
+                    </select></label>
+                <label class="academic-form-field"><span><b>3</b> Subject</span><select formControlName="subjectId"
+                        [disabled]="!availableDepartmentId">
+                        <option value="">{{ availableDepartmentId ? 'Select subject' : 'Select department first' }}
+                        </option>@for (item of availableSubjects; track item.id || item.subjectId) { <option
+                            [value]="item.id || item.subjectId">{{ item.name }}</option> }
+                    </select></label>
+                <label class="academic-form-field"><span><b>4</b> Semester</span><select formControlName="semesterId"
+                        [disabled]="!formInputClassId.get('classId')?.value">
+                        <option value="">{{ formInputClassId.get('classId')?.value ? 'Select semester' : 'Select class
+                            first' }}</option>@for (item of semesters; track item.id) { <option [value]="item.id">{{
+                            item.name }}</option> }
+                    </select></label>
+            </div>
+        </section>
+
+        <section class="score-roster-panel" aria-label="Student score entry">
+            <header class="score-panel-heading score-roster-heading">
+                <div>
+                    <p class="academic-eyebrow">STEP 2</p>
+                    <h2>Enter student scores</h2>
+                    <p>{{ getAllStudent.length ? 'Scores are saved together when you submit.' : 'Select a department and
+                        class to load students.' }}</p>
+                </div>
+                @if (getAllStudent.length) { <span class="score-roster-count">{{ getAllStudent.length }} students</span>
+                }
+            </header>
+
+            @if (getAllStudent.length) {
+            <div class="score-table-wrap">
+                <table class="score-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Student ID</th>
+                            <th>Gender</th>
+                            <th>Score <small>/ 100</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (student of getAllStudent; track student.studentId; let i = $index) {
+                        <tr>
+                            <td>
+                                <div class="score-student-name"><span class="score-student-avatar">{{
+                                        (student.enFirstName || student.khFirstName || '?').slice(0, 1)
+                                        }}</span><span><strong>{{ student.enFirstName }} {{ student.enLastName
+                                            }}</strong><small>{{ student.khFirstName }} {{ student.khLastName
+                                            }}</small></span></div>
+                            </td>
+                            <td class="score-student-id">{{ student.studentCode || '—' }}</td>
+                            <td>{{ student.gender === 'F' ? 'Female' : student.gender === 'M' ? 'Male' : '—' }}</td>
+                            <td><input #cellInput class="score-entry-input" type="number" min="0" max="100"
+                                    inputmode="numeric" placeholder="0–100"
+                                    aria-label="Score for {{ student.enFirstName }} {{ student.enLastName }}"
+                                    (keydown)="handleKey($event, i)"
+                                    (input)="limitValue($event); onScoreChange($event, student.studentId)" /></td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            } @else {
+            <div class="score-roster-empty"><i class="fa-solid fa-user-graduate"></i><strong>Roster appears
+                    here</strong><span>Select a department and class above to load students for scoring.</span></div>
+            }
+
+            <footer class="score-submit-footer">
+                <span>{{ completedScoreCount }} scores ready to submit</span>
+                <button type="button" class="academic-primary-action score-submit-button"
+                    [disabled]="formInputClassId.invalid || !completedScoreCount" (click)="handleSubmit()"><i
+                        class="fa-solid fa-cloud-arrow-up"></i>Upload scores</button>
+            </footer>
+        </section>
+    </form>
+</main>

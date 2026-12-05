@@ -1,0 +1,276 @@
+<div class="flex flex-wrap items-end gap-2 mb-4">
+
+    <div class="relative w-full max-w-sm">
+        <label class="input input-bordered flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input type="search" class="grow border-0 bg-transparent outline-none" [(ngModel)]="searchQuery"
+                (input)="filterStudents()" placeholder="Search" />
+        </label>
+    </div>
+    <button type="button" aria-label="Add Student" (click)="handleToggleStep()" class="btn btn-primary">
+        <i class="fa-solid fa-user-plus"></i> Add Student
+    </button>
+</div>
+@if (!showStep) {
+<section class="mb-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-2" aria-label="Student filters">
+    <select class="select select-bordered bg-white" aria-label="Filter by class" [(ngModel)]="classFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All classes</option>
+        <option *ngFor="let class of classess" [value]="class.id">{{ class.name }}</option>
+    </select>
+    <select class="select select-bordered bg-white" aria-label="Filter by gender" [(ngModel)]="genderFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All genders</option>
+        <option value="F">Female</option>
+        <option value="M">Male</option>
+    </select>
+    <select class="select select-bordered bg-white" aria-label="Filter by status" [(ngModel)]="statusFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+    <label class="input input-bordered bg-white"><span class="text-xs text-gray-500">From</span><input type="date"
+            aria-label="Enrollment from date" [(ngModel)]="enrollmentFrom" (change)="applyStudentFilters()" /></label>
+    <label class="input input-bordered bg-white"><span class="text-xs text-gray-500">To</span><input type="date"
+            aria-label="Enrollment to date" [(ngModel)]="enrollmentTo" (change)="applyStudentFilters()" /></label>
+    <select class="select select-bordered bg-white" aria-label="Sort students" [(ngModel)]="sortOrder"
+        (change)="applyStudentFilters()">
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+        <option value="code-asc">Student code</option>
+        <option value="enrollment-newest">Enrollment: newest</option>
+        <option value="enrollment-oldest">Enrollment: oldest</option>
+    </select>
+    <button type="button" class="btn btn-ghost btn-sm sm:col-span-2 xl:col-span-6 justify-self-end"
+        (click)="clearStudentFilters()">
+        <i class="fa-solid fa-rotate-left"></i> Clear filters
+    </button>
+</section>
+}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-3">
+    @for (stat of stats; track stat.label) {
+    <div
+        class="card bg-white shadow-sm border border-gray-100 hover:shadow-md hover:ring-blue-500 hover:border-green-400 transition-shadow rounded-lg">
+        <div class="card-body flex-row items-center gap-4 p-6">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl flex-shrink-0"
+                [ngClass]="stat.bg">
+                <i [class]="stat.icon"></i>
+            </div>
+            <div>
+                <p class="text-xs text-gray-400 font-medium">
+                    {{ stat.label }}
+                </p>
+                <p class="text-2xl font-bold text-gray-800">
+                    {{ stat.value }}
+                </p>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+@if(showStep){
+<ul class="steps w-full mb-6 mt-5">
+    <li class="step" [class.step-primary]="currentStep >= 1">Student Information</li>
+    <li class="step" [class.step-primary]="currentStep >= 2">Address Information</li>
+</ul>
+<form [formGroup]="studentForm">
+    @if(currentStep === 1){
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <input type="text" placeholder="Khmer First Name" formControlName="khFirstName"
+            class="input input-bordered w-full" />
+        <input type="text" placeholder="Khmer Last Name" formControlName="khLastName"
+            class="input input-bordered w-full" />
+        <input type="text" placeholder="English First Name" formControlName="enFirstName"
+            class="input input-bordered w-full" />
+        <input type="text" placeholder="English Last Name" formControlName="enLastName"
+            class="input input-bordered w-full" />
+        <input type="email" placeholder="Email" formControlName="email" class="input input-bordered w-full" />
+        <input type="date" formControlName="dateOfBirth" class="input input-bordered w-full" />
+        <select class="select select-bordered w-full" id="classId" formControlName="classId">
+            <option value="" disabled>Select Class</option>
+            <option *ngFor="let c of classess" [value]="c.id">
+                {{ c.name }}
+            </option>
+        </select>
+        <select id="gender" formControlName="gender" class="select select-bordered w-full">
+            <option value="" disabled>Select Gender</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+        </select>
+        <label class="input validator">
+            <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                <g fill="none">
+                    <path
+                        d="M7.25 11.5C6.83579 11.5 6.5 11.8358 6.5 12.25C6.5 12.6642 6.83579 13 7.25 13H8.75C9.16421 13 9.5 12.6642 9.5 12.25C9.5 11.8358 9.16421 11.5 8.75 11.5H7.25Z"
+                        fill="currentColor"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M6 1C4.61929 1 3.5 2.11929 3.5 3.5V12.5C3.5 13.8807 4.61929 15 6 15H10C11.3807 15 12.5 13.8807 12.5 12.5V3.5C12.5 2.11929 11.3807 1 10 1H6ZM10 2.5H9.5V3C9.5 3.27614 9.27614 3.5 9 3.5H7C6.72386 3.5 6.5 3.27614 6.5 3V2.5H6C5.44771 2.5 5 2.94772 5 3.5V12.5C5 13.0523 5.44772 13.5 6 13.5H10C10.5523 13.5 11 13.0523 11 12.5V3.5C11 2.94772 10.5523 2.5 10 2.5Z"
+                        fill="currentColor"></path>
+                </g>
+            </svg>
+            <input type="tel" class="tabular-nums w-full" formControlName="phoneNumber" required placeholder="Phone"
+                pattern="[0-9]*" minlength="10" maxlength="10" title="Must be 10 digits" />
+        </label>
+        <p class="absolute right-80 top-125 validator-hint">Must be 10 digits</p>
+        <label class="input validator">
+            enrollmentDate
+            <input type="date" class="tabular-nums w-full" formControlName="enrollmentDate" required
+                placeholder="Enrollment Date" />
+        </label>
+    </div>
+    }@else {
+    <div [formGroupName]="'address'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <select class="select select-bordered w-full" id="classId" formControlName="country">
+            <option value="" disabled>Select Country</option>
+            <option value="Cambodia">Cambodia</option>
+        </select>
+        <select class="select select-bordered w-full" id="province" formControlName="province">
+            <option value="" disabled>Select Province</option>
+            <option *ngFor="let province of provinces" [value]="province">
+                {{ province }}
+            </option>
+        </select>
+        <input type="text" placeholder="Khan" formControlName="khan" class="input input-bordered w-full" />
+        <input type="text" placeholder="Sangkat" formControlName="sangkat" class="input input-bordered w-full" />
+        <input type="text" placeholder="Street" formControlName="street" class="input input-bordered w-full" />
+    </div>
+    }
+    <div class="flex justify-between mt-6">
+        <button type="button" class="btn btn-soft btn-warning" aria-label="Back" (click)="prevStep()"
+            [disabled]="currentStep === 1">
+            <i class="fa-solid fa-circle-chevron-left font"></i> Back
+        </button>
+        <ng-container *ngIf="currentStep < 2">
+            <button type="button" class="btn btn-soft btn-primary" aria-label="Next" (click)="nextStep()">
+                <i class="fa-solid fa-circle-chevron-right"></i> Next
+            </button>
+        </ng-container>
+        <ng-container *ngIf="currentStep === 2">
+            <button type="submit" class="btn btn-primary rounded-full" aria-label="Submit"
+                (click)="handleCreateStudent()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Submit
+            </button>
+        </ng-container>
+    </div>
+</form>
+}@else {
+<div class="hidden sm:block mt-5 animate-[fadeIn_0.5s_ease-out]">
+    <div class="max-h-[650px] overflow-y-auto  rounded-lg">
+        <table class="table w-full">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>នាមត្រកូលខ្មែរ</th>
+                    <th>នាមខ្លួនខ្មែរ</th>
+                    <th class="first-letter:uppercase">នាមត្រកូលអង់គ្លេស</th>
+                    <th class="first-letter:uppercase">នាមខ្លួនអង់គ្លេស</th>
+                    <th class="first-letter:uppercase">លេខកូដសិស្ស</th>
+                    <th>ថ្ងៃចូលរៀន</th>
+                    <th>ថ្នាក់</th>
+                    <th>ភេទ</th>
+                    <th>លេខទូរស័ព្ទ</th>
+                    <th>ថ្ងៃខែឆ្នាំកំណើត</th>
+                    <th>ខេត្ត</th>
+                    <th>ប្រទេស</th>
+                    <th>ស្ថានភាព</th>
+                    <th>សកម្មភាព</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                @for (student of filtterStudents; track $index) {
+                <tr class="hover:bg-gray-50 odd:bg-white even:bg-gray-50">
+                    <td>{{ $index + 1 }}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.khFirstName || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.khLastName || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.enFirstName || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.enLastName || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.studentCode || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.enrollmentDate || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.className || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase"> {{ student?.gender === 'M' ? 'MALE' : 'FEMALE' ||'NA'
+                        }}
+                    </td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.phoneNumber || 'NA' }}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.dateOfBirth || 'NA'}}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.address?.province ||'NA' }}</td>
+                    <td class="px-4 py-3 first-letter:uppercase">{{ student?.address?.country ||'NA' }}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="isStudentActive(student) ? 'bg-green-700' : 'bg-red-600'">
+                            {{ isStudentActive(student) ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex justify-start gap-2">
+                            <button type="button" *ngIf="currentUserRole === 'ROLE_ADMIN'" aria-label="Delete"
+                                (click)="handleDeletedstudent(student?.id)" title="Delete student"
+                                class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }@empty {
+                <tr>
+                    <td colspan="15" class="text-center p-5 font-bold text-slate-400">No student data</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        <div class="p-6 border-t border-slate-50 flex justify-between items-center text-xs text-slate-400 font-medium">
+            <span>Showing <b>1-10</b> of <b>{{ totalElement }}</b> students</span>
+            <div class="join">
+                <button class="join-item btn btn-xs btn-ghost" [disabled]="!hastPrevious"
+                    (click)="handlePreviousPage()"><i class="fa-solid fa-angle-left"></i></button>
+                <button class="join-item btn btn-xs btn-ghost" *ngFor="let page of pages" (click)="setPage(page)"
+                    [ngClass]="{'active-page': page === currentPage}">
+                    {{ page + 1 }}
+                </button>
+                <button class="join-item btn btn-xs btn-ghost" [disabled]="!hastNext" (click)="handleNextPage()">
+                    <i class="fa-solid fa-angle-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sm:hidden p-1 mt-5">
+    <div class="grid grid-cols-2 gap-2">
+        <div *ngFor="let students of filtterStudents; let i = index"
+            class="bg-white rounded shadow p-2 border border-gray-200 text-xs">
+            <div class="flex flex-col h-full">
+                <div class="space-y-0.5 flex-grow">
+                    <div class="truncate font-medium first-letter:uppercase">{{ students?.khFirstName }}
+                        {{students?.khLastName}}</div>
+                    <div class="text-gray-500 first-letter:uppercase">{{ students?.enFirstName }}
+                        {{students?.enLastName}}</div>
+                    <div class="text-gray-500">{{students?.phoneNumber}}</div>
+                    <div class="text-gray-500">{{ students?.gender === 'M' ? 'MALE' : students?.gender === 'F' ?
+                        'FEMALE' : 'NA' }}</div>
+                    <div class="text-gray-500 first-letter:uppercase">{{ students?.className}}</div>
+                    <div class="text-gray-500 first-letter:uppercase">{{ students?.address.province}}</div>
+                    <div class="text-gray-500">{{ students?.address.country}}</div>
+                    <div class="truncate text-gray-500" title="{{ students?.status }}">
+                        <span class="px-2 py-1 rounded text-white"
+                            [ngClass]="isStudentActive(students) ? 'bg-green-700' : 'bg-red-600'">
+                            {{ isStudentActive(students) ? 'Active' : 'Inactive' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-1 space-x-1">
+                    @if (currentUserRole === 'ROLE_ADMIN') {
+                    <button type="button" (click)="handleDeletedstudent(students?.id)" title="Delete student"
+                        class="bg-red-600 text-white px-1 py-1 rounded text-xs w-full" aria-label="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}

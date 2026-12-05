@@ -25,6 +25,7 @@
     "@angular/service-worker": "^20.3.17",
     "@cloudinary/ng": "^2.1.6",
     "@cloudinary/url-gen": "^1.22.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@stomp/stompjs": "^7.3.0",

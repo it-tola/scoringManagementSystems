@@ -1,0 +1,97 @@
+<section class="dashboard-page">
+    <header class="dashboard-heading">
+        <div>
+            <p class="eyebrow">ROYAL UNIVERSITY OF PHNOM PENH</p>
+            <h1>School overview</h1>
+            <p class="dashboard-subtitle">A current view of enrollment, academic results, and course schedules.</p>
+        </div>
+        <span class="today-label"><i class="fa-regular fa-calendar"></i>{{ today | date: 'EEEE, d MMMM y' }}</span>
+    </header>
+
+    <section class="metric-grid" aria-label="School metrics">
+        @for (stat of stats; track stat.label; let index = $index) {
+        <article class="metric-card" [ngClass]="'metric-' + index">
+            <span class="metric-icon"><i [class]="stat.icon"></i></span>
+            <div class="metric-copy">
+                <p>{{ stat.label }}</p>
+                <strong>{{ stat.value.toLocaleString() }}{{ stat.suffix || '' }}</strong>
+            </div>
+            <span class="metric-rule"></span>
+        </article>
+        }
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel performance-panel">
+            <header class="panel-heading">
+                <div>
+                    <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+                    <h2>Pass rate by class</h2>
+                </div>
+                <span class="panel-meta">{{ performance.length }} classes</span>
+            </header>
+            @if (performance.length) {
+            <div class="chart-list">
+                @for (bar of performance; track bar.label) {
+                <div class="chart-row">
+                    <span class="chart-label" [title]="bar.label">{{ bar.label }}</span>
+                    <div class="chart-track" role="img" [attr.aria-label]="bar.label + ': ' + bar.passed + '% passed'">
+                        <span class="chart-fill" [style.width.%]="bar.passed"></span>
+                    </div>
+                    <strong class="chart-value">{{ bar.passed }}%</strong>
+                </div>
+                }
+            </div>
+            <footer class="chart-legend">
+                <span><i class="legend-pass"></i>Passed</span>
+                <span><i class="legend-fail"></i>Below passing score</span>
+            </footer>
+            } @else {
+            <div class="empty-state">
+                <i class="fa-solid fa-chart-column"></i>
+                <p>No score records are available yet.</p>
+            </div>
+            }
+        </article>
+
+        <article class="panel leaders-panel">
+            <header class="panel-heading leaders-heading">
+                <div>
+                    <p class="eyebrow">STUDENT RESULTS</p>
+                    <h2>Top performers</h2>
+                </div>
+                <label class="filter-label"><span>Semester</span><select aria-label="Filter top performers by semester"
+                        (change)="handleFilterBySemesterName($any($event.target).value)">
+                        <option value="">All semesters</option>@for (semester of uniqueSemesters; track semester) {
+                        <option [value]="semester">{{ semester }}</option> }
+                    </select></label>
+            </header>
+            @for (student of topStudents; track student.studentId) {
+            <div class="leader-row"><span class="leader-rank">{{ $index + 1 | number: '2.0' }}</span><span
+                    class="leader-avatar">{{ (student.enFirstName || student.khFirstName || '?').slice(0, 1) }}</span>
+                <div class="leader-details"><strong>{{ student.enFirstName }} {{ student.enLastName }}</strong><span>{{
+                        student.className || 'Unassigned class' }}<span *ngIf="student.semesterName"> · {{
+                            student.semesterName }}</span></span></div><strong class="leader-score">{{ student.Score
+                    }}</strong>
+            </div>
+            } @empty {
+            <div class="empty-state compact-empty"><i class="fa-solid fa-user-graduate"></i>
+                <p>No student results match this semester.</p>
+            </div>
+            }
+        </article>
+
+        <aside class="panel quick-links-panel">
+            <p class="eyebrow">QUICK ACCESS</p>
+            <h2>Academic workspace</h2>
+            <a routerLink="/class-schedule"><i class="fa-solid fa-calendar-week"></i><span>Class schedule</span><i
+                    class="fa-solid fa-arrow-right"></i></a>
+            <a routerLink="/student-management"><i class="fa-solid fa-users"></i><span>Student directory</span><i
+                    class="fa-solid fa-arrow-right"></i></a>
+            <a routerLink="/list-score"><i class="fa-solid fa-square-poll-vertical"></i><span>Score records</span><i
+                    class="fa-solid fa-arrow-right"></i></a>
+            <a routerLink="/upload-score"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload scores</span><i
+                    class="fa-solid fa-arrow-right"></i></a>
+        </aside>
+    </section>
+</section>

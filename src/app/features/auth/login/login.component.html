@@ -1,0 +1,106 @@
+<main class="login-page">
+  <div class="login-shell">
+    <section class="login-story" aria-label="Academic workspace introduction">
+      <div class="story-topline"><span class="story-mark"><i class="fa-solid fa-graduation-cap"></i></span>Built for
+        campus life</div>
+      <div class="story-copy">
+        <p class="story-eyebrow">One place for your studies</p>
+        <h1>Make every class<br><span>count.</span></h1>
+        <p class="story-description">Stay connected to your courses, attendance, and academic progress from one calm,
+          organized workspace.</p>
+      </div>
+      <div class="study-illustration" aria-hidden="true">
+        <div class="illustration-sun"></div>
+        <div class="floating-note note-left"><i class="fa-regular fa-calendar-check"></i><span>Class schedule</span>
+        </div>
+        <div class="floating-note note-right"><i class="fa-solid fa-check"></i><span>You're all set</span></div>
+        <svg viewBox="0 0 540 340" role="presentation" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="270" cy="304" rx="214" ry="20" fill="#d4e8e1" />
+          <path d="M91 106h246a14 14 0 0 1 14 14v155H77V120a14 14 0 0 1 14-14Z" fill="#fff" stroke="#d7e7e1"
+            stroke-width="3" />
+          <path d="M77 137h274" stroke="#d7e7e1" stroke-width="3" />
+          <circle cx="99" cy="122" r="4" fill="#f1b765" />
+          <circle cx="114" cy="122" r="4" fill="#74b8a8" />
+          <circle cx="129" cy="122" r="4" fill="#91a7da" />
+          <rect x="102" y="157" width="137" height="79" rx="9" fill="#eaf5f1" />
+          <path d="M118 211c14-24 25-13 34-30 10 17 19 13 34-7 12 16 22 18 39 4" fill="none" stroke="#23776b"
+            stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M118 220h107" stroke="#b7d5cc" stroke-width="3" stroke-linecap="round" />
+          <rect x="255" y="158" width="76" height="13" rx="6.5" fill="#d9e9e4" />
+          <rect x="255" y="181" width="57" height="10" rx="5" fill="#e9efed" />
+          <rect x="255" y="201" width="67" height="10" rx="5" fill="#e9efed" />
+          <rect x="255" y="221" width="45" height="10" rx="5" fill="#e9efed" />
+          <path d="M60 275h306l37 25H33l27-25Z" fill="#b7d8ce" />
+          <path d="M106 275h213l20 13H87l19-13Z" fill="#99c7b8" />
+          <path d="M174 58c-19 0-34 15-34 34 0 26 34 57 34 57s34-31 34-57c0-19-15-34-34-34Z" fill="#f0b75f" />
+          <circle cx="174" cy="91" r="13" fill="#fff8e9" />
+          <path d="m170 91 3 3 6-7" fill="none" stroke="#9e6a25" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M390 178c-20 0-36 16-36 36 0 27 36 61 36 61s36-34 36-61c0-20-16-36-36-36Z" fill="#83b8ab" />
+          <circle cx="390" cy="214" r="14" fill="#f2faf7" />
+          <path d="m384 214 4 4 8-9" fill="none" stroke="#23776b" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M407 111h50m-25-25v50" stroke="#e6b663" stroke-width="5" stroke-linecap="round" />
+          <path d="M72 90h27m-13-13v27" stroke="#8ebbb0" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="story-footnote"><i class="fa-solid fa-shield-halved"></i> Your academic information stays protected.</p>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="brand-lockup">
+        <img
+          src="https://imgs.search.brave.com/8sQ3471eo14DOUzdTlkR6YM-G1PIpn3aosG7kDUt5Fk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jdWx0/aXZhdGluZ2h1bWFu/aXRpZXMub3JnL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDIzLzA0/L1JVUFBfbG9nby5w/bmc"
+          alt="Royal University of Phnom Penh logo" />
+        <div><strong>RUPP</strong><span>ACADEMIC PORTAL</span></div>
+      </div>
+
+      <div class="form-heading">
+        <p class="form-eyebrow">YOUR CAMPUS, CONNECTED</p>
+        <h2 id="login-title">Welcome back</h2>
+        <p>Sign in to continue to your academic workspace.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" class="login-form" novalidate>
+        <label class="login-field">
+          <span>Email address</span>
+          <div class="input-wrap" [class.has-error]="emailControl?.invalid && emailControl?.touched">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            <input type="email" formControlName="email" placeholder="e.g. name@university.edu"
+              autocomplete="username" />
+          </div>
+          @if (emailControl?.invalid && emailControl?.touched) {
+          <small class="field-error">Enter a valid email address.</small>
+          }
+        </label>
+
+        <label class="login-field">
+          <span>Password</span>
+          <div class="input-wrap" [class.has-error]="passwordControl?.invalid && passwordControl?.touched">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <input [type]="passwordVisible ? 'text' : 'password'" formControlName="password"
+              placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="password-toggle" (click)="togglePassword()"
+              [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'">
+              <i [class]="passwordVisible ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"></i>
+            </button>
+          </div>
+          @if (passwordControl?.invalid && passwordControl?.touched) {
+          <small class="field-error">Password must be at least 6 characters.</small>
+          }
+        </label>
+
+        <div class="form-options"><span><i class="fa-solid fa-lock" aria-hidden="true"></i> Secure sign-in</span><a
+            routerLink="/forgot-password">Forgot password?</a></div>
+
+        <button type="submit" class="login-submit" [disabled]="loginForm.invalid || isSubmitting">
+          @if (isSubmitting) { <span class="submit-spinner" aria-hidden="true"></span> Signing in… }
+          @else { Sign in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> }
+        </button>
+      </form>
+
+      <p class="login-help">Need access? <span>Please contact your school administrator.</span></p>
+      <p class="login-legal">By continuing, you agree to use this portal for school-related activities.</p>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,137 @@
+<main class="academic-page attendance-history-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">STUDENTS / ATTENDANCE</p>
+            <h1 class="academic-page-title">Attendance records</h1>
+            <p class="academic-page-subtitle">Review recorded attendance by student, class, subject, and date.</p>
+        </div>
+        <div class="academic-header-actions">
+            <button type="button" class="academic-secondary-action attendance-refresh"
+                (click)="handleGetAllAttendanceStudent()" [disabled]="isLoading" title="Refresh records"
+                aria-label="Refresh attendance records"><i class="fa-solid fa-rotate"
+                    [class.fa-spin]="isLoading"></i></button>
+            <a class="academic-primary-action" routerLink="/students"><i
+                    class="fa-solid fa-clipboard-check"></i><span>Take attendance</span></a>
+        </div>
+    </header>
+
+    <section class="academic-kpi-grid attendance-history-kpis" aria-label="Attendance summary">
+        <article class="academic-kpi history-total"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-clipboard-list"></i></span>
+            <div class="academic-kpi-copy"><span>Total records</span><strong>{{ attendanceStudent.length }}</strong>
+            </div>
+        </article>
+        <article class="academic-kpi history-present"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-user-check"></i></span>
+            <div class="academic-kpi-copy"><span>Present</span><strong>{{ presentCount }}</strong></div>
+        </article>
+        <article class="academic-kpi history-absent"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-user-xmark"></i></span>
+            <div class="academic-kpi-copy"><span>Absent</span><strong>{{ absentCount }}</strong></div>
+        </article>
+        <article class="academic-kpi history-rate"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-chart-line"></i></span>
+            <div class="academic-kpi-copy"><span>Present rate</span><strong>{{ attendanceRate }}%</strong></div>
+        </article>
+    </section>
+
+    <section class="academic-toolbar attendance-history-toolbar" aria-label="Attendance record filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [(ngModel)]="searchQuery" placeholder="Search student, instructor, class, or subject"
+                aria-label="Search attendance records" /></label>
+        <select class="academic-filter" [(ngModel)]="classFilter" aria-label="Filter by class">
+            <option value="">All classes</option>@for (className of classNames; track className) { <option
+                [value]="className">{{ className }}</option> }
+        </select>
+        <select class="academic-filter" [(ngModel)]="subjectFilter" aria-label="Filter by subject">
+            <option value="">All subjects</option>@for (subjectName of subjectNames; track subjectName) { <option
+                [value]="subjectName">{{ subjectName }}</option> }
+        </select>
+        <select class="academic-filter" [(ngModel)]="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>@for (status of statuses; track status) { <option [value]="status">{{
+                status | titlecase }}</option> }
+        </select>
+        <label class="attendance-date-filter"><span>From</span><input type="date" [(ngModel)]="fromDate"
+                aria-label="From date" /></label>
+        <label class="attendance-date-filter"><span>To</span><input type="date" [(ngModel)]="toDate"
+                aria-label="To date" /></label>
+        <select class="academic-filter" [(ngModel)]="sortOrder" aria-label="Sort records">
+            <option value="date-newest">Newest first</option>
+            <option value="date-oldest">Oldest first</option>
+            <option value="name-asc">Student A–Z</option>
+            <option value="name-desc">Student Z–A</option>
+        </select>
+        <button type="button" class="academic-secondary-action attendance-clear" (click)="clearFilters()"><i
+                class="fa-solid fa-rotate-left"></i>Clear filters</button>
+    </section>
+
+    <section class="academic-table-shell attendance-history-table-shell" aria-label="Attendance records">
+        @if (isLoading) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading attendance
+                records</strong></div>
+        } @else if (loadError) {
+        <div class="academic-empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Records
+                unavailable</strong><span>{{ loadError }}</span><button type="button" class="academic-secondary-action"
+                (click)="handleGetAllAttendanceStudent()">Try again</button></div>
+        } @else if (!filteredRecords.length) {
+        <div class="academic-empty"><i class="fa-solid fa-clipboard-list"></i><strong>No attendance records
+                found</strong><span>Adjust your filters or use Take Attendance to record a class.</span></div>
+        } @else {
+        <div class="academic-table-wrap attendance-history-table-wrap">
+            <table class="academic-table attendance-history-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Student ID</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>Instructor</th>
+                        <th>Status</th>
+                        <th>Recorded</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (record of filteredRecords; track $index) {
+                    <tr>
+                        <td>
+                            <div class="history-student"><span class="history-avatar">{{ (record.enFirstName ||
+                                    record.khFirstName || '?').slice(0, 1) }}</span><span><strong>{{ record.enFirstName
+                                        }} {{ record.enLastName }}</strong><small>{{ record.khFirstName }} {{
+                                        record.khLastName }}</small></span></div>
+                        </td>
+                        <td class="history-id">{{ record.student || '—' }}</td>
+                        <td>{{ record.className || '—' }}</td>
+                        <td>{{ record.subjectName || '—' }}</td>
+                        <td>{{ record.fullName || '—' }}</td>
+                        <td><span class="attendance-status"
+                                [ngClass]="'status-' + normalizeStatus(record.status).toLowerCase()">{{
+                                normalizeStatus(record.status) | titlecase }}</span></td>
+                        <td>{{ record.createAt | date: 'medium' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="attendance-history-mobile">
+            @for (record of filteredRecords; track record.student + '-' + record.instructorId + '-' + record.createAt) {
+            <article class="history-mobile-card">
+                <header>
+                    <div class="history-student"><span class="history-avatar">{{ (record.enFirstName ||
+                            record.khFirstName || '?').slice(0, 1) }}</span><span><strong>{{ record.enFirstName }} {{
+                                record.enLastName }}</strong><small>{{ record.student || 'No student ID'
+                                }}</small></span></div><span class="attendance-status"
+                        [ngClass]="'status-' + normalizeStatus(record.status).toLowerCase()">{{
+                        normalizeStatus(record.status) | titlecase }}</span>
+                </header>
+                <div class="history-mobile-details"><span><b>Class</b>{{ record.className || '—'
+                        }}</span><span><b>Subject</b>{{ record.subjectName || '—' }}</span><span><b>Instructor</b>{{
+                        record.fullName || '—' }}</span><span><b>Recorded</b>{{ record.createAt | date: 'medium'
+                        }}</span></div>
+            </article>
+            }
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredRecords.length }} of {{ attendanceStudent.length
+                }} records</span></footer>
+    </section>
+</main>

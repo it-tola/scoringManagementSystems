@@ -1,0 +1,197 @@
+/* Custom styles to complement Tailwind utilities – can be extended as needed */
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.admin-layout {
+  background: #f3f6f7;
+  color: #233344;
+}
+
+.admin-sidebar {
+  background: #17283b;
+  box-shadow: 4px 0 18px rgb(19 37 53 / 8%);
+}
+
+.admin-sidebar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-section-label {
+  color: #93a2af;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  border: 0;
+  background: rgb(12 27 39 / 42%);
+}
+
+.sidebar-group {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+
+.sidebar-group:last-child {
+  border-bottom: 0;
+}
+
+.sidebar-group-heading {
+  display: flex;
+  align-items: center;
+  padding: 3px 10px 8px;
+}
+
+.sidebar-section-label {
+  margin: 0;
+  color: #d3dde2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.sidebar-link {
+  min-height: 40px;
+  color: #c8d2d9;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.sidebar-link:hover {
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.sidebar-link.is-active {
+  color: #fff;
+  background: #236d64;
+  box-shadow: inset 3px 0 #e8bd47;
+}
+
+.sidebar-link:focus-visible {
+  outline: 2px solid #e8bd47;
+  outline-offset: 2px;
+}
+
+.sidebar-link > span:first-child {
+  color: #9fb0b9;
+}
+
+.sidebar-link.is-active > span:first-child {
+  color: #fff;
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-topbar {
+  min-height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #e5eaed;
+}
+
+.admin-content {
+  background: #f3f6f7;
+}
+
+.admin-content > router-outlet + * {
+  display: block;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  .admin-sidebar {
+    box-shadow: 8px 0 24px rgb(19 37 53 / 18%);
+  }
+
+  .admin-topbar {
+    padding-left: 56px;
+  }
+}
+
+/* Smooth transitions for sidebar */
+aside {
+  transition-property: width;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Scrollbar styling (optional) */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #b7c3c9;
+  border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* styles.css */
+.skeleton-text {
+  display: inline-block;
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-text {
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* shimmer effect */
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}

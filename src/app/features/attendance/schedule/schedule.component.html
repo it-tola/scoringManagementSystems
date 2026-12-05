@@ -1,0 +1,92 @@
+<main class="schedule-page">
+  <header class="schedule-header">
+    <div>
+      <span class="schedule-eyebrow"><i class="fa-solid fa-calendar-check"></i> Attendance management</span>
+      <h1>Class schedule</h1>
+      <p>Choose a department, subject, class, and date to open a class roster.</p>
+    </div>
+    <label class="date-control">
+      <span><i class="fa-regular fa-calendar"></i> Session date</span>
+      <input type="date" [ngModel]="selectedDate" (ngModelChange)="onDateChange($event)" aria-label="Session date" />
+    </label>
+  </header>
+
+  <section class="filter-panel" aria-label="Schedule filters">
+    <label class="filter-field">
+      <span><i class="fa-solid fa-building-columns"></i> Department</span>
+      <select [ngModel]="selectedDepartmentId" (ngModelChange)="onDepartmentChange($event)" aria-label="Filter by department">
+        <option value="">All departments</option>
+        @for (department of departments(); track department.id) {
+          <option [value]="department.id">{{ department.name }}</option>
+        }
+      </select>
+    </label>
+    <label class="filter-field">
+      <span><i class="fa-solid fa-book-open"></i> Subject</span>
+      <select [ngModel]="selectedSubjectId" (ngModelChange)="onSubjectChange($event)" [disabled]="!selectedDepartmentId" aria-label="Filter by subject">
+        <option value="">All subjects</option>
+        @for (subject of filteredSubjects; track subject.id) {
+          <option [value]="subject.id">{{ subject.name }}</option>
+        }
+      </select>
+    </label>
+    <label class="filter-field">
+      <span><i class="fa-solid fa-users"></i> Class</span>
+      <select [ngModel]="selectedClassId" (ngModelChange)="onClassChange($event)" [disabled]="!selectedDepartmentId" aria-label="Filter by class">
+        <option value="">All classes</option>
+        @for (classItem of filteredClasses; track classItem.id) {
+          <option [value]="classItem.id">{{ classItem.name }}</option>
+        }
+      </select>
+    </label>
+    <label class="schedule-search">
+      <span><i class="fa-solid fa-magnifying-glass"></i> Search classes</span>
+      <input type="search" [(ngModel)]="searchQuery" placeholder="Subject, class, instructor…" aria-label="Search scheduled classes" />
+    </label>
+    <button type="button" class="reset-button" (click)="resetFilters()">
+      <i class="fa-solid fa-rotate-left"></i> Reset filters
+    </button>
+  </section>
+
+  <div class="results-heading">
+    <div><h2>Scheduled classes</h2><p>{{ selectedDate | date: 'EEEE, d MMMM y' }}</p></div>
+    @if (!isLoading()) { <span class="result-count">{{ visibleScheduleItems.length }} {{ visibleScheduleItems.length === 1 ? 'class' : 'classes' }}</span> }
+  </div>
+
+  @if (isLoading() || isLoadingFilters()) {
+    <section class="schedule-state" aria-live="polite"><span class="loading loading-spinner loading-md text-indigo-600"></span><strong>Loading schedule…</strong></section>
+  } @else if (errorMessage()) {
+    <section class="schedule-state schedule-error"><i class="fa-solid fa-triangle-exclamation"></i><strong>Schedule unavailable</strong><span>{{ errorMessage() }}</span><button type="button" (click)="loadAvailableClasses()">Try again</button></section>
+  } @else if (!visibleScheduleItems.length) {
+    <section class="schedule-state"><span class="empty-icon"><i class="fa-regular fa-calendar-xmark"></i></span><strong>No classes found</strong><span>Try another date or clear one of the filters.</span><button type="button" (click)="resetFilters()">Reset filters</button></section>
+  } @else {
+    <section class="schedule-grid" aria-label="Scheduled classes">
+      @for (item of visibleScheduleItems; track item.scheduleId + item.sessionDate) {
+        <article class="schedule-card">
+          <div class="card-topline">
+            <span class="subject-icon"><i class="fa-solid fa-book-open"></i></span>
+            <span class="schedule-status" [ngClass]="statusClass(item.attendanceStatus)">
+              <i [class]="item.attendanceStatus === 'Submitted' ? 'fa-solid fa-circle-check' : item.attendanceStatus === 'In Progress' ? 'fa-solid fa-clock' : 'fa-regular fa-clock'"></i>
+              {{ item.attendanceStatus || 'Upcoming' }}
+            </span>
+          </div>
+          <h3>{{ item.subjectName || item.courseName }}</h3>
+          <p class="course-name">{{ item.courseName }}</p>
+          <div class="class-name"><i class="fa-solid fa-users"></i><strong>{{ item.className || 'Class not assigned' }}</strong></div>
+          <div class="card-details">
+            <span><i class="fa-regular fa-clock"></i>{{ formatTime(item.startTime) }} – {{ formatTime(item.endTime) }}</span>
+            <span><i class="fa-solid fa-location-dot"></i>{{ item.room || 'Room not set' }}</span>
+            <span><i class="fa-solid fa-user-tie"></i>{{ item.instructorName || 'Instructor not assigned' }}</span>
+            <span><i class="fa-solid fa-user-group"></i>{{ item.studentCount || 0 }} students</span>
+          </div>
+          <footer class="card-footer">
+            <span>{{ item.attendanceStatus === 'Submitted' ? 'Attendance recorded' : 'Ready for attendance' }}</span>
+            <a [routerLink]="['/students']" [queryParams]="attendanceParams(item)" [class.disabled-link]="!item.classId" [attr.aria-disabled]="!item.classId">
+              {{ item.attendanceStatus === 'Submitted' ? 'Edit attendance' : 'Take attendance' }} <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </footer>
+        </article>
+      }
+    </section>
+  }
+</main>

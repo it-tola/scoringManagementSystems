@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.academic-form-field > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field-requirement,
+.field-optional {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.field-requirement {
+  color: #9a6256;
+}
+
+.field-optional {
+  color: #86938e;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #ad4c43;
+  font-size: 11px;
+}
+
+.course-picker {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid #cbd7dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #788985;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.course-picker:hover {
+  border-color: #9dbbb2;
+  background: #fcfefd;
+}
+
+.course-picker:focus-within {
+  border-color: #23776b;
+  box-shadow: 0 0 0 3px rgb(35 119 107 / 12%);
+}
+
+.course-picker > i {
+  flex: 0 0 auto;
+  color: #23776b;
+  font-size: 13px;
+}
+
+.course-picker input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: #304653;
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: none;
+}
+
+.course-picker input:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.picker-hint {
+  color: #84928d;
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-picker {
+    transition: none;
+  }
+}

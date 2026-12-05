@@ -1,7 +1,7 @@
-<div class="flex justify-end items-end gap-2 mb-4">
+<div class="flex flex-wrap items-end gap-2 mb-4">
 
     <div class="relative w-full max-w-sm">
-        <label class="input input-bordered flex items-center gap-1 rounded-full">
+        <label class="input input-bordered flex items-center gap-1">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8" />
@@ -11,19 +11,47 @@
                 (input)="filterStudents()" placeholder="Search" />
         </label>
     </div>
-    <button
-        class="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-green-600 transition w-full sm:w-auto">
-        <i class="fa-solid fa-cloud-arrow-up"></i> Import
-    </button>
-    <button
-        class="flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-green-600 transition w-full sm:w-auto">
-        <i class="fa-solid fa-arrow-up-from-bracket"></i> Export
-    </button>
-    <!-- Button -->
-    <button type="button" aria-label="Add Student" (click)="handleToggleStep()" class="btn btn-primary rounded-full">
+    <button type="button" aria-label="Add Student" (click)="handleToggleStep()" class="btn btn-primary">
         <i class="fa-solid fa-user-plus"></i> Add Student
     </button>
 </div>
+@if (!showStep) {
+<section class="mb-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-2" aria-label="Student filters">
+    <select class="select select-bordered bg-white" aria-label="Filter by class" [(ngModel)]="classFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All classes</option>
+        <option *ngFor="let class of classess" [value]="class.id">{{ class.name }}</option>
+    </select>
+    <select class="select select-bordered bg-white" aria-label="Filter by gender" [(ngModel)]="genderFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All genders</option>
+        <option value="F">Female</option>
+        <option value="M">Male</option>
+    </select>
+    <select class="select select-bordered bg-white" aria-label="Filter by status" [(ngModel)]="statusFilter"
+        (change)="applyStudentFilters()">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+    <label class="input input-bordered bg-white"><span class="text-xs text-gray-500">From</span><input type="date"
+            aria-label="Enrollment from date" [(ngModel)]="enrollmentFrom" (change)="applyStudentFilters()" /></label>
+    <label class="input input-bordered bg-white"><span class="text-xs text-gray-500">To</span><input type="date"
+            aria-label="Enrollment to date" [(ngModel)]="enrollmentTo" (change)="applyStudentFilters()" /></label>
+    <select class="select select-bordered bg-white" aria-label="Sort students" [(ngModel)]="sortOrder"
+        (change)="applyStudentFilters()">
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+        <option value="code-asc">Student code</option>
+        <option value="enrollment-newest">Enrollment: newest</option>
+        <option value="enrollment-oldest">Enrollment: oldest</option>
+    </select>
+    <button type="button" class="btn btn-ghost btn-sm sm:col-span-2 xl:col-span-6 justify-self-end"
+        (click)="clearStudentFilters()">
+        <i class="fa-solid fa-rotate-left"></i> Clear filters
+    </button>
+</section>
+}
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-3">
     @for (stat of stats; track stat.label) {
     <div
@@ -54,28 +82,27 @@
     @if(currentStep === 1){
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <input type="text" placeholder="Khmer First Name" formControlName="khFirstName"
-            class="input input-bordered w-full rounded-full" />
+            class="input input-bordered w-full" />
         <input type="text" placeholder="Khmer Last Name" formControlName="khLastName"
-            class="input input-bordered w-full rounded-full" />
+            class="input input-bordered w-full" />
         <input type="text" placeholder="English First Name" formControlName="enFirstName"
-            class="input input-bordered w-full rounded-full" />
+            class="input input-bordered w-full" />
         <input type="text" placeholder="English Last Name" formControlName="enLastName"
-            class="input input-bordered w-full rounded-full" />
-        <input type="email" placeholder="Email" formControlName="email"
-            class="input input-bordered w-full rounded-full" />
-        <input type="date" formControlName="dateOfBirth" class="input input-bordered w-full rounded-full" />
-        <select class="select select-bordered w-full rounded-full" id="classId" formControlName="classId">
+            class="input input-bordered w-full" />
+        <input type="email" placeholder="Email" formControlName="email" class="input input-bordered w-full" />
+        <input type="date" formControlName="dateOfBirth" class="input input-bordered w-full" />
+        <select class="select select-bordered w-full" id="classId" formControlName="classId">
             <option value="" disabled>Select Class</option>
             <option *ngFor="let c of classess" [value]="c.id">
                 {{ c.name }}
             </option>
         </select>
-        <select id="gender" formControlName="gender" class="select select-bordered w-full rounded-full">
+        <select id="gender" formControlName="gender" class="select select-bordered w-full">
             <option value="" disabled>Select Gender</option>
             <option value="M">Male</option>
             <option value="F">Female</option>
         </select>
-        <label class="input validator rounded-full">
+        <label class="input validator">
             <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
                 <g fill="none">
                     <path
@@ -86,33 +113,31 @@
                         fill="currentColor"></path>
                 </g>
             </svg>
-            <input type="tel" class="tabular-nums w-full rounded-full" formControlName="phoneNumber" required
-                placeholder="Phone" pattern="[0-9]*" minlength="10" maxlength="10" title="Must be 10 digits" />
+            <input type="tel" class="tabular-nums w-full" formControlName="phoneNumber" required placeholder="Phone"
+                pattern="[0-9]*" minlength="10" maxlength="10" title="Must be 10 digits" />
         </label>
         <p class="absolute right-80 top-125 validator-hint">Must be 10 digits</p>
-        <label class="input validator rounded-full">
+        <label class="input validator">
             enrollmentDate
-            <input type="date" class="tabular-nums w-full rounded-full" formControlName="enrollmentDate" required
+            <input type="date" class="tabular-nums w-full" formControlName="enrollmentDate" required
                 placeholder="Enrollment Date" />
         </label>
     </div>
     }@else {
     <div [formGroupName]="'address'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <select class="select select-bordered w-full rounded-full" id="classId" formControlName="country">
+        <select class="select select-bordered w-full" id="classId" formControlName="country">
             <option value="" disabled>Select Country</option>
             <option value="Cambodia">Cambodia</option>
         </select>
-        <select class="select select-bordered w-full rounded-full" id="province" formControlName="province">
+        <select class="select select-bordered w-full" id="province" formControlName="province">
             <option value="" disabled>Select Province</option>
             <option *ngFor="let province of provinces" [value]="province">
                 {{ province }}
             </option>
         </select>
-        <input type="text" placeholder="Khan" formControlName="khan" class="input input-bordered w-full rounded-full" />
-        <input type="text" placeholder="Sangkat" formControlName="sangkat"
-            class="input input-bordered w-full rounded-full" />
-        <input type="text" placeholder="Street" formControlName="street"
-            class="input input-bordered w-full rounded-full" />
+        <input type="text" placeholder="Khan" formControlName="khan" class="input input-bordered w-full" />
+        <input type="text" placeholder="Sangkat" formControlName="sangkat" class="input input-bordered w-full" />
+        <input type="text" placeholder="Street" formControlName="street" class="input input-bordered w-full" />
     </div>
     }
     <div class="flex justify-between mt-6">
@@ -176,23 +201,15 @@
                     <td class="px-4 py-3 first-letter:uppercase">{{ student?.address?.country ||'NA' }}</td>
                     <td class="px-4 py-3">
                         <span class="px-2 py-1 rounded text-white"
-                            [ngClass]="student?.status === 'INACTIVE' ? 'bg-red-500' : 'bg-green-500'">
-                            {{ student?.status === 'INACTIVE' ? 'Inactive' : 'Active' }}
+                            [ngClass]="isStudentActive(student) ? 'bg-green-700' : 'bg-red-600'">
+                            {{ isStudentActive(student) ? 'Active' : 'Inactive' }}
                         </span>
                     </td>
                     <td class="px-4 py-3">
                         <div class="flex justify-start gap-2">
-                            <button type="button" aria-label="View"
-                                class="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs">
-                                <i class="fa-solid fa-eye"></i>
-                            </button>
-                            <button type="button" *ngIf="currentUserRole === 'ROLE_ADMIN'" aria-label="Edit"
-                                class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
                             <button type="button" *ngIf="currentUserRole === 'ROLE_ADMIN'" aria-label="Delete"
-                                (click)="handleDeletedstudent(student?.id)"
-                                class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs">
+                                (click)="handleDeletedstudent(student?.id)" title="Delete student"
+                                class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>

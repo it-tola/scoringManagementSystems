@@ -1,0 +1,118 @@
+<main class="academic-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ACADEMICS / CURRICULUM</p>
+            <h1 class="academic-page-title">Subjects</h1>
+            <p class="academic-page-subtitle">Manage curriculum subjects and their assigned departments.</p>
+        </div>
+        <div class="academic-header-actions"><button type="button" class="academic-primary-action"
+                (click)="openCreateModal()"><i class="fa-solid fa-plus"></i><span>Add subject</span></button></div>
+    </header>
+
+    <section class="academic-kpi-grid" aria-label="Subject summary">
+        <article class="academic-kpi" style="--kpi-color:#23776b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-book-open"></i></span>
+            <div class="academic-kpi-copy"><span>Total subjects</span><strong>{{ subjects().length }}</strong></div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#477db5"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-building-columns"></i></span>
+            <div class="academic-kpi-copy"><span>Departments represented</span><strong>{{ departmentCount }}</strong>
+            </div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#c08a2b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-filter"></i></span>
+            <div class="academic-kpi-copy"><span>Matching results</span><strong>{{ filteredSubjects().length }}</strong>
+            </div>
+        </article>
+    </section>
+
+    <section class="academic-toolbar" aria-label="Subject filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                placeholder="Search subject, description, or department" aria-label="Search subjects" /></label>
+        <select class="academic-filter" [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event)"
+            aria-label="Filter by department">
+            <option value="all">All departments</option>@for (department of departments(); track department.id ||
+            department.departmentId) { <option [value]="department.id || department.departmentId">{{ department.name }}
+            </option> }
+        </select>
+    </section>
+
+    <section class="academic-table-shell" aria-label="Subject directory">
+        @if (isLoading()) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading
+                subjects</strong></div>
+        } @else if (filteredSubjects().length === 0) {
+        <div class="academic-empty"><i class="fa-solid fa-book-open"></i><strong>No subjects found</strong><span>Adjust
+                your filters or add a subject.</span></div>
+        } @else {
+        <div class="academic-table-wrap">
+            <table class="academic-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Department</th>
+                        <th>Description</th>
+                        <th>Image</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>@for (subject of filteredSubjects(); track subject.id || $index) {
+                    <tr>
+                        <td class="cell-primary">{{ subject.name }}</td>
+                        <td>{{ subject.departmentName || '—' }}</td>
+                        <td>{{ subject.description || '—' }}</td>
+                        <td>@if (subject.thumbnail) { <img class="h-9 w-9 rounded-md object-cover"
+                                [src]="subject.thumbnail" [alt]="subject.name + ' cover'" /> } @else { <span>—</span> }
+                        </td>
+                        <td>
+                            <div class="academic-row-actions"><a class="academic-icon-action"
+                                    [routerLink]="['/courses']"
+                                    [queryParams]="{ subjectId: subject.id || subject.subjectId }"
+                                    title="Create a course using this subject"
+                                    aria-label="Create course using this subject"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredSubjects().length }} of {{ subjects().length }}
+                subjects</span></footer>
+    </section>
+</main>
+
+@if (showCreateModal()) {
+<div class="academic-modal-backdrop" (click)="closeCreateModal()">
+    <section class="academic-modal" role="dialog" aria-modal="true" aria-labelledby="create-subject-title"
+        (click)="$event.stopPropagation()">
+        <header class="academic-modal-header">
+            <div>
+                <h2 id="create-subject-title">Add subject</h2>
+                <p>Add a subject to an academic department.</p>
+            </div><button type="button" class="academic-icon-action" (click)="closeCreateModal()"
+                aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <form [formGroup]="formCreate" (ngSubmit)="createSubject()" class="academic-modal-form">
+            <label class="academic-form-field"><span>Department</span><select formControlName="departmentId">
+                    <option value="">Select department</option>@for (department of departments(); track department.id ||
+                    department.departmentId) { <option [value]="department.id || department.departmentId">{{
+                        department.name }}</option> }
+                </select></label>
+            <label class="academic-form-field"><span>Subject name</span><input formControlName="name"
+                    placeholder="e.g. Data Structures" /></label>
+            <label class="academic-form-field"><span>Description</span><input formControlName="description"
+                    placeholder="Briefly describe this subject" /></label>
+            <label class="academic-form-field"><span>Subject image (optional)</span><input type="file"
+                    accept=".png,.jpg,.jpeg" (change)="onFileChange($event)" />@if (imagePreview) { <img
+                    [src]="imagePreview" alt="Subject image preview" class="mt-2 h-16 w-16 rounded-md object-cover" />
+                }</label>
+            <footer class="academic-modal-actions"><button type="button" class="academic-secondary-action"
+                    (click)="closeCreateModal()">Cancel</button><button type="submit" class="academic-primary-action"
+                    [disabled]="formCreate.invalid">Create subject</button></footer>
+        </form>
+    </section>
+</div>
+}

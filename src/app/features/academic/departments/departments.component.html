@@ -1,0 +1,151 @@
+<main class="academic-page">
+    <header class="academic-page-header">
+        <div class="academic-page-heading">
+            <p class="academic-eyebrow">ACADEMICS / ORGANIZATION</p>
+            <h1 class="academic-page-title">Departments</h1>
+            <p class="academic-page-subtitle">Manage faculty units, department codes, and descriptions.</p>
+        </div>
+        @if (currentUserRole !== 'ROLE_STAFF') {
+        <div class="academic-header-actions">
+            <button type="button" class="academic-primary-action" (click)="openCreateModal()">
+                <i class="fa-solid fa-plus"></i><span>Add department</span>
+            </button>
+        </div>
+        }
+    </header>
+
+    <section class="academic-kpi-grid" aria-label="Department summary">
+        <article class="academic-kpi" style="--kpi-color:#23776b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-building-columns"></i></span>
+            <div class="academic-kpi-copy"><span>Total departments</span><strong>{{ departments().length }}</strong>
+            </div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#477db5"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-hashtag"></i></span>
+            <div class="academic-kpi-copy"><span>With department code</span><strong>{{ codedDepartmentCount()
+                    }}</strong></div>
+        </article>
+        <article class="academic-kpi" style="--kpi-color:#c08a2b"><span class="academic-kpi-icon"><i
+                    class="fa-solid fa-filter"></i></span>
+            <div class="academic-kpi-copy"><span>Matching results</span><strong>{{ filteredDepartments().length
+                    }}</strong></div>
+        </article>
+    </section>
+
+    <section class="academic-toolbar" aria-label="Department filters">
+        <label class="academic-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search"
+                [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                placeholder="Search name, code, or description" aria-label="Search departments" /></label>
+        <select class="academic-filter" [ngModel]="codeFilter()" (ngModelChange)="codeFilter.set($event)"
+            aria-label="Filter by department code">
+            <option value="all">All departments</option>
+            <option value="coded">With code</option>
+            <option value="uncoded">Without code</option>
+        </select>
+    </section>
+
+    <section class="academic-table-shell" aria-label="Departments">
+        @if (isLoading()) {
+        <div class="academic-empty"><span class="loading loading-spinner loading-md"></span><strong>Loading
+                departments</strong></div>
+        } @else if (filteredDepartments().length === 0) {
+        <div class="academic-empty"><i class="fa-solid fa-building-columns"></i><strong>No departments
+                found</strong><span>Adjust your search or create a department.</span></div>
+        } @else {
+        <div class="academic-table-wrap">
+            <table class="academic-table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Image</th>@if (currentUserRole !== 'ROLE_STAFF') { <th class="text-right">Actions</th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (dept of filteredDepartments(); track dept.id || $index) {
+                    <tr>
+                        <td class="cell-primary">{{ dept.name }}</td>
+                        <td>{{ dept.code || '—' }}</td>
+                        <td>{{ dept.description || 'No description' }}</td>
+                        <td>
+                            @if (dept.thumbnail) { <img class="h-9 w-9 rounded-md object-cover" [src]="dept.thumbnail"
+                                [alt]="dept.name + ' cover'" /> }
+                            @else { <span class="text-slate-400">—</span> }
+                        </td>
+                        @if (currentUserRole !== 'ROLE_STAFF') {
+                        <td>
+                            <div class="academic-row-actions">
+                                <button type="button" class="academic-icon-action" (click)="openEditModal(dept)"
+                                    title="Edit department" aria-label="Edit department"><i
+                                        class="fa-solid fa-pen"></i></button>
+                                <button type="button" class="academic-icon-action is-danger"
+                                    (click)="deleteDepartment(dept.id)" title="Delete department"
+                                    aria-label="Delete department"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                        }
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        <footer class="academic-table-footer"><span>Showing {{ filteredDepartments().length }} of {{
+                departments().length }} departments</span></footer>
+    </section>
+</main>
+
+@if (showCreateModal()) {
+<div class="academic-modal-backdrop" (click)="closeCreateModal()">
+    <section class="academic-modal" role="dialog" aria-modal="true" aria-labelledby="create-department-title"
+        (click)="$event.stopPropagation()">
+        <header class="academic-modal-header">
+            <div>
+                <h2 id="create-department-title">Add department</h2>
+                <p>Create a faculty unit in the academic directory.</p>
+            </div><button type="button" class="academic-icon-action" (click)="closeCreateModal()"
+                aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <form [formGroup]="formCreate" (ngSubmit)="createDepartment()" class="academic-modal-form">
+            <label class="academic-form-field"><span>Department name</span><input formControlName="name"
+                    placeholder="e.g. Computer Science" /></label>
+            <label class="academic-form-field"><span>Description</span><input formControlName="description"
+                    placeholder="Briefly describe this department" /></label>
+            <label class="academic-form-field"><span>Department image</span><input type="file" accept=".png,.jpg,.jpeg"
+                    (change)="onCreateFileChange($event)" />@if (imagePreview) { <img [src]="imagePreview"
+                    alt="Department image preview" class="mt-2 h-16 w-16 rounded-md object-cover" /> }</label>
+            <footer class="academic-modal-actions"><button type="button" class="academic-secondary-action"
+                    (click)="closeCreateModal()">Cancel</button><button type="submit" class="academic-primary-action"
+                    [disabled]="formCreate.invalid">Create department</button></footer>
+        </form>
+    </section>
+</div>
+}
+
+@if (showEditModal()) {
+<div class="academic-modal-backdrop" (click)="closeEditModal()">
+    <section class="academic-modal" role="dialog" aria-modal="true" aria-labelledby="edit-department-title"
+        (click)="$event.stopPropagation()">
+        <header class="academic-modal-header">
+            <div>
+                <h2 id="edit-department-title">Edit department</h2>
+                <p>Update department name, description, or image.</p>
+            </div><button type="button" class="academic-icon-action" (click)="closeEditModal()"
+                aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <form (ngSubmit)="updateDepartment()" class="academic-modal-form">
+            <label class="academic-form-field"><span>Department name</span><input name="name"
+                    [(ngModel)]="editDepartment.name" /></label>
+            <label class="academic-form-field"><span>Description</span><input name="description"
+                    [(ngModel)]="editDepartment.description" /></label>
+            <label class="academic-form-field"><span>Replace image</span><input type="file" accept=".png,.jpg,.jpeg"
+                    (change)="onEditFileChange($event)" />@if (imagePreview) { <img [src]="imagePreview"
+                    alt="Department image preview" class="mt-2 h-16 w-16 rounded-md object-cover" /> }</label>
+            <footer class="academic-modal-actions"><button type="button" class="academic-secondary-action"
+                    (click)="closeEditModal()">Cancel</button><button type="submit" class="academic-primary-action">Save
+                    changes</button></footer>
+        </form>
+    </section>
+</div>
+}
