@@ -7,6 +7,7 @@
     "start": "node scripts/ng.mjs serve",
     "build": "node scripts/ng.mjs build",
     "postbuild": "cp dist/scoring-management-systems/browser/index.html dist/scoring-management-systems/browser/404.html",
+    "seo:check": "node scripts/check-seo.mjs",
     "watch": "node scripts/ng.mjs build --watch --configuration development",
     "test": "node scripts/ng.mjs test",
     "dev": "postcss ./src/scss/style.scss -o ./dist/style.css --watch",

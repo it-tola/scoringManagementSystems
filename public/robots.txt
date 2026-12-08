@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /
+Allow: /login
+Allow: /forgot-password
+Allow: /sitemap.xml
+
+Sitemap: https://teduconnect.vercel.app/sitemap.xml
